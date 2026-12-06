@@ -12,15 +12,16 @@
 1. **Paket Starter** — Rp 150.000/bulan (Normal Rp 300.000)
    - Maksimal 150 member aktif, 1 akun Admin Gym.
    - White-label PWA, booking kelas, QR check-in, verifikasi pembayaran manual, setup awal dibantu tim Sasana.
-   - *Tidak termasuk* request fitur.
+   - Menerima **update fitur inti secara berkala**; *tidak termasuk* hak usul maupun voting roadmap pengembangan.
 2. **Paket Premium** — Rp 300.000/bulan (Normal Rp 500.000)
    - Unlimited member aktif, Multi-Admin Gym.
    - Dashboard Analitik Owner & Export Laporan CSV, follow-up terjadwal H-7 & H-3.
-   - **Eksklusif:** Prioritas support, hak *Request Fitur*, dan voting roadmap pengembangan.
+   - **Eksklusif:** Prioritas support, serta **Hak Usul & Voting Roadmap Fitur Umum (Prioritas)** — masukan untuk pengembangan produk bersama bagi ekosistem sasana secara luas (bukan jasa *custom development* pribadi; prioritas & jadwal rilis ditentukan tim Sasana).
 3. **Multi-Cabang** — Harga Khusus (CTA: "Diskusi Lebih Lanjut")
-   - Unlimited member lintas cabang, laporan konsolidasi, manajemen akses per cabang, kustomisasi alur.
+   - Unlimited member lintas cabang, laporan konsolidasi semua cabang, manajemen akses admin per cabang.
+   - **Kustomisasi alur operasional & integrasi fitur khusus sesuai kebutuhan cabang**, pendampingan khusus tim Sasana, serta hak usul & voting roadmap fitur umum.
 
-*Note on Legal:* Evaluasi dan potensi biaya tambahan untuk *request* fitur skala besar hanya dicantumkan di Kebijakan Privasi & Syarat Ketentuan (bukan di halaman utama).
+*Note on Legal:* Perbedaan antara **Usul & Voting Roadmap Umum** (Premium) vs. **Permintaan Fitur Khusus / Custom Development** (penyesuaian paket Multi-Cabang atau kesepakatan biaya tambahan terpisah) beserta ketentuan biaya tambahan hanya dicantumkan di Kebijakan Privasi & Syarat Ketentuan (bukan di halaman utama Pricing, Roadmap, maupun FAQ).
 
 ## 3. Tech Stack & Architecture
 - **Frontend:** Next.js + Tailwind CSS + shadcn/ui (PWA installable, dark matte-obsidian athletic aesthetic).
