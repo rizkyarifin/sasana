@@ -1,0 +1,3022 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sasana — Aplikasi Resmi Sasana &amp; Gym Anda (3 Role Terintegrasi)</title>
+  <meta name="description" content="Platform aplikasi white-label PWA untuk gym, sasana tinju, Muay Thai, BJJ, dan studio fitness di Indonesia. 3 Role terpisah: Member, Admin Gym, dan Owner. Pre-Launch mulai Rp 150.000/bulan." />
+  <meta name="theme-color" content="#09090B" />
+
+  <!-- Open Graph & Social Preview -->
+  <meta property="og:type" content="website" />
+  <meta property="og:locale" content="id_ID" />
+  <meta property="og:site_name" content="Sasana" />
+  <meta property="og:title" content="Sasana — Aplikasi White-Label untuk Sasana &amp; Gym Anda" />
+  <meta property="og:description" content="Bangun loyalitas member, fokus besarkan bisnis — biar kami yang urus sisi aplikasinya tanpa ribet. 3 Role: Member, Admin Gym, &amp; Owner. Pre-Launch mulai Rp 150.000/bulan." />
+  <meta property="og:image" content="https://images.unsplash.com/photo-1549719386-74dfcbf7dbed?auto=format&fit=crop&w=1200&q=85" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Sasana — Aplikasi White-Label untuk Sasana &amp; Gym Anda" />
+  <meta name="twitter:description" content="Platform PWA 3-Role (Member, Admin Gym, Owner) untuk gym, sasana tinju, Muay Thai, BJJ, dan studio fitness di Indonesia. 0% komisi transaksi." />
+  <meta name="twitter:image" content="https://images.unsplash.com/photo-1549719386-74dfcbf7dbed?auto=format&fit=crop&w=1200&q=85" />
+
+  <!-- Inline SVG Favicon (Sasana Shield) -->
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%2309090B'/%3E%3Cpath d='M16 5L7.5 8.5v7c0 5.3 3.7 10 8.5 11.5 4.8-1.5 8.5-6.2 8.5-11.5v-7L16 5z' fill='none' stroke='%23D99B16' stroke-width='2.2' stroke-linecap='square'/%3E%3Cline x1='11.5' y1='13.5' x2='20.5' y2='13.5' stroke='%23D99B16' stroke-width='2' stroke-linecap='square'/%3E%3Cline x1='11.5' y1='18' x2='20.5' y2='18' stroke='%23D99B16' stroke-width='2' stroke-linecap='square'/%3E%3C/svg%3E" />
+
+  <!-- Google Fonts: Barlow Condensed, Plus Jakarta Sans, JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            obsidian: '#09090B',
+            surface: '#111113',
+            elevated: '#18181B',
+            borderline: '#27272A',
+            gold: '#D99B16',
+            'gold-hover': '#F59E0B',
+            chalk: '#FAFAFA',
+            muted: '#A1A1AA',
+            subtle: '#71717A'
+          },
+          fontFamily: {
+            display: ['"Barlow Condensed"', 'sans-serif'],
+            sans: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif'],
+            mono: ['"JetBrains Mono"', 'monospace']
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    :root {
+      --hairline: #27272A;
+      --sim-accent: #D99B16;
+      --sim-accent-soft: rgba(217, 155, 22, 0.14);
+      --sim-accent-border: rgba(217, 155, 22, 0.38);
+    }
+
+    body {
+      background-color: #09090B;
+      color: #FAFAFA;
+      font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+      overflow-x: hidden;
+    }
+
+    .font-display {
+      font-family: 'Barlow Condensed', sans-serif;
+      letter-spacing: -0.01em;
+    }
+
+    .font-mono-num {
+      font-family: 'JetBrains Mono', monospace;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .border-hairline { border-color: var(--hairline); }
+
+    /* Dynamic Simulator Brand Tokens */
+    .sim-bg { background-color: var(--sim-accent) !important; }
+    .sim-text { color: var(--sim-accent) !important; }
+    .sim-border { border-color: var(--sim-accent) !important; }
+    .sim-soft { background-color: var(--sim-accent-soft) !important; }
+    .sim-border-soft { border-color: var(--sim-accent-border) !important; }
+
+    /* Subtle Swiss Architectural Grid */
+    .bg-arch-grid {
+      background-image:
+        linear-gradient(to right, rgba(255, 255, 255, 0.025) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(255, 255, 255, 0.025) 1px, transparent 1px);
+      background-size: 64px 64px;
+    }
+
+    .editorial-photo {
+      filter: contrast(1.06) saturate(0.75);
+    }
+
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+    .sim-scroll::-webkit-scrollbar { width: 3px; }
+    .sim-scroll::-webkit-scrollbar-track { background: transparent; }
+    .sim-scroll::-webkit-scrollbar-thumb { background: rgba(255, 255, 255, 0.16); border-radius: 9999px; }
+
+    @keyframes scanLine {
+      0%, 100% { top: 10%; }
+      50% { top: 86%; }
+    }
+    @keyframes sheetUp {
+      from { transform: translateY(100%); opacity: 0.5; }
+      to { transform: translateY(0); opacity: 1; }
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+    .animate-scan-line { animation: scanLine 2.1s ease-in-out infinite; }
+    .animate-sheet-up { animation: sheetUp 0.24s cubic-bezier(0.16, 1, 0.3, 1) forwards; }
+    .animate-fade-in { animation: fadeIn 0.18s ease-out forwards; }
+
+    /* FAQ Accordion */
+    .faq-content {
+      display: grid;
+      grid-template-rows: 0fr;
+      transition: grid-template-rows 0.24s ease-out;
+    }
+    .faq-item[data-open="true"] .faq-content { grid-template-rows: 1fr; }
+    .faq-item[data-open="true"] .faq-chevron { transform: rotate(180deg); }
+    .faq-inner { overflow: hidden; }
+  </style>
+</head>
+<body class="bg-obsidian text-chalk antialiased selection:bg-gold/30 selection:text-chalk">
+
+  <!-- ===================================================================== -->
+  <!-- 1. TOP PRE-LAUNCH ANNOUNCEMENT BAR + STICKY NAVBAR                    -->
+  <!-- ===================================================================== -->
+  <div class="bg-surface border-b border-hairline px-4 py-2 text-center">
+    <p class="font-mono-num text-[11px] font-medium tracking-wider text-chalk">
+      <span class="text-gold font-bold">PRE-LAUNCH EARLY ACCESS</span>
+      <span class="mx-2 text-subtle">—</span>
+      <span class="text-muted">Kuota Harga Founding Member Terbatas. Harga terkunci selamanya, tanpa biaya komisi transaksi.</span>
+    </p>
+  </div>
+
+  <header class="sticky top-0 z-40 bg-obsidian/92 backdrop-blur-md border-b border-hairline">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-16">
+        <!-- Sasana Architectural Logo Mark -->
+        <a href="#" class="flex items-center gap-2.5 group">
+          <div class="w-8 h-8 rounded bg-elevated border border-hairline flex items-center justify-center group-hover:border-gold/60 transition">
+            <svg class="w-4 h-4 text-gold" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="square">
+              <path d="M12 2.5L4.5 5.5v6c0 4.6 3.2 8.7 7.5 10 4.3-1.3 7.5-5.4 7.5-10v-6L12 2.5z" />
+              <line x1="8" y1="9.5" x2="16" y2="9.5" />
+              <line x1="8" y1="13.5" x2="16" y2="13.5" />
+            </svg>
+          </div>
+          <span class="font-display text-2xl font-extrabold uppercase tracking-wider text-chalk">SASANA</span>
+        </a>
+
+        <!-- Desktop Links -->
+        <nav class="hidden md:flex items-center gap-6 text-xs font-semibold uppercase tracking-widest text-muted">
+          <a href="#masalah" class="hover:text-chalk transition">Masalah</a>
+          <a href="#komunitas" class="hover:text-chalk transition">Komunitas</a>
+          <a href="#simulasi" class="hover:text-chalk transition">Simulasi</a>
+          <a href="#roadmap" class="hover:text-chalk transition">Roadmap</a>
+          <a href="#harga" class="hover:text-chalk transition">Harga</a>
+          <a href="#faq" class="hover:text-chalk transition">FAQ</a>
+        </nav>
+
+        <!-- Primary CTA + Mobile Trigger -->
+        <div class="flex items-center gap-3">
+          <button type="button" onclick="openLeadModal('Starter')"
+            class="hidden sm:inline-flex items-center justify-center px-4 py-2 rounded bg-gold hover:bg-gold-hover text-obsidian text-xs font-extrabold uppercase tracking-wider transition">
+            Coba Sekarang
+          </button>
+          <button id="mobile-menu-btn" type="button" aria-label="Buka navigasi"
+            class="md:hidden p-2 rounded bg-surface border border-hairline text-muted hover:text-chalk transition">
+            <svg id="ico-menu-open" class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="square">
+              <line x1="4" y1="7" x2="20" y2="7" />
+              <line x1="4" y1="12" x2="20" y2="12" />
+              <line x1="4" y1="17" x2="20" y2="17" />
+            </svg>
+            <svg id="ico-menu-close" class="w-5 h-5 hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="square">
+              <line x1="18" y1="6" x2="6" y2="18" />
+              <line x1="6" y1="6" x2="18" y2="18" />
+            </svg>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Mobile Menu -->
+    <div id="mobile-menu" class="hidden md:hidden bg-surface border-t border-hairline px-4 py-4 space-y-1">
+      <a href="#masalah" class="mobile-nav-link block px-3 py-2.5 text-xs font-bold uppercase tracking-widest text-muted hover:text-chalk">Masalah</a>
+      <a href="#komunitas" class="mobile-nav-link block px-3 py-2.5 text-xs font-bold uppercase tracking-widest text-muted hover:text-chalk">Komunitas</a>
+      <a href="#simulasi" class="mobile-nav-link block px-3 py-2.5 text-xs font-bold uppercase tracking-widest text-muted hover:text-chalk">Simulasi</a>
+      <a href="#roadmap" class="mobile-nav-link block px-3 py-2.5 text-xs font-bold uppercase tracking-widest text-muted hover:text-chalk">Roadmap</a>
+      <a href="#harga" class="mobile-nav-link block px-3 py-2.5 text-xs font-bold uppercase tracking-widest text-muted hover:text-chalk">Harga</a>
+      <a href="#faq" class="mobile-nav-link block px-3 py-2.5 text-xs font-bold uppercase tracking-widest text-muted hover:text-chalk">FAQ</a>
+      <div class="pt-3">
+        <button type="button" onclick="openLeadModal('Starter')"
+          class="mobile-nav-link block w-full text-center py-3 rounded bg-gold text-obsidian text-xs font-extrabold uppercase tracking-wider">
+          Coba Sekarang
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ===================================================================== -->
+  <!-- 2. HERO SECTION                                                       -->
+  <!-- ===================================================================== -->
+  <section class="relative bg-arch-grid border-b border-hairline">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 sm:py-20 lg:py-24">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+        <!-- Left Column -->
+        <div class="lg:col-span-7 space-y-6">
+          <div class="inline-flex items-center gap-2.5 px-3 py-1.5 rounded bg-surface border border-hairline">
+            <span class="w-1.5 h-1.5 rounded-full bg-gold"></span>
+            <span class="font-mono-num text-[11px] font-semibold uppercase tracking-widest text-muted">Partner Digital Pertumbuhan Sasana &amp; Gym</span>
+          </div>
+
+          <h1 class="font-display text-5xl sm:text-6xl lg:text-[72px] font-extrabold uppercase leading-[0.94] tracking-tight text-chalk">
+            BANGUN LOYALITAS MEMBER.<br />
+            <span class="text-gold">FOKUS BESARKAN BISNIS.</span>
+          </h1>
+
+          <p class="text-base sm:text-lg text-muted leading-relaxed max-w-xl">
+            Ubah member yang sekadar datang latihan menjadi komunitas loyal jangka panjang lewat aplikasi berlogo sasana Anda sendiri dan follow-up terjadwal yang menjaga mereka terus memperpanjang paket. <strong class="text-chalk font-semibold">Anda cukup fokus melatih, menjaga kualitas kelas, dan mengembangkan bisnis—biar kami yang mengurus seluruh sisi aplikasi, setup, pemeliharaan, hingga pengembangannya tanpa ribet.</strong>
+          </p>
+
+          <div class="flex flex-col sm:flex-row gap-3 pt-2">
+            <button type="button" onclick="openLeadModal('Starter')"
+              class="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded bg-gold hover:bg-gold-hover text-obsidian text-xs font-extrabold uppercase tracking-wider transition">
+              <span>Coba Sekarang</span>
+              <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+            </button>
+            <a href="#simulasi"
+              class="inline-flex items-center justify-center px-6 py-3.5 rounded bg-surface hover:bg-elevated border border-hairline text-chalk text-xs font-bold uppercase tracking-wider transition">
+              Lihat Simulasi Aplikasi
+            </a>
+          </div>
+
+          <!-- Business Outcome Trust Bullets -->
+          <div class="pt-3 border-t border-hairline grid grid-cols-1 sm:grid-cols-3 gap-3 text-xs text-zinc-300">
+            <div class="flex items-start gap-2">
+              <svg class="w-4 h-4 text-gold mt-0.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>
+              <span><strong class="text-chalk font-semibold">Terima Beres</strong> — Kami Setup &amp; Kelola Aplikasinya</span>
+            </div>
+            <div class="flex items-start gap-2">
+              <svg class="w-4 h-4 text-gold mt-0.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>
+              <span><strong class="text-chalk font-semibold">Fokus Retensi</strong> &amp; Perpanjangan Member</span>
+            </div>
+            <div class="flex items-start gap-2">
+              <svg class="w-4 h-4 text-gold mt-0.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>
+              <span><strong class="text-chalk font-semibold">100% Brand</strong> Atas Nama Sasana Anda</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right Column: Editorial Dark Gym Photography + Business Outcomes Overlay -->
+        <div class="lg:col-span-5">
+          <div class="relative bg-surface border border-hairline rounded-lg overflow-hidden">
+            <div class="aspect-[4/5] w-full bg-elevated relative overflow-hidden">
+              <img
+                src="https://images.unsplash.com/photo-1549719386-74dfcbf7dbed?auto=format&fit=crop&w=1000&q=85"
+                onerror="this.src='https://placehold.co/800x1000/18181B/52525B?text=SASANA+GYM'"
+                alt="Suasana latihan di sasana dan gym"
+                class="w-full h-full object-cover editorial-photo"
+              />
+              <div class="absolute inset-0 bg-gradient-to-t from-obsidian via-obsidian/30 to-transparent"></div>
+
+              <!-- Top Floating Outcome Strip -->
+              <div class="absolute top-4 left-4 right-4 grid grid-cols-3 gap-2">
+                <div class="bg-obsidian/90 backdrop-blur-sm border border-hairline rounded p-2.5">
+                  <p class="font-mono-num text-xs font-bold text-gold">Terima Beres</p>
+                  <p class="text-[10px] text-muted mt-0.5">Tanpa Tim IT</p>
+                </div>
+                <div class="bg-obsidian/90 backdrop-blur-sm border border-hairline rounded p-2.5">
+                  <p class="font-mono-num text-xs font-bold text-chalk">0% Komisi</p>
+                  <p class="text-[10px] text-muted mt-0.5">Transaksi</p>
+                </div>
+                <div class="bg-obsidian/90 backdrop-blur-sm border border-hairline rounded p-2.5">
+                  <p class="font-mono-num text-xs font-bold text-chalk">24 Jam</p>
+                  <p class="text-[10px] text-muted mt-0.5">Siap Pakai</p>
+                </div>
+              </div>
+
+              <!-- Bottom Floating Pre-Launch Card -->
+              <div class="absolute bottom-4 left-4 right-4 bg-obsidian/92 backdrop-blur-sm border border-gold/40 rounded p-4 flex items-center justify-between gap-3">
+                <div>
+                  <p class="font-mono-num text-[10px] font-bold uppercase tracking-widest text-gold">Pre-Launch Early Access</p>
+                  <p class="font-mono-num text-lg font-bold text-chalk mt-0.5">Mulai Rp 150rb/bln</p>
+                </div>
+                <button type="button" onclick="openLeadModal('Starter')"
+                  class="px-3.5 py-2 rounded bg-gold hover:bg-gold-hover text-obsidian text-[11px] font-extrabold uppercase tracking-wider shrink-0 transition">
+                  Coba Sekarang
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================================================================== -->
+  <!-- 2B. DONE-FOR-YOU VALUE BLOCK ("ANDA FOKUS BISNIS, KAMI URUS APLIKASI") -->
+  <!-- ===================================================================== -->
+  <section id="terima-beres" class="border-b border-hairline py-14 sm:py-20 bg-surface/50">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="max-w-3xl mb-10">
+        <p class="font-mono-num text-[11px] font-semibold uppercase tracking-widest text-gold mb-2">Layanan Terima Beres</p>
+        <h2 class="font-display text-4xl sm:text-5xl font-extrabold uppercase tracking-tight text-chalk leading-[0.96]">
+          ANDA FOKUS BISNIS. BIAR KAMI YANG URUS APLIKASINYA.
+        </h2>
+        <p class="text-sm sm:text-base text-muted mt-3 leading-relaxed">
+          Waktu pemilik sasana terlalu berharga jika habis untuk mengurus server, perbaikan teknis, atau rekap spreadsheet manual. Kami hadir sebagai tim teknologi Anda di belakang layar.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+        <div class="p-6 rounded-lg bg-obsidian border border-hairline space-y-3">
+          <div class="w-9 h-9 rounded bg-elevated border border-hairline flex items-center justify-center text-gold">
+            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg>
+          </div>
+          <h3 class="font-display text-2xl font-bold uppercase text-chalk">Tanpa Tim IT &amp; Tanpa Ribet Teknis</h3>
+          <p class="text-sm text-muted leading-relaxed">
+            Anda tidak perlu pusing memikirkan server, bug, atau update sistem. Tim Sasana menangani seluruh operasional teknis di belakang layar agar aplikasi selalu siap dipakai.
+          </p>
+        </div>
+
+        <div class="p-6 rounded-lg bg-obsidian border border-hairline space-y-3">
+          <div class="w-9 h-9 rounded bg-elevated border border-hairline flex items-center justify-center text-gold">
+            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+          </div>
+          <h3 class="font-display text-2xl font-bold uppercase text-chalk">Setup Cepat, Langsung Pakai</h3>
+          <p class="text-sm text-muted leading-relaxed">
+            Cukup kirim logo, warna brand, daftar paket, dan jadwal kelas Anda—tim kami yang menyiapkan aplikasi siap pakai atas nama sasana Anda dalam 24 jam.
+          </p>
+        </div>
+
+        <div class="p-6 rounded-lg bg-obsidian border border-hairline space-y-3">
+          <div class="w-9 h-9 rounded bg-elevated border border-hairline flex items-center justify-center text-gold">
+            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+          </div>
+          <h3 class="font-display text-2xl font-bold uppercase text-chalk">Pendampingan Berkelanjutan</h3>
+          <p class="text-sm text-muted leading-relaxed">
+            Setiap ada perubahan kebutuhan operasional, Anda tinggal fokus ke member dan coach. Tim kami yang memastikan aplikasi berjalan mulus dan terus berkembang setiap hari.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================================================================== -->
+  <!-- 3. PAIN VS SOLUTION COMPARISON (#masalah)                             -->
+  <!-- ===================================================================== -->
+  <section id="masalah" class="border-b border-hairline py-16 sm:py-24">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="max-w-2xl mb-12">
+        <p class="font-mono-num text-[11px] font-semibold uppercase tracking-widest text-gold mb-2">Transformasi Bisnis Sasana</p>
+        <h2 class="font-display text-4xl sm:text-5xl font-extrabold uppercase tracking-tight text-chalk leading-none">
+          HENTIKAN KEBOCORAN MEMBER KARENA OPERASIONAL MANUAL.
+        </h2>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 border border-hairline rounded-lg overflow-hidden bg-surface">
+        <!-- Left: Cara Lama -->
+        <div class="p-6 sm:p-8 lg:p-10 border-b md:border-b-0 md:border-r border-hairline">
+          <div class="flex items-center justify-between pb-5 mb-6 border-b border-hairline">
+            <h3 class="font-display text-2xl font-bold uppercase text-muted">Cara Lama (Chat WA &amp; Spreadsheet)</h3>
+            <span class="font-mono-num text-[10px] uppercase tracking-widest text-subtle">Manual</span>
+          </div>
+          <ul class="space-y-4 text-sm text-muted">
+            <li class="flex items-start gap-3">
+              <svg class="w-4 h-4 text-rose-500 mt-0.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+              <span><strong class="text-chalk font-semibold">Member hilang diam-diam:</strong> Tidak ada pengingat saat paket hampir habis, baru sadar setelah member tidak datang berbulan-bulan.</span>
+            </li>
+            <li class="flex items-start gap-3">
+              <svg class="w-4 h-4 text-rose-500 mt-0.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+              <span><strong class="text-chalk font-semibold">Waktu Owner habis urus rekap:</strong> Sibuk membalas chat jadwal, mengecek bukti transfer satu per satu, dan mencocokkan absensi manual.</span>
+            </li>
+            <li class="flex items-start gap-3">
+              <svg class="w-4 h-4 text-rose-500 mt-0.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+              <span><strong class="text-chalk font-semibold">Data tercecer tanpa kendali:</strong> Sulit melihat member paling loyal, paket terlaris, dan proyeksi omzet bulanan secara cepat.</span>
+            </li>
+          </ul>
+        </div>
+
+        <!-- Right: Dengan Sasana -->
+        <div class="p-6 sm:p-8 lg:p-10 bg-elevated/40">
+          <div class="flex items-center justify-between pb-5 mb-6 border-b border-hairline">
+            <h3 class="font-display text-2xl font-bold uppercase text-chalk">Dengan Sasana (Terima Beres)</h3>
+            <span class="font-mono-num text-[10px] font-bold uppercase tracking-widest text-gold">Terukur</span>
+          </div>
+          <ul class="space-y-4 text-sm text-zinc-300">
+            <li class="flex items-start gap-3">
+              <svg class="w-4 h-4 text-gold mt-0.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>
+              <span><strong class="text-chalk font-semibold">Loyalitas &amp; perpanjangan terjaga:</strong> Pengingat terjadwal H-7 &amp; H-3 membantu tim menyapa member di momen paling tepat untuk renewal.</span>
+            </li>
+            <li class="flex items-start gap-3">
+              <svg class="w-4 h-4 text-gold mt-0.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>
+              <span><strong class="text-chalk font-semibold">Pengalaman member lebih profesional:</strong> Booking kelas, cek sisa sesi, dan perpanjang paket langsung dari aplikasi berlogo sasana Anda.</span>
+            </li>
+            <li class="flex items-start gap-3">
+              <svg class="w-4 h-4 text-gold mt-0.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>
+              <span><strong class="text-chalk font-semibold">Owner pantau bisnis dari mana saja:</strong> Omzet, retensi, dan kinerja harian tersaji otomatis—tanpa Anda harus mengurus sisi teknis aplikasi.</span>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================================================================== -->
+  <!-- 3B. RETENTION, COMMUNITY & LOYALTY SECTION (#komunitas)               -->
+  <!-- ===================================================================== -->
+  <section id="komunitas" class="border-b border-hairline py-16 sm:py-24 bg-obsidian">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <!-- Section Header -->
+      <div class="max-w-3xl mb-12">
+        <p class="font-mono-num text-[11px] font-semibold uppercase tracking-widest text-gold mb-2">Retensi &amp; Pertumbuhan Bisnis</p>
+        <h2 class="font-display text-4xl sm:text-5xl font-extrabold uppercase tracking-tight text-chalk leading-[0.96]">
+          BANGUN KOMUNITAS &amp; LOYALITAS MEMBERSHIP ANDA.
+        </h2>
+        <p class="text-sm sm:text-base text-muted mt-4 leading-relaxed">
+          Gym yang bertahan lama tidak hanya mengandalkan promo member baru, tetapi membangun komunitas yang membuat member betah, aktif latihan, dan dengan senang hati memperpanjang paket setiap bulan.
+        </p>
+      </div>
+
+      <!-- 4-Card Architectural Bento Grid -->
+      <div class="grid grid-cols-1 md:grid-cols-2 border-t border-l border-hairline">
+        <!-- Card 1 -->
+        <div class="p-6 sm:p-8 border-r border-b border-hairline bg-surface/50 flex flex-col justify-between gap-5">
+          <div class="flex items-center justify-between">
+            <div class="w-10 h-10 rounded bg-elevated border border-hairline flex items-center justify-center text-gold">
+              <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 2.5L4.5 5.5v6c0 4.6 3.2 8.7 7.5 10 4.3-1.3 7.5-5.4 7.5-10v-6L12 2.5z"/>
+                <path d="M9 12l2 2 4-4"/>
+              </svg>
+            </div>
+            <span class="font-mono-num text-[10px] font-bold uppercase tracking-widest text-subtle">01 / RUMAH KOMUNITAS</span>
+          </div>
+          <div>
+            <h3 class="font-display text-2xl sm:text-3xl font-extrabold uppercase text-chalk leading-tight">
+              Komunitas yang Punya "Rumah" Sendiri
+            </h3>
+            <p class="text-sm text-muted mt-2.5 leading-relaxed">
+              Member yang merasa menjadi bagian dari komunitas jauh lebih betah dan jarang pindah ke tempat lain. Hadirkan aplikasi berlogo sasana Anda di layar utama HP mereka agar brand Anda selalu hadir setiap hari.
+            </p>
+          </div>
+        </div>
+
+        <!-- Card 2 -->
+        <div class="p-6 sm:p-8 border-r border-b border-hairline bg-surface/50 flex flex-col justify-between gap-5">
+          <div class="flex items-center justify-between">
+            <div class="w-10 h-10 rounded bg-elevated border border-hairline flex items-center justify-center text-gold">
+              <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="12" cy="12" r="10"/>
+                <polyline points="12 6 12 12 16 14"/>
+              </svg>
+            </div>
+            <span class="font-mono-num text-[10px] font-bold uppercase tracking-widest text-subtle">02 / FOLLOW-UP TERJADWAL</span>
+          </div>
+          <div>
+            <h3 class="font-display text-2xl sm:text-3xl font-extrabold uppercase text-chalk leading-tight">
+              Follow-Up Terjadwal, Cegah Member Hilang Diam-Diam
+            </h3>
+            <p class="text-sm text-muted mt-2.5 leading-relaxed">
+              Kebanyakan gym kehilangan member bukan karena kelasnya buruk, tapi karena tidak ada pengingat saat paket hampir habis. Dengan pengingat terjadwal (<strong class="text-chalk font-semibold">H-7 &amp; H-3</strong>), Anda menyapa mereka di momen paling tepat untuk perpanjangan.
+            </p>
+          </div>
+        </div>
+
+        <!-- Card 3 -->
+        <div class="p-6 sm:p-8 border-r border-b border-hairline bg-surface/50 flex flex-col justify-between gap-5">
+          <div class="flex items-center justify-between">
+            <div class="w-10 h-10 rounded bg-elevated border border-hairline flex items-center justify-center text-gold">
+              <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                <polyline points="22 7 13.5 15.5 8.5 10.5 2 17"/>
+                <polyline points="16 7 22 7 22 13"/>
+              </svg>
+            </div>
+            <span class="font-mono-num text-[10px] font-bold uppercase tracking-widest text-subtle">03 / LOYALITAS &amp; WORD OF MOUTH</span>
+          </div>
+          <div>
+            <h3 class="font-display text-2xl sm:text-3xl font-extrabold uppercase text-chalk leading-tight">
+              Dari Sekadar Datang Latihan Jadi Member Loyal
+            </h3>
+            <p class="text-sm text-muted mt-2.5 leading-relaxed">
+              Ketika jadwal mudah diakses, sisa sesi transparan, dan pengalaman daftar terasa profesional, kepercayaan member meningkat drastis—mendorong <em class="not-italic text-chalk font-medium">repeat order</em> dan rekomendasi ke teman-teman mereka (<em class="not-italic text-chalk font-medium">word of mouth</em>).
+            </p>
+          </div>
+        </div>
+
+        <!-- Card 4 -->
+        <div class="p-6 sm:p-8 border-r border-b border-hairline bg-surface/50 flex flex-col justify-between gap-5">
+          <div class="flex items-center justify-between">
+            <div class="w-10 h-10 rounded bg-elevated border border-hairline flex items-center justify-center text-gold">
+              <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                <ellipse cx="12" cy="5" rx="9" ry="3"/>
+                <path d="M3 5v14c0 1.66 4.03 3 9 3s9-1.34 9-3V5"/>
+                <path d="M3 12c0 1.66 4.03 3 9 3s9-1.34 9-3"/>
+              </svg>
+            </div>
+            <span class="font-mono-num text-[10px] font-bold uppercase tracking-widest text-subtle">04 / ASET DATABASE</span>
+          </div>
+          <div>
+            <h3 class="font-display text-2xl sm:text-3xl font-extrabold uppercase text-chalk leading-tight">
+              Aset Database Milik Anda Sepenuhnya
+            </h3>
+            <p class="text-sm text-muted mt-2.5 leading-relaxed">
+              Ubah ribuan chat WhatsApp yang tercecer menjadi database member yang rapi. Ketahui siapa member paling aktif, paket mana yang paling diminati, dan jaga cashflow bulanan tetap stabil dan terukur.
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Bottom ROI Callout Bar -->
+      <div class="mt-8 p-6 sm:p-8 rounded-lg bg-surface border border-hairline border-l-4 border-l-gold flex flex-col lg:flex-row items-start lg:items-center justify-between gap-6">
+        <div class="max-w-3xl">
+          <p class="font-mono-num text-[10px] font-bold uppercase tracking-widest text-gold mb-1.5">Realita Bisnis Membership</p>
+          <p class="text-sm sm:text-base text-zinc-200 leading-relaxed">
+            <strong class="text-chalk font-bold">Biaya mencari member baru 5x lebih mahal</strong> daripada mempertahankan member yang sudah ada. Mulai bangun ekosistem loyalitas sasana Anda hari ini—tanpa pusing urusan teknis.
+          </p>
+        </div>
+        <button type="button" onclick="openLeadModal('Starter')"
+          class="w-full lg:w-auto px-6 py-3.5 rounded bg-gold hover:bg-gold-hover text-obsidian text-xs font-extrabold uppercase tracking-widest shrink-0 transition">
+          Coba Sekarang
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================================================================== -->
+  <!-- 4. INTERACTIVE 3-ROLE MOBILE APP SIMULATOR (#simulasi)                -->
+  <!-- ===================================================================== -->
+  <section id="simulasi" class="border-b border-hairline py-16 sm:py-24 bg-surface/40">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-start">
+
+        <!-- Left Column: Brand Presets & 3 Guided Scenarios -->
+        <div class="lg:col-span-5 space-y-7 lg:sticky lg:top-24">
+          <div>
+            <p class="font-mono-num text-[11px] font-semibold uppercase tracking-widest text-gold mb-2">Simulasi 3 Role Langsung</p>
+            <h2 class="font-display text-4xl sm:text-5xl font-extrabold uppercase tracking-tight text-chalk leading-[0.96]">
+              MEMBER, ADMIN GYM, DAN OWNER SALING SINKRON REAL-TIME.
+            </h2>
+            <p class="text-sm text-muted mt-3 leading-relaxed">
+              Uji langsung bagaimana transaksi yang dikirim Member dan disetujui Admin Gym langsung masuk ke laporan keuangan dan grafik omzet Owner secara otomatis.
+            </p>
+          </div>
+
+          <!-- 4 White-Label Brand Presets -->
+          <div class="space-y-2.5">
+            <div class="flex items-center justify-between">
+              <span class="font-mono-num text-[11px] font-semibold uppercase tracking-widest text-muted">1. Pilih Brand White-Label</span>
+              <span id="active-preset-label" class="font-mono-num text-[11px] text-gold font-semibold">Arena Tinju</span>
+            </div>
+            <div class="grid grid-cols-2 gap-2" id="brand-preset-buttons"></div>
+          </div>
+
+          <!-- 3 Guided Interactive Demo Scenarios -->
+          <div class="space-y-2.5">
+            <span class="font-mono-num text-[11px] font-semibold uppercase tracking-widest text-muted block">2. Skenario Demo Terpandu</span>
+
+            <button type="button" onclick="runScenario(1)"
+              class="w-full text-left p-3.5 rounded-lg bg-surface hover:bg-elevated border border-hairline hover:border-gold/50 transition flex items-start gap-3 group">
+              <span class="font-mono-num text-xs font-bold text-gold pt-0.5">01</span>
+              <div class="flex-1 min-w-0">
+                <p class="text-xs font-bold text-chalk group-hover:text-gold transition">Alur Transaksi End-to-End</p>
+                <p class="text-[11px] text-muted mt-0.5 leading-relaxed">Member beli paket &amp; upload bukti m-BCA &rarr; Admin Gym validasi &rarr; Omzet &amp; grafik Owner langsung bertambah.</p>
+              </div>
+            </button>
+
+            <button type="button" onclick="runScenario(2)"
+              class="w-full text-left p-3.5 rounded-lg bg-surface hover:bg-elevated border border-hairline hover:border-gold/50 transition flex items-start gap-3 group">
+              <span class="font-mono-num text-xs font-bold text-gold pt-0.5">02</span>
+              <div class="flex-1 min-w-0">
+                <p class="text-xs font-bold text-chalk group-hover:text-gold transition">QR Check-in &amp; Aktivasi Paket</p>
+                <p class="text-[11px] text-muted mt-0.5 leading-relaxed">Admin Gym scan kamera QR &rarr; Sesi terpotong, masa aktif 30 hari dimulai, &amp; tercatat di log audit Owner.</p>
+              </div>
+            </button>
+
+            <button type="button" onclick="runScenario(3)"
+              class="w-full text-left p-3.5 rounded-lg bg-surface hover:bg-elevated border border-hairline hover:border-gold/50 transition flex items-start gap-3 group">
+              <span class="font-mono-num text-xs font-bold text-gold pt-0.5">03</span>
+              <div class="flex-1 min-w-0">
+                <p class="text-xs font-bold text-chalk group-hover:text-gold transition">Analitik &amp; Laporan Owner</p>
+                <p class="text-[11px] text-muted mt-0.5 leading-relaxed">Masuk langsung ke Dashboard Owner: grafik 6 bulan, donut paket, jam ramai, &amp; export laporan CSV.</p>
+              </div>
+            </button>
+          </div>
+
+          <div class="flex items-center justify-between pt-2 border-t border-hairline">
+            <span class="text-[11px] text-subtle">State tersimpan lokal di browser.</span>
+            <button type="button" onclick="resetSimState()"
+              class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded bg-surface hover:bg-elevated border border-hairline text-xs font-semibold text-muted hover:text-chalk transition">
+              <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/></svg>
+              Reset Demo
+            </button>
+          </div>
+        </div>
+
+        <!-- Right Column: Realistic iPhone Frame with 3-Role Switcher -->
+        <div class="lg:col-span-7 flex flex-col items-center">
+          <!-- 3-Role Segmented Switcher -->
+          <div class="w-full max-w-[408px] mb-3 bg-surface border border-hairline p-1 rounded-xl grid grid-cols-3 gap-1">
+            <button id="sim-btn-member" type="button" onclick="simSwitchRole('member')"
+              class="py-2 px-2 rounded-lg text-[11px] font-bold transition flex items-center justify-center gap-1">
+              <span>Member</span>
+            </button>
+            <button id="sim-btn-admin" type="button" onclick="simSwitchRole('admin')"
+              class="py-2 px-2 rounded-lg text-[11px] font-bold transition flex items-center justify-center gap-1 relative">
+              <span>Admin Gym</span>
+              <span id="sim-admin-badge" class="hidden px-1.5 py-0.5 rounded-full bg-obsidian text-chalk font-mono-num text-[9px] font-bold leading-none">1</span>
+            </button>
+            <button id="sim-btn-owner" type="button" onclick="simSwitchRole('owner')"
+              class="py-2 px-2 rounded-lg text-[11px] font-bold transition flex items-center justify-center gap-1">
+              <span>Owner</span>
+            </button>
+          </div>
+
+          <!-- iPhone Hardware Bezel -->
+          <div class="w-full max-w-[408px] h-[756px] bg-obsidian rounded-[42px] border-[6px] border-[#1F1F23] shadow-[0_32px_80px_-20px_rgba(0,0,0,0.95)] ring-1 ring-white/10 flex flex-col overflow-hidden relative">
+            <!-- Status Bar -->
+            <div class="flex items-center justify-between px-6 pt-3 pb-2 bg-obsidian text-[11px] font-mono-num font-semibold text-chalk shrink-0 select-none">
+              <span id="sim-clock">20:04</span>
+              <div class="w-24 h-4 bg-[#141417] rounded-full border border-white/10"></div>
+              <div class="flex items-center gap-1.5 text-muted">
+                <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"><path d="M12 20h.01"/><path d="M2 8.82a15 15 0 0 1 20 0"/><path d="M5 12.859a10 10 0 0 1 14 0"/><path d="M8.5 16.429a5 5 0 0 1 7 0"/></svg>
+                <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"><rect width="16" height="10" x="2" y="7" rx="2"/><line x1="22" x2="22" y1="11" y2="13"/></svg>
+              </div>
+            </div>
+
+            <!-- Dynamic Scrollable Screen -->
+            <div id="sim-viewport" class="flex-1 overflow-y-auto sim-scroll pb-6 bg-obsidian"></div>
+
+            <!-- Dynamic Bottom Navigation -->
+            <nav id="sim-bottom-nav" class="bg-[#0D0D10]/95 backdrop-blur-md border-t border-hairline px-1.5 pt-2 pb-3 flex items-center justify-around shrink-0 z-20"></nav>
+
+            <!-- Toast Container -->
+            <div id="sim-toast-root" class="pointer-events-none absolute top-12 left-3.5 right-3.5 z-50 flex flex-col gap-2"></div>
+
+            <!-- Bottom Sheet Overlay -->
+            <div id="sim-sheet-root" class="hidden absolute inset-0 z-50 bg-black/75 backdrop-blur-[2px] flex items-end justify-center animate-fade-in" onclick="simHandleSheetBackdrop(event)">
+              <div class="w-full max-h-[88%] bg-surface border-t border-white/15 rounded-t-[26px] shadow-2xl overflow-hidden flex flex-col animate-sheet-up">
+                <div class="w-full pt-2.5 pb-1 flex justify-center shrink-0">
+                  <div class="w-9 h-1 rounded-full bg-white/20"></div>
+                </div>
+                <div id="sim-sheet-body" class="flex-1 overflow-y-auto sim-scroll"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================================================================== -->
+  <!-- 5. 3-ROLE ARCHITECTURE & CORE FEATURES (#fitur)                       -->
+  <!-- ===================================================================== -->
+  <section id="fitur" class="border-b border-hairline py-16 sm:py-24">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="max-w-2xl mb-12">
+        <p class="font-mono-num text-[11px] font-semibold uppercase tracking-widest text-gold mb-2">Arsitektur 3 Role &amp; Batasan Akses</p>
+        <h2 class="font-display text-4xl sm:text-5xl font-extrabold uppercase tracking-tight text-chalk leading-none">
+          SETIAP PERAN PUNYA TAMPILAN DAN HAK AKSES YANG TEPAT.
+        </h2>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 border-t border-l border-hairline">
+        <!-- Role 1: Member -->
+        <div class="p-6 sm:p-8 border-r border-b border-hairline bg-obsidian flex flex-col justify-between gap-6">
+          <div>
+            <span class="font-mono-num text-xs font-bold text-gold">ROLE 01</span>
+            <h3 class="font-display text-3xl font-extrabold uppercase text-chalk mt-2 mb-3">Member</h3>
+            <p class="text-sm text-muted leading-relaxed mb-4">Pengalaman aplikasi pribadi berlogo sasana Anda di layar utama HP member.</p>
+            <ul class="space-y-2.5 text-xs text-zinc-300">
+              <li class="flex items-start gap-2"><span class="text-gold font-bold">/</span> Booking &amp; batal kelas mandiri</li>
+              <li class="flex items-start gap-2"><span class="text-gold font-bold">/</span> Kartu QR check-in &amp; pantau sisa sesi</li>
+              <li class="flex items-start gap-2"><span class="text-gold font-bold">/</span> Beli paket &amp; upload bukti QRIS / transfer</li>
+              <li class="flex items-start gap-2"><span class="text-gold font-bold">/</span> Aturan Unlimited 1x/hari &amp; aktif sejak latihan pertama</li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- Role 2: Admin Gym -->
+        <div class="p-6 sm:p-8 border-r border-b border-hairline bg-obsidian flex flex-col justify-between gap-6">
+          <div>
+            <span class="font-mono-num text-xs font-bold text-gold">ROLE 02</span>
+            <h3 class="font-display text-3xl font-extrabold uppercase text-chalk mt-2 mb-3">Admin Gym</h3>
+            <p class="text-sm text-muted leading-relaxed mb-4">Khusus staf resepsionis atau operasional harian tanpa akses ke laporan keuangan perusahaan.</p>
+            <ul class="space-y-2.5 text-xs text-zinc-300">
+              <li class="flex items-start gap-2"><span class="text-gold font-bold">/</span> Scan kamera QR untuk absensi &amp; potong sesi</li>
+              <li class="flex items-start gap-2"><span class="text-gold font-bold">/</span> Kelola jadwal kelas &amp; paket harga (CRUD)</li>
+              <li class="flex items-start gap-2"><span class="text-gold font-bold">/</span> Validasi bukti transfer member 1 klik</li>
+              <li class="flex items-start gap-2"><span class="text-gold font-bold">/</span> Kustomisasi branding white-label gym</li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- Role 3: Owner -->
+        <div class="p-6 sm:p-8 border-r border-b border-hairline bg-surface/60 flex flex-col justify-between gap-6">
+          <div>
+            <span class="font-mono-num text-xs font-bold text-gold">ROLE 03</span>
+            <h3 class="font-display text-3xl font-extrabold uppercase text-chalk mt-2 mb-3">Owner</h3>
+            <p class="text-sm text-muted leading-relaxed mb-4">Dashboard eksekutif untuk memantau kesehatan bisnis, omzet, dan transparansi tim dari mana saja.</p>
+            <ul class="space-y-2.5 text-xs text-zinc-200">
+              <li class="flex items-start gap-2"><span class="text-gold font-bold">/</span> Grafik tren omzet &amp; pertumbuhan member 6 bulan</li>
+              <li class="flex items-start gap-2"><span class="text-gold font-bold">/</span> Komposisi pendapatan per paket &amp; okupansi harian</li>
+              <li class="flex items-start gap-2"><span class="text-gold font-bold">/</span> Laporan transaksi bulanan lengkap + Export CSV</li>
+              <li class="flex items-start gap-2"><span class="text-gold font-bold">/</span> Jejak audit (log aktivitas) setiap aksi Admin Gym</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <!-- ROADMAP (#roadmap) -->
+      <div id="roadmap" class="mt-16 pt-16 border-t border-hairline">
+        <div class="max-w-3xl mb-10">
+          <p class="font-mono-num text-[11px] font-semibold uppercase tracking-widest text-gold mb-2">Pengembangan Berkelanjutan &amp; Request Fitur Premium</p>
+          <h3 class="font-display text-3xl sm:text-4xl font-extrabold uppercase tracking-tight text-chalk leading-none">
+            FITUR TERUS BERKEMBANG. REQUEST FITUR EKSKLUSIF PAKET PREMIUM.
+          </h3>
+          <p class="text-sm text-muted mt-3 leading-relaxed">
+            Sasana terus bertumbuh bersama bisnis Anda. Seluruh pengguna—termasuk Paket Starter—tetap mendapatkan update fitur inti yang dirilis secara umum. Khusus bagi pelanggan <strong class="text-chalk font-semibold">Paket Premium &amp; Multi-Cabang</strong>, Anda mendapatkan hak eksklusif untuk mengajukan <strong class="text-chalk font-semibold">request fitur</strong> dan menentukan prioritas pengembangan tahap berikutnya.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+          <!-- Tahap 1: Tersedia Sekarang -->
+          <div class="p-6 rounded-lg bg-surface border border-gold/50 flex flex-col justify-between gap-5">
+            <div>
+              <div class="flex items-center justify-between gap-2 mb-3">
+                <span class="font-mono-num text-[10px] font-bold uppercase tracking-widest text-gold">Tahap 1 • Tersedia Sekarang</span>
+                <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
+              </div>
+              <h4 class="font-display text-2xl font-bold uppercase text-chalk mb-3">Platform Operasional Siap Pakai</h4>
+              <p class="text-xs text-muted leading-relaxed">
+                Aplikasi White-Label PWA berlogo sasana Anda, booking jadwal &amp; kuota kelas, absensi kamera QR check-in, validasi pembayaran 0% komisi, kelola jadwal &amp; paket, hingga dashboard laporan lengkap untuk Owner.
+              </p>
+            </div>
+            <div class="pt-4 border-t border-hairline flex items-center justify-between text-[11px]">
+              <span class="font-mono-num text-emerald-400 font-semibold">Aktif dalam 24 Jam</span>
+              <span class="text-subtle">Siap digunakan</span>
+            </div>
+          </div>
+
+          <!-- Tahap 2: Teaser / Terkunci -->
+          <div class="p-6 rounded-lg bg-surface/80 border border-hairline relative overflow-hidden flex flex-col justify-between gap-5">
+            <div>
+              <div class="flex items-center justify-between gap-2 mb-3">
+                <span class="font-mono-num text-[10px] font-bold uppercase tracking-widest text-muted">Tahap 2 • Segera Diumumkan</span>
+                <span class="w-7 h-7 rounded bg-elevated border border-hairline flex items-center justify-center text-gold">
+                  <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+                    <rect width="18" height="11" x="3" y="11" rx="2" ry="2" />
+                    <path d="M7 11V7a5 5 0 0 1 10 0v4" />
+                  </svg>
+                </span>
+              </div>
+              <h4 class="font-display text-2xl font-bold uppercase text-chalk mb-2.5">Eksklusif Early Access</h4>
+              <p class="text-xs text-muted leading-relaxed">
+                Rilis besar berikutnya sengaja kami simpan terlebih dahulu dan dibuka paling awal bagi pemilik sasana di gelombang Early Access—disusun dari prioritas kebutuhan operasional yang paling banyak diminta di lapangan.
+              </p>
+
+              <!-- Editorial Redacted Teaser Bars -->
+              <div class="mt-4 p-3 rounded bg-obsidian border border-hairline space-y-2 select-none" aria-hidden="true">
+                <div class="flex items-center justify-between">
+                  <span class="font-mono-num text-[9px] uppercase tracking-widest text-gold/80">Detail Rilis Terkunci</span>
+                  <span class="font-mono-num text-[9px] text-subtle">CLASSIFIED</span>
+                </div>
+                <div class="h-2 w-4/5 rounded-sm bg-zinc-800/90 blur-[1.5px]"></div>
+                <div class="h-2 w-3/5 rounded-sm bg-zinc-800/70 blur-[1.5px]"></div>
+              </div>
+            </div>
+            <div class="pt-4 border-t border-hairline flex items-center justify-between text-[11px]">
+              <span class="font-mono-num text-muted">Akses Awal Founding Member</span>
+              <span class="font-mono-num text-[10px] text-gold font-semibold">LOCKED</span>
+            </div>
+          </div>
+
+          <!-- Tahap Selanjutnya: Dibangun Bersama Owner Premium -->
+          <div class="p-6 rounded-lg bg-surface/80 border border-hairline relative overflow-hidden flex flex-col justify-between gap-5">
+            <div>
+              <div class="flex items-center justify-between gap-2 mb-3">
+                <span class="font-mono-num text-[10px] font-bold uppercase tracking-widest text-muted">Tahap Selanjutnya • Khusus Premium</span>
+                <span class="w-7 h-7 rounded bg-elevated border border-hairline flex items-center justify-center text-gold">
+                  <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M12 3l1.9 5.8L20 10.7l-5 3.6 1.9 5.7L12 16.4 7.1 20 9 14.3l-5-3.6 6.1-1.9L12 3z" />
+                  </svg>
+                </span>
+              </div>
+              <h4 class="font-display text-2xl font-bold uppercase text-chalk mb-2.5">Request Fitur &amp; Voting Owner</h4>
+              <p class="text-xs text-muted leading-relaxed">
+                Pelanggan <strong class="text-chalk font-semibold">Paket Premium &amp; Multi-Cabang</strong> memiliki akses eksklusif untuk mengusulkan fitur baru dan memvoting prioritas pengembangan. Update fitur inti yang dirilis umum tetap otomatis tersedia bagi semua paket.
+              </p>
+
+              <!-- Editorial Redacted Teaser Bars -->
+              <div class="mt-4 p-3 rounded bg-obsidian border border-hairline space-y-2 select-none" aria-hidden="true">
+                <div class="flex items-center justify-between">
+                  <span class="font-mono-num text-[9px] uppercase tracking-widest text-muted">Antrean Request Premium</span>
+                  <span class="font-mono-num text-[9px] text-gold">VOTING AKTIF</span>
+                </div>
+                <div class="h-2 w-11/12 rounded-sm bg-zinc-800/90 blur-[1.5px]"></div>
+                <div class="h-2 w-2/3 rounded-sm bg-zinc-800/70 blur-[1.5px]"></div>
+              </div>
+            </div>
+            <div class="pt-4 border-t border-hairline flex items-center justify-between text-[11px]">
+              <span class="font-mono-num text-muted">Eksklusif Paket Premium</span>
+              <span class="font-mono-num text-[10px] text-gold font-semibold">TERBUKA</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Subtle Roadmap CTA -->
+        <div class="mt-6 p-5 sm:p-6 rounded-lg bg-surface border border-hairline flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+          <div>
+            <p class="font-mono-num text-[10px] font-bold uppercase tracking-widest text-gold">Akses Eksklusif Paket Premium</p>
+            <p class="text-sm text-zinc-200 mt-1">
+              Ingin ikut menentukan arah fitur tahap berikutnya sesuai kebutuhan sasana Anda? Pilih Paket Premium dan ajukan langsung ke tim produk kami.
+            </p>
+          </div>
+          <button type="button" onclick="openLeadModal('Premium')"
+            class="w-full sm:w-auto px-5 py-3 rounded bg-elevated hover:bg-white/10 border border-gold/50 text-gold text-xs font-extrabold uppercase tracking-widest shrink-0 transition">
+            Pilih Premium &amp; Bentuk Tahap 2
+          </button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================================================================== -->
+  <!-- 6. PRICING SECTION (#harga) — 3 TIER RESPONSIF                        -->
+  <!-- ===================================================================== -->
+  <section id="harga" class="border-b border-hairline py-16 sm:py-24 bg-surface/40">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="max-w-3xl mb-12">
+        <p class="font-mono-num text-[11px] font-semibold uppercase tracking-widest text-gold mb-2">Harga Pre-Launch Founding Member</p>
+        <h2 class="font-display text-4xl sm:text-5xl font-extrabold uppercase tracking-tight text-chalk leading-[0.96]">
+          TRANSPARAN, TANPA KOMISI TRANSAKSI.
+        </h2>
+        <p class="text-sm sm:text-base text-muted mt-3 leading-relaxed">
+          Kunci harga Pre-Launch selamanya selama berlangganan aktif. Seluruh pembayaran member masuk 100% langsung ke rekening sasana Anda tanpa potongan apa pun.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-3 gap-6 items-stretch">
+        <!-- TIER 1: STARTER -->
+        <div class="p-6 sm:p-8 rounded-lg bg-obsidian border border-hairline flex flex-col justify-between gap-8">
+          <div class="space-y-6">
+            <div>
+              <div class="flex items-center justify-between gap-2">
+                <h3 class="font-display text-3xl font-extrabold uppercase text-chalk">Paket Starter</h3>
+                <span class="px-2 py-0.5 rounded bg-elevated border border-hairline font-mono-num text-[10px] font-bold text-gold">HEMAT 50%</span>
+              </div>
+              <p class="text-xs text-muted mt-1.5">Untuk sasana rintisan yang ingin operasional rapi &amp; profesional.</p>
+            </div>
+
+            <div class="pb-6 border-b border-hairline">
+              <p class="font-mono-num text-xs text-subtle line-through">Rp 300.000 / bulan</p>
+              <div class="flex items-baseline gap-1.5 mt-1">
+                <span class="font-mono-num text-3xl sm:text-4xl font-extrabold text-chalk">Rp 150.000</span>
+                <span class="text-xs text-muted">/bulan</span>
+              </div>
+              <p class="font-mono-num text-[10px] text-gold mt-1.5 uppercase tracking-wider">Harga Pre-Launch Terkunci</p>
+            </div>
+
+            <ul class="space-y-3 text-xs sm:text-sm text-zinc-300">
+              <li class="flex items-start gap-2.5">
+                <svg class="w-4 h-4 text-gold mt-0.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>
+                <span><strong class="text-chalk font-semibold">Maksimal 150 member aktif</strong></span>
+              </li>
+              <li class="flex items-start gap-2.5">
+                <svg class="w-4 h-4 text-gold mt-0.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>
+                <span><strong class="text-chalk font-semibold">1 akun Admin Gym</strong></span>
+              </li>
+              <li class="flex items-start gap-2.5">
+                <svg class="w-4 h-4 text-gold mt-0.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>
+                <span>Aplikasi white-label berlogo &amp; warna sasana Anda</span>
+              </li>
+              <li class="flex items-start gap-2.5">
+                <svg class="w-4 h-4 text-gold mt-0.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>
+                <span>Booking jadwal &amp; QR check-in kamera HP</span>
+              </li>
+              <li class="flex items-start gap-2.5">
+                <svg class="w-4 h-4 text-gold mt-0.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>
+                <span>Verifikasi bukti transfer 0% komisi</span>
+              </li>
+              <li class="flex items-start gap-2.5">
+                <svg class="w-4 h-4 text-gold mt-0.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>
+                <span>Setup awal dibantu tim Sasana</span>
+              </li>
+              <li class="flex items-start gap-2.5">
+                <svg class="w-4 h-4 text-gold mt-0.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>
+                <span>Update fitur inti berkala</span>
+              </li>
+            </ul>
+          </div>
+
+          <button type="button" onclick="openLeadModal('Starter')"
+            class="w-full py-3.5 rounded bg-elevated hover:bg-white/10 border border-hairline text-chalk text-xs font-extrabold uppercase tracking-widest transition">
+            Coba Sekarang
+          </button>
+        </div>
+
+        <!-- TIER 2: PREMIUM (PALING POPULER) -->
+        <div class="p-6 sm:p-8 rounded-lg bg-surface border-2 border-gold relative flex flex-col justify-between gap-8 shadow-[0_24px_60px_-20px_rgba(217,155,22,0.18)]">
+          <div class="absolute -top-3 left-6 px-3 py-1 rounded bg-gold text-obsidian font-mono-num text-[10px] font-extrabold uppercase tracking-widest">
+            Paling Populer
+          </div>
+
+          <div class="space-y-6 pt-1">
+            <div>
+              <div class="flex items-center justify-between gap-2">
+                <h3 class="font-display text-3xl font-extrabold uppercase text-chalk">Paket Premium</h3>
+                <span class="px-2 py-0.5 rounded bg-gold/15 border border-gold/40 font-mono-num text-[10px] font-bold text-gold">HEMAT 40%</span>
+              </div>
+              <p class="text-xs text-muted mt-1.5">Untuk sasana berkembang yang butuh analitik penuh &amp; hak request fitur.</p>
+            </div>
+
+            <div class="pb-6 border-b border-hairline">
+              <p class="font-mono-num text-xs text-subtle line-through">Rp 500.000 / bulan</p>
+              <div class="flex items-baseline gap-1.5 mt-1">
+                <span class="font-mono-num text-3xl sm:text-4xl font-extrabold text-gold">Rp 300.000</span>
+                <span class="text-xs text-muted">/bulan</span>
+              </div>
+              <p class="font-mono-num text-[10px] text-gold mt-1.5 uppercase tracking-wider">Harga Pre-Launch Terkunci</p>
+            </div>
+
+            <ul class="space-y-3 text-xs sm:text-sm text-zinc-200">
+              <li class="flex items-start gap-2.5">
+                <svg class="w-4 h-4 text-gold mt-0.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>
+                <span><strong class="text-chalk font-semibold">Unlimited member aktif</strong></span>
+              </li>
+              <li class="flex items-start gap-2.5">
+                <svg class="w-4 h-4 text-gold mt-0.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>
+                <span><strong class="text-chalk font-semibold">Multi-Admin Gym</strong></span>
+              </li>
+              <li class="flex items-start gap-2.5">
+                <svg class="w-4 h-4 text-gold mt-0.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>
+                <span><strong class="text-chalk font-semibold">Dashboard Analitik Owner &amp; Export Laporan CSV</strong></span>
+              </li>
+              <li class="flex items-start gap-2.5">
+                <svg class="w-4 h-4 text-gold mt-0.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>
+                <span>Follow-up terjadwal H-7 &amp; H-3</span>
+              </li>
+              <li class="flex items-start gap-2.5">
+                <svg class="w-4 h-4 text-gold mt-0.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>
+                <span>Prioritas Support</span>
+              </li>
+              <li class="flex items-start gap-2.5">
+                <svg class="w-4 h-4 text-gold mt-0.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>
+                <span><strong class="text-gold font-semibold">Akses Eksklusif Request Fitur &amp; Voting Pengembangan</strong></span>
+              </li>
+            </ul>
+          </div>
+
+          <button type="button" onclick="openLeadModal('Premium')"
+            class="w-full py-3.5 rounded bg-gold hover:bg-gold-hover text-obsidian text-xs font-extrabold uppercase tracking-widest transition">
+            Coba Sekarang
+          </button>
+        </div>
+
+        <!-- TIER 3: MULTI-CABANG -->
+        <div class="p-6 sm:p-8 rounded-lg bg-obsidian border border-hairline flex flex-col justify-between gap-8">
+          <div class="space-y-6">
+            <div>
+              <div class="flex items-center justify-between gap-2">
+                <h3 class="font-display text-3xl font-extrabold uppercase text-chalk">Multi-Cabang</h3>
+                <span class="px-2 py-0.5 rounded bg-elevated border border-hairline font-mono-num text-[10px] font-bold text-muted">CUSTOM</span>
+              </div>
+              <p class="text-xs text-muted mt-1.5">Untuk jaringan gym atau sasana dengan 2 lokasi atau lebih.</p>
+            </div>
+
+            <div class="pb-6 border-b border-hairline">
+              <p class="font-mono-num text-xs text-subtle">Sesuai jumlah lokasi &amp; kebutuhan</p>
+              <div class="flex items-baseline gap-1.5 mt-1">
+                <span class="font-display text-4xl font-extrabold uppercase text-chalk tracking-wide">Harga Khusus</span>
+              </div>
+              <p class="font-mono-num text-[10px] text-muted mt-1.5 uppercase tracking-wider">Konsultasi Langsung Tim Sasana</p>
+            </div>
+
+            <ul class="space-y-3 text-xs sm:text-sm text-zinc-300">
+              <li class="flex items-start gap-2.5">
+                <svg class="w-4 h-4 text-gold mt-0.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>
+                <span><strong class="text-chalk font-semibold">Unlimited member aktif lintas cabang</strong></span>
+              </li>
+              <li class="flex items-start gap-2.5">
+                <svg class="w-4 h-4 text-gold mt-0.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>
+                <span>Laporan konsolidasi semua cabang</span>
+              </li>
+              <li class="flex items-start gap-2.5">
+                <svg class="w-4 h-4 text-gold mt-0.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>
+                <span>Manajemen akses admin per cabang</span>
+              </li>
+              <li class="flex items-start gap-2.5">
+                <svg class="w-4 h-4 text-gold mt-0.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>
+                <span>Kustomisasi alur operasional</span>
+              </li>
+              <li class="flex items-start gap-2.5">
+                <svg class="w-4 h-4 text-gold mt-0.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>
+                <span>Pendampingan khusus tim Sasana</span>
+              </li>
+              <li class="flex items-start gap-2.5">
+                <svg class="w-4 h-4 text-gold mt-0.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>
+                <span><strong class="text-chalk font-semibold">Akses request fitur prioritas</strong></span>
+              </li>
+            </ul>
+          </div>
+
+          <button type="button" onclick="openLeadModal('Multi-Cabang')"
+            class="w-full py-3.5 rounded bg-elevated hover:bg-white/10 border border-gold/50 text-gold text-xs font-extrabold uppercase tracking-widest transition">
+            Diskusi Lebih Lanjut
+          </button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================================================================== -->
+  <!-- 7. FAQ ACCORDION (#faq)                                               -->
+  <!-- ===================================================================== -->
+  <section id="faq" class="border-b border-hairline py-16 sm:py-24">
+    <div class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="mb-10">
+        <p class="font-mono-num text-[11px] font-semibold uppercase tracking-widest text-gold mb-2">Pertanyaan Umum</p>
+        <h2 class="font-display text-4xl sm:text-5xl font-extrabold uppercase tracking-tight text-chalk leading-none">
+          DETAIL PENTING SEBELUM BERLANGGANAN.
+        </h2>
+      </div>
+
+      <div class="divide-y divide-white/10 border-t border-b border-hairline">
+        <div class="faq-item" data-open="true">
+          <button type="button" class="faq-trigger w-full py-5 flex items-center justify-between gap-4 text-left cursor-pointer" aria-expanded="true">
+            <span class="text-sm sm:text-base font-bold text-chalk">Apakah saya perlu paham IT atau punya tim teknis untuk pakai Sasana?</span>
+            <svg class="faq-chevron w-4 h-4 text-gold transition-transform duration-200 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m6 9 6 6 6-6"/></svg>
+          </button>
+          <div class="faq-content">
+            <div class="faq-inner pb-5 text-sm text-muted leading-relaxed">
+              Sama sekali tidak. Sasana dirancang terima beres—Anda cukup fokus melatih, menjaga kualitas kelas, dan membesarkan bisnis. Mulai dari setup awal, penyesuaian logo &amp; warna, pemeliharaan server, hingga update fitur dikerjakan penuh oleh tim kami.
+            </div>
+          </div>
+        </div>
+
+        <div class="faq-item" data-open="false">
+          <button type="button" class="faq-trigger w-full py-5 flex items-center justify-between gap-4 text-left cursor-pointer" aria-expanded="false">
+            <span class="text-sm sm:text-base font-bold text-chalk">Apakah ada masa coba gratis, dan bagaimana sistem langganannya?</span>
+            <svg class="faq-chevron w-4 h-4 text-gold transition-transform duration-200 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m6 9 6 6 6-6"/></svg>
+          </button>
+          <div class="faq-content">
+            <div class="faq-inner pb-5 text-sm text-muted leading-relaxed">
+              Tidak ada trial gratis karena kami langsung mengalokasikan tim untuk setup aplikasi khusus atas nama brand sasana Anda dalam 24 jam. Namun selama periode Pre-Launch, Anda langsung mendapatkan harga Founding Member (hemat hingga 50%) yang terkunci selamanya tanpa komisi transaksi.
+            </div>
+          </div>
+        </div>
+
+        <div class="faq-item" data-open="false">
+          <button type="button" class="faq-trigger w-full py-5 flex items-center justify-between gap-4 text-left cursor-pointer" aria-expanded="false">
+            <span class="text-sm sm:text-base font-bold text-chalk">Apakah fitur akan terus dikembangkan dan bisa request fitur?</span>
+            <svg class="faq-chevron w-4 h-4 text-gold transition-transform duration-200 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m6 9 6 6 6-6"/></svg>
+          </button>
+          <div class="faq-content">
+            <div class="faq-inner pb-5 text-sm text-muted leading-relaxed">
+              Ya. Fitur Sasana terus dikembangkan secara berkala dan seluruh pengguna (termasuk Paket Starter) tetap mendapatkan update fitur inti yang dirilis secara umum. Khusus hak mengajukan request fitur dan voting prioritas pengembangan merupakan fasilitas eksklusif bagi pelanggan Paket Premium dan Multi-Cabang.
+            </div>
+          </div>
+        </div>
+
+        <div class="faq-item" data-open="false">
+          <button type="button" class="faq-trigger w-full py-5 flex items-center justify-between gap-4 text-left cursor-pointer" aria-expanded="false">
+            <span class="text-sm sm:text-base font-bold text-chalk">Bagaimana jika gym saya memiliki lebih dari satu cabang?</span>
+            <svg class="faq-chevron w-4 h-4 text-gold transition-transform duration-200 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m6 9 6 6 6-6"/></svg>
+          </button>
+          <div class="faq-content">
+            <div class="faq-inner pb-5 text-sm text-muted leading-relaxed">
+              Kami menyediakan paket Multi-Cabang dengan harga khusus yang disesuaikan dengan jumlah lokasi dan kebutuhan integrasi Anda. Klik tombol "Diskusi Lebih Lanjut" pada kartu Multi-Cabang untuk berkonsultasi langsung bersama tim kami.
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================================================================== -->
+  <!-- 8. MINIMALIST FOOTER                                                  -->
+  <!-- ===================================================================== -->
+  <footer class="py-12 bg-obsidian">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-6">
+      <div class="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-6">
+        <div>
+          <span class="font-display text-2xl font-extrabold uppercase tracking-wider text-chalk">SASANA</span>
+          <p class="text-xs text-muted mt-1">Platform aplikasi booking, absensi QR, &amp; laporan bisnis white-label untuk sasana dan gym Indonesia.</p>
+        </div>
+        <div class="flex flex-wrap items-center gap-x-6 gap-y-2 text-xs font-semibold uppercase tracking-widest text-muted">
+          <a href="#simulasi" class="hover:text-chalk transition">Simulasi</a>
+          <a href="#fitur" class="hover:text-chalk transition">Fitur &amp; Role</a>
+          <a href="#roadmap" class="hover:text-chalk transition">Roadmap</a>
+          <a href="#harga" class="hover:text-chalk transition">Harga</a>
+          <a href="#faq" class="hover:text-chalk transition">FAQ</a>
+          <button type="button" onclick="openLegalModal('privacy')" class="hover:text-gold transition uppercase tracking-widest">Kebijakan Privasi</button>
+          <button type="button" onclick="openLegalModal('terms')" class="hover:text-gold transition uppercase tracking-widest">Syarat &amp; Ketentuan</button>
+        </div>
+      </div>
+
+      <div class="pt-6 border-t border-hairline flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 text-[11px] text-subtle">
+        <p class="leading-relaxed max-w-3xl">
+          Sasana adalah penyedia perangkat lunak manajemen operasional dan bukan penyelenggara sistem pembayaran maupun penanggung jawab aktivitas fisik di sasana.
+        </p>
+        <span class="font-mono-num shrink-0">&copy; 2026 Sasana Indonesia</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ===================================================================== -->
+  <!-- 9. LEAD CAPTURE MODAL ("COBA SEKARANG")                               -->
+  <!-- ===================================================================== -->
+  <div id="lead-modal" class="hidden fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-center justify-center p-4 animate-fade-in" onclick="handleLeadBackdrop(event)">
+    <div class="w-full max-w-lg max-h-[92vh] overflow-y-auto sim-scroll bg-surface border border-white/15 rounded-xl shadow-2xl p-6 sm:p-7">
+      <div class="flex items-start justify-between gap-3 pb-4 border-b border-hairline">
+        <div>
+          <p id="lead-modal-eyebrow" class="font-mono-num text-[10px] font-bold uppercase tracking-widest text-gold">Pendaftaran Pre-Launch</p>
+          <h3 id="lead-modal-title" class="font-display text-3xl font-extrabold uppercase text-chalk leading-none mt-1">Aktifkan Sasana Anda</h3>
+        </div>
+        <button type="button" onclick="closeLeadModal()" class="p-1.5 rounded bg-elevated text-muted hover:text-chalk transition">
+          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+        </button>
+      </div>
+
+      <form id="lead-form" onsubmit="handleLeadSubmit(event)" class="space-y-3.5 mt-5">
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+          <div>
+            <label class="block font-mono-num text-[10px] uppercase tracking-wider text-muted mb-1">Nama Pemilik *</label>
+            <input id="lf-name" required placeholder="Contoh: Hendra Wijaya"
+              class="w-full px-3 py-2.5 rounded bg-obsidian border border-hairline text-sm text-chalk placeholder-zinc-600 focus:outline-none focus:border-gold" />
+          </div>
+          <div>
+            <label class="block font-mono-num text-[10px] uppercase tracking-wider text-muted mb-1">Nama Sasana / Gym *</label>
+            <input id="lf-gym" required placeholder="Contoh: Arena Tinju"
+              class="w-full px-3 py-2.5 rounded bg-obsidian border border-hairline text-sm text-chalk placeholder-zinc-600 focus:outline-none focus:border-gold" />
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+          <div>
+            <label class="block font-mono-num text-[10px] uppercase tracking-wider text-muted mb-1">Kota *</label>
+            <input id="lf-city" required placeholder="Contoh: Jakarta Selatan"
+              class="w-full px-3 py-2.5 rounded bg-obsidian border border-hairline text-sm text-chalk placeholder-zinc-600 focus:outline-none focus:border-gold" />
+          </div>
+          <div>
+            <label class="block font-mono-num text-[10px] uppercase tracking-wider text-muted mb-1">Jumlah Member Aktif *</label>
+            <select id="lf-members" class="w-full px-3 py-2.5 rounded bg-obsidian border border-hairline text-sm text-chalk focus:outline-none focus:border-gold">
+              <option value="< 50 member">&lt; 50 member</option>
+              <option value="50 - 150 member" selected>50 – 150 member</option>
+              <option value="150 - 300 member">150 – 300 member</option>
+              <option value="> 300 member">&gt; 300 member</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+          <div>
+            <label class="block font-mono-num text-[10px] uppercase tracking-wider text-muted mb-1">Pilihan Paket *</label>
+            <select id="lf-plan" onchange="toggleBranchField()" class="w-full px-3 py-2.5 rounded bg-obsidian border border-hairline text-sm text-chalk focus:outline-none focus:border-gold">
+              <option value="Starter (Rp 150.000/bulan)">Starter — Rp 150rb/bln</option>
+              <option value="Premium (Rp 300.000/bulan)">Premium — Rp 300rb/bln</option>
+              <option value="Multi-Cabang (Diskusi Lebih Lanjut)">Multi-Cabang — Diskusi Lebih Lanjut</option>
+            </select>
+          </div>
+          <div>
+            <label class="block font-mono-num text-[10px] uppercase tracking-wider text-muted mb-1">Nomor WhatsApp *</label>
+            <input id="lf-wa" required placeholder="Contoh: 081234567890"
+              class="w-full px-3 py-2.5 rounded bg-obsidian border border-hairline text-sm text-chalk placeholder-zinc-600 focus:outline-none focus:border-gold" />
+          </div>
+        </div>
+
+        <!-- Dynamic Branch Count Field for Multi-Cabang -->
+        <div id="lf-branches-wrap" class="hidden">
+          <label class="block font-mono-num text-[10px] uppercase tracking-wider text-muted mb-1">Jumlah Cabang *</label>
+          <input id="lf-branches" type="number" min="2" placeholder="Contoh: 3"
+            class="w-full px-3 py-2.5 rounded bg-obsidian border border-hairline text-sm text-chalk placeholder-zinc-600 focus:outline-none focus:border-gold" />
+        </div>
+
+        <!-- Legal Consent Notice -->
+        <p class="text-[11px] text-muted leading-relaxed pt-1">
+          Dengan mengirim data ini, Anda menyetujui
+          <button type="button" onclick="openLegalModal('privacy')" class="text-gold hover:underline font-semibold">Kebijakan Privasi</button>
+          dan
+          <button type="button" onclick="openLegalModal('terms')" class="text-gold hover:underline font-semibold">Syarat &amp; Ketentuan</button>
+          Sasana.
+        </p>
+
+        <button id="lead-submit-btn" type="submit" class="w-full py-3.5 rounded bg-gold hover:bg-gold-hover text-obsidian text-xs font-extrabold uppercase tracking-widest transition">
+          Lanjutkan &amp; Kunci Harga Pre-Launch
+        </button>
+      </form>
+
+      <!-- Formatted Lead Summary -->
+      <div id="lead-result" class="hidden mt-5 p-4 rounded bg-obsidian border border-gold/40 space-y-3 animate-fade-in">
+        <div class="flex items-center justify-between">
+          <span class="font-mono-num text-[10px] font-bold uppercase tracking-widest text-gold">Ringkasan Data Pendaftaran</span>
+          <button type="button" onclick="copyLeadSummary()" class="font-mono-num text-[11px] font-semibold text-muted hover:text-chalk underline">Salin Data</button>
+        </div>
+        <pre id="lead-summary-text" class="text-xs text-zinc-300 whitespace-pre-wrap font-sans leading-relaxed"></pre>
+        <a id="lead-wa-link" href="#" target="_blank" rel="noopener"
+          class="block w-full text-center py-3 rounded bg-emerald-500 hover:bg-emerald-400 text-obsidian text-xs font-extrabold uppercase tracking-wider transition">
+          Kirim via WhatsApp
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- 10. INTERACTIVE LEGAL MODAL (#legalModal)                             -->
+  <!-- ===================================================================== -->
+  <div id="legalModal" class="hidden fixed inset-0 z-[60] bg-black/85 backdrop-blur-sm flex items-center justify-center p-4 animate-fade-in" onclick="handleLegalBackdrop(event)" role="dialog" aria-modal="true" aria-labelledby="legal-modal-title">
+    <div class="w-full max-w-2xl max-h-[88vh] bg-surface border border-white/15 rounded-xl shadow-2xl flex flex-col overflow-hidden">
+      <!-- Sticky Header + Tabs -->
+      <div class="sticky top-0 z-10 bg-surface border-b border-hairline px-6 pt-5 pb-4 shrink-0 space-y-4">
+        <div class="flex items-start justify-between gap-3">
+          <div>
+            <p class="font-mono-num text-[10px] font-bold uppercase tracking-widest text-gold">Dokumen Hukum &amp; Kepatuhan</p>
+            <h3 id="legal-modal-title" class="font-display text-3xl font-extrabold uppercase text-chalk leading-none mt-1">Kebijakan Privasi &amp; Ketentuan</h3>
+          </div>
+          <button type="button" onclick="closeLegalModal()" aria-label="Tutup dokumen hukum"
+            class="p-1.5 rounded bg-elevated text-muted hover:text-chalk transition">
+            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+          </button>
+        </div>
+
+        <!-- 2 Legal Tabs -->
+        <div class="grid grid-cols-2 gap-1.5 bg-obsidian p-1 rounded-lg border border-hairline">
+          <button id="legal-btn-privacy" type="button" onclick="switchLegalTab('privacy')"
+            class="py-2 px-3 rounded text-xs font-bold uppercase tracking-wider transition">
+            Kebijakan Privasi
+          </button>
+          <button id="legal-btn-terms" type="button" onclick="switchLegalTab('terms')"
+            class="py-2 px-3 rounded text-xs font-bold uppercase tracking-wider transition">
+            Syarat &amp; Ketentuan
+          </button>
+        </div>
+      </div>
+
+      <!-- Scrollable Legal Body -->
+      <div id="legal-modal-scroll" class="flex-1 overflow-y-auto sim-scroll px-6 py-5 text-sm text-zinc-300 leading-relaxed space-y-5">
+
+        <!-- TAB 1: KEBIJAKAN PRIVASI (UU PDP) -->
+        <div id="legal-tab-privacy" class="space-y-5">
+          <div class="p-3.5 rounded-lg bg-obsidian border border-hairline flex flex-wrap items-center justify-between gap-2 text-xs">
+            <span class="text-muted">Disusun mengacu pada <strong class="text-chalk">UU No. 27 Tahun 2022 (UU PDP)</strong></span>
+            <span class="font-mono-num text-[11px] text-gold">Pembaruan: Desember 2026</span>
+          </div>
+
+          <section class="space-y-1.5">
+            <h4 class="font-display text-xl font-bold uppercase text-chalk tracking-wide">1. Ruang Lingkup &amp; Peran Pelindungan Data</h4>
+            <p>
+              Kebijakan Privasi ini menjelaskan bagaimana <strong class="text-chalk">Sasana</strong> mengumpulkan, menggunakan, menyimpan, dan melindungi data pribadi sesuai <strong class="text-chalk">UU No. 27 Tahun 2022 tentang Pelindungan Data Pribadi (UU PDP)</strong>. Dalam layanan B2B SaaS white-label kami, pemilik sasana/gym bertindak sebagai <strong class="text-chalk">Pengendali Data Pribadi</strong> atas data member miliknya, sedangkan Sasana bertindak sebagai <strong class="text-chalk">Prosesor Data Pribadi</strong> yang menyediakan infrastruktur aplikasi sesuai instruksi resmi pengelola sasana.
+            </p>
+          </section>
+
+          <section class="space-y-1.5">
+            <h4 class="font-display text-xl font-bold uppercase text-chalk tracking-wide">2. Data Pribadi yang Dikumpulkan</h4>
+            <ul class="list-disc pl-5 space-y-1.5 text-zinc-300">
+              <li><strong class="text-chalk">Data Pendaftaran Sasana (Pemilik &amp; Admin):</strong> Nama pemilik/pengelola, nama sasana/gym, kota operasional, estimasi jumlah member, nomor WhatsApp, alamat email, logo, serta informasi rekening/QRIS sasana yang ditampilkan di aplikasi.</li>
+              <li><strong class="text-chalk">Data Member Sasana:</strong> Nama lengkap, email/akun login, nomor WhatsApp, riwayat booking kelas, catatan kehadiran (QR check-in), status paket aktif, serta unggahan gambar bukti transfer/pembayaran.</li>
+              <li><strong class="text-chalk">Data Teknis:</strong> Log aktivitas admin (jejak audit operasional), jenis perangkat/browser, dan data keamanan sesi untuk mencegah penyalahgunaan sistem.</li>
+            </ul>
+          </section>
+
+          <section class="space-y-1.5">
+            <h4 class="font-display text-xl font-bold uppercase text-chalk tracking-wide">3. Tujuan Pemrosesan Data</h4>
+            <p>
+              Data pribadi diproses secara terbatas dan sah hanya untuk: (a) proses onboarding, setup white-label, dan aktivasi akun sasana; (b) operasional harian booking kelas, absensi QR, validasi pembayaran, dan pelaporan bisnis bagi Owner; (c) penyampaian pengingat perpanjangan paket (H-7 &amp; H-3) serta dukungan teknis; dan (d) pemenuhan kewajiban hukum yang berlaku di Republik Indonesia. Sasana <strong class="text-chalk">tidak pernah menjual atau menyewakan</strong> data sasana maupun data member kepada pihak ketiga mana pun.
+            </p>
+          </section>
+
+          <section class="space-y-1.5">
+            <h4 class="font-display text-xl font-bold uppercase text-chalk tracking-wide">4. Penyimpanan, Isolasi Tenant &amp; Keamanan Data</h4>
+            <p>
+              Seluruh data disimpan pada infrastruktur cloud terenkripsi (TLS/HTTPS saat transmisi dan enkripsi pada penyimpanan) dengan pemisahan data antar sasana secara ketat (<em class="not-italic text-chalk font-semibold">Row Level Security</em>). Akses dibatasi berdasarkan 3 peran terpisah (Member, Admin Gym, dan Owner) sehingga laporan keuangan hanya dapat diakses oleh Owner yang berwenang.
+            </p>
+          </section>
+
+          <section class="space-y-1.5">
+            <h4 class="font-display text-xl font-bold uppercase text-chalk tracking-wide">5. Retensi &amp; Penghapusan Data</h4>
+            <p>
+              Data disimpan selama sasana berlangganan aktif atau sepanjang diperlukan untuk pemenuhan kewajiban hukum dan akuntansi. Pemilik sasana berhak meminta ekspor seluruh data member/transaksi (format CSV) maupun penghapusan data permanen apabila mengakhiri layanan. Permintaan penghapusan diproses maksimal <strong class="text-chalk">14 hari kerja</strong> sejak verifikasi identitas diterima.
+            </p>
+          </section>
+
+          <section class="space-y-1.5">
+            <h4 class="font-display text-xl font-bold uppercase text-chalk tracking-wide">6. Hak Subjek Data (UU PDP)</h4>
+            <p>
+              Sesuai UU PDP, pemilik sasana dan member berhak untuk: memperoleh informasi kejelasan penggunaan data, mengakses dan memperoleh salinan data pribadi, melengkapi atau memperbarui data yang tidak akurat, menarik persetujuan pemrosesan, serta mengajukan penghapusan atau pemusnahan data pribadi melalui pengelola sasana terkait atau langsung ke kontak pelindungan data Sasana.
+            </p>
+          </section>
+
+          <section class="space-y-1.5">
+            <h4 class="font-display text-xl font-bold uppercase text-chalk tracking-wide">7. Kebijakan Evaluasi &amp; Batasan Pengajuan Request Fitur</h4>
+            <ul class="list-disc pl-5 space-y-1.5 text-zinc-300">
+              <li>Akses pengajuan <em class="not-italic text-chalk font-semibold">request</em> fitur hanya berlaku bagi pelanggan aktif <strong class="text-chalk">Paket Premium</strong> (dan <strong class="text-chalk">Multi-Cabang</strong> sesuai kesepakatan).</li>
+              <li>Setiap usulan fitur akan dievaluasi oleh tim Sasana berdasarkan skala pengembangan teknis, keamanan sistem, serta kebutuhan dan relevansi bisnis secara keseluruhan bagi ekosistem sasana.</li>
+              <li>Sasana berwenang menentukan prioritas, linimasa pengerjaan, atau tidak melanjutkan usulan yang tidak sejalan dengan arsitektur inti platform.</li>
+              <li>Apabila suatu <em class="not-italic text-chalk font-semibold">request</em> fitur dinilai memiliki skala pengembangan yang sangat besar, bersifat kustomisasi khusus untuk satu sasana tertentu, atau membutuhkan infrastruktur tambahan, maka pengerjaannya berpotensi dikenakan <strong class="text-chalk">biaya pengembangan tambahan</strong> yang akan dikomunikasikan dan disepakati secara tertulis terlebih dahulu.</li>
+            </ul>
+          </section>
+
+          <section class="space-y-1.5">
+            <h4 class="font-display text-xl font-bold uppercase text-chalk tracking-wide">8. Kontak Pelindungan Data (DPO / Support)</h4>
+            <p>
+              Pertanyaan atau permintaan terkait privasi dan pelindungan data dapat dikirimkan melalui email resmi <a href="mailto:rizky.arifin00@gmail.com" class="text-gold hover:underline font-mono-num">rizky.arifin00@gmail.com</a> atau melalui <a href="https://wa.me/6287781728739" target="_blank" rel="noopener" class="text-gold hover:underline font-semibold">WhatsApp resmi Tim Sasana (+62 877-8172-8739)</a>.
+            </p>
+          </section>
+        </div>
+
+        <!-- TAB 2: SYARAT & KETENTUAN LAYANAN -->
+        <div id="legal-tab-terms" class="hidden space-y-5">
+          <div class="p-3.5 rounded-lg bg-obsidian border border-hairline flex flex-wrap items-center justify-between gap-2 text-xs">
+            <span class="text-muted">Ketentuan Penggunaan Platform <strong class="text-chalk">Sasana (SaaS)</strong></span>
+            <span class="font-mono-num text-[11px] text-gold">Berlaku: Desember 2026</span>
+          </div>
+
+          <section class="space-y-1.5">
+            <h4 class="font-display text-xl font-bold uppercase text-chalk tracking-wide">1. Ruang Lingkup Layanan</h4>
+            <p>
+              Sasana menyediakan perangkat lunak manajemen operasional gym/sasana berbasis langganan (<em class="not-italic text-chalk font-semibold">Software-as-a-Service / White-Label PWA</em>) yang mencakup pengelolaan jadwal kelas, booking member, absensi QR, pencatatan verifikasi pembayaran, dan dashboard pelaporan bisnis. Sasana hanya berperan sebagai penyedia teknologi dan bukan mitra pengelola fasilitas fisik, penyelenggara acara olahraga, maupun penyedia jasa sistem pembayaran.
+            </p>
+          </section>
+
+          <section class="space-y-1.5">
+            <h4 class="font-display text-xl font-bold uppercase text-chalk tracking-wide">2. Langganan, Harga Pre-Launch &amp; Pembayaran</h4>
+            <ul class="list-disc pl-5 space-y-1.5 text-zinc-300">
+              <li>Biaya langganan dibayarkan di muka secara bulanan sesuai paket yang dipilih (<strong class="text-chalk">Starter</strong>, <strong class="text-chalk">Premium</strong>, atau <strong class="text-chalk">Multi-Cabang</strong>). Tidak tersedia masa coba gratis (<em class="not-italic text-chalk">free trial</em>) karena tim Sasana langsung melakukan setup white-label khusus atas nama sasana Anda.</li>
+              <li>Harga <strong class="text-chalk">Pre-Launch Founding Member</strong> terkunci selama langganan tetap aktif tanpa jeda pembatalan.</li>
+              <li>Seluruh transaksi pembelian paket oleh member masuk <strong class="text-chalk">100% langsung ke rekening atau QRIS milik sasana</strong> (0% komisi Sasana). Verifikasi keabsahan mutasi bank dan kebijakan refund member sepenuhnya menjadi tanggung jawab pemilik sasana.</li>
+            </ul>
+          </section>
+
+          <section class="space-y-1.5">
+            <h4 class="font-display text-xl font-bold uppercase text-chalk tracking-wide">3. Kewajiban &amp; Batasan Penggunaan</h4>
+            <p>
+              Pengelola sasana bertanggung jawab menjaga kerahasiaan kredensial akun Owner dan Admin Gym, memastikan keakuratan jadwal/harga yang dipublikasikan, serta memperoleh persetujuan yang sah dari member dalam pengelolaan data pribadi mereka. Dilarang menyalahgunakan platform untuk aktivitas melanggar hukum, spam, atau upaya mengganggu keamanan sistem.
+            </p>
+          </section>
+
+          <section class="space-y-1.5">
+            <h4 class="font-display text-xl font-bold uppercase text-chalk tracking-wide">4. Kepemilikan Data &amp; Kekayaan Intelektual</h4>
+            <p>
+              Logo, merek dagang, daftar paket, serta seluruh database member dan transaksi milik sasana tetap menjadi <strong class="text-chalk">hak milik penuh pemilik sasana</strong>. Kode sumber, desain arsitektur sistem, dan merek dagang Sasana tetap menjadi hak kekayaan intelektual milik Sasana.
+            </p>
+          </section>
+
+          <section class="space-y-1.5">
+            <h4 class="font-display text-xl font-bold uppercase text-chalk tracking-wide">5. Batasan Tanggung Jawab</h4>
+            <p>
+              Sasana berupaya menjaga ketersediaan layanan secara optimal, namun tidak bertanggung jawab atas kerugian tidak langsung, gangguan koneksi internet/pihak ketiga, kesalahan verifikasi transfer manual oleh staf sasana, maupun cedera fisik atau sengketa yang terjadi selama aktivitas latihan di lokasi sasana.
+            </p>
+          </section>
+
+          <section class="space-y-1.5">
+            <h4 class="font-display text-xl font-bold uppercase text-chalk tracking-wide">6. Evaluasi &amp; Batasan Request Fitur (Khusus Paket Premium)</h4>
+            <p>
+              Hak pengajuan <em class="not-italic text-chalk font-semibold">request</em> fitur hanya berlaku bagi pelanggan aktif Paket Premium dan Multi-Cabang. Mengacu pada <strong class="text-chalk">Kebijakan Evaluasi &amp; Batasan Pengajuan Request Fitur</strong> pada Kebijakan Privasi, seluruh usulan akan ditinjau berdasarkan skala pengembangan teknis, keamanan sistem, serta relevansi bisnis secara keseluruhan. Sasana berwenang mengatur prioritas pengerjaan, dan apabila suatu permintaan berskala sangat besar atau bersifat kustomisasi khusus, pengerjaannya dapat dikenakan biaya pengembangan tambahan berdasarkan kesepakatan tertulis terlebih dahulu.
+            </p>
+          </section>
+
+          <section class="space-y-1.5">
+            <h4 class="font-display text-xl font-bold uppercase text-chalk tracking-wide">7. Hukum yang Berlaku</h4>
+            <p>
+              Syarat dan Ketentuan ini diatur dan ditafsirkan berdasarkan hukum yang berlaku di <strong class="text-chalk">Republik Indonesia</strong>. Segala perselisihan yang timbul akan diselesaikan terlebih dahulu secara musyawarah mufakat sebelum menempuh jalur hukum sesuai yurisdiksi pengadilan yang berwenang di Indonesia.
+            </p>
+          </section>
+        </div>
+
+      </div>
+
+      <!-- Modal Footer -->
+      <div class="px-6 py-3.5 bg-obsidian border-t border-hairline flex items-center justify-between gap-3 shrink-0">
+        <span class="text-[11px] text-subtle">Tekan <span class="font-mono-num text-muted">ESC</span> untuk menutup</span>
+        <button type="button" onclick="closeLegalModal()" class="px-4 py-2 rounded bg-gold hover:bg-gold-hover text-obsidian text-xs font-extrabold uppercase tracking-wider transition">
+          Saya Mengerti
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- JAVASCRIPT: LEAD MODAL, FAQ, & COMPLETE 3-ROLE MOBILE SIMULATOR       -->
+  <!-- ===================================================================== -->
+  <script>
+    // -----------------------------------------------------------------------
+    function toggleBranchField() {
+      const sel = document.getElementById('lf-plan');
+      const isMulti = sel && sel.value.startsWith('Multi-Cabang');
+      const wrap = document.getElementById('lf-branches-wrap');
+      const input = document.getElementById('lf-branches');
+      const eyebrow = document.getElementById('lead-modal-eyebrow');
+      const title = document.getElementById('lead-modal-title');
+      const btn = document.getElementById('lead-submit-btn');
+
+      if (wrap) wrap.classList.toggle('hidden', !isMulti);
+      if (input) input.required = isMulti;
+      if (eyebrow) eyebrow.textContent = isMulti ? 'Konsultasi Jaringan Sasana' : 'Pendaftaran Pre-Launch';
+      if (title) title.textContent = isMulti ? 'Diskusi Paket Multi-Cabang' : 'Aktifkan Sasana Anda';
+      if (btn) btn.textContent = isMulti ? 'Diskusi via WhatsApp' : 'Lanjutkan & Kunci Harga Pre-Launch';
+    }
+
+    function openLeadModal(tier = 'Starter') {
+      const sel = document.getElementById('lf-plan');
+      if (sel) {
+        if (tier === 'Premium') sel.selectedIndex = 1;
+        else if (tier === 'Multi-Cabang') sel.selectedIndex = 2;
+        else sel.selectedIndex = 0;
+      }
+      toggleBranchField();
+      document.getElementById('lead-result').classList.add('hidden');
+      document.getElementById('lead-modal').classList.remove('hidden');
+    }
+    function closeLeadModal() { document.getElementById('lead-modal').classList.add('hidden'); }
+    function handleLeadBackdrop(e) { if (e.target.id === 'lead-modal') closeLeadModal(); }
+
+    // -----------------------------------------------------------------------
+    // A2. INTERACTIVE LEGAL MODAL (KEBIJAKAN PRIVASI & SYARAT KETENTUAN)
+    // -----------------------------------------------------------------------
+    function openLegalModal(tab = 'privacy') {
+      switchLegalTab(tab);
+      const modal = document.getElementById('legalModal');
+      if (modal) modal.classList.remove('hidden');
+    }
+
+    function closeLegalModal() {
+      const modal = document.getElementById('legalModal');
+      if (modal) modal.classList.add('hidden');
+    }
+
+    function handleLegalBackdrop(e) {
+      if (e.target.id === 'legalModal') closeLegalModal();
+    }
+
+    function switchLegalTab(tab = 'privacy') {
+      const isPrivacy = tab === 'privacy';
+      const tabPriv = document.getElementById('legal-tab-privacy');
+      const tabTerms = document.getElementById('legal-tab-terms');
+      const btnPriv = document.getElementById('legal-btn-privacy');
+      const btnTerms = document.getElementById('legal-btn-terms');
+      const scrollBox = document.getElementById('legal-modal-scroll');
+
+      if (tabPriv) tabPriv.classList.toggle('hidden', !isPrivacy);
+      if (tabTerms) tabTerms.classList.toggle('hidden', isPrivacy);
+
+      if (btnPriv) {
+        btnPriv.className = `py-2 px-3 rounded text-xs font-bold uppercase tracking-wider transition ${isPrivacy ? 'bg-gold text-obsidian' : 'text-muted hover:text-chalk'}`;
+      }
+      if (btnTerms) {
+        btnTerms.className = `py-2 px-3 rounded text-xs font-bold uppercase tracking-wider transition ${!isPrivacy ? 'bg-gold text-obsidian' : 'text-muted hover:text-chalk'}`;
+      }
+      if (scrollBox) scrollBox.scrollTop = 0;
+    }
+
+    function handleLeadSubmit(e) {
+      e.preventDefault();
+      const name = document.getElementById('lf-name').value.trim();
+      const gym = document.getElementById('lf-gym').value.trim();
+      const city = document.getElementById('lf-city').value.trim();
+      const members = document.getElementById('lf-members').value;
+      const plan = document.getElementById('lf-plan').value;
+      const wa = document.getElementById('lf-wa').value.trim();
+      const isMulti = plan.startsWith('Multi-Cabang');
+      const branches = document.getElementById('lf-branches').value.trim();
+
+      const lines = [
+        isMulti
+          ? 'Halo Tim Sasana, saya ingin berdiskusi lebih lanjut mengenai paket Multi-Cabang:'
+          : 'Halo Tim Sasana, saya ingin mendaftar Pre-Launch:',
+        `Nama Pemilik: ${name}`,
+        `Nama Sasana/Gym: ${gym}`,
+        `Kota: ${city}`,
+        ...(isMulti ? [`Jumlah Cabang: ${branches || '2+'} cabang`] : []),
+        `Jumlah Member Aktif: ${members}`,
+        `Pilihan Paket: ${plan}`,
+        `No. WhatsApp: ${wa}`
+      ];
+
+      const summary = lines.join('\n');
+      document.getElementById('lead-summary-text').textContent = summary;
+      const waBtn = document.getElementById('lead-wa-link');
+      waBtn.href = `https://wa.me/6287781728739?text=${encodeURIComponent(summary)}`;
+      waBtn.textContent = isMulti ? 'Diskusi via WhatsApp' : 'Kirim via WhatsApp';
+      document.getElementById('lead-result').classList.remove('hidden');
+    }
+
+    function copyLeadSummary() {
+      copyToClipboard(document.getElementById('lead-summary-text').textContent, 'Data pendaftaran disalin');
+    }
+
+    function copyToClipboard(text, label = 'Disalin') {
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      ta.style.position = 'fixed';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      try {
+        document.execCommand('copy');
+        simToast(label, 'info');
+      } catch (e) {}
+      document.body.removeChild(ta);
+    }
+
+    // -----------------------------------------------------------------------
+    // B. 3-ROLE MOBILE APP SIMULATOR (MEMBER | ADMIN GYM | OWNER)
+    // -----------------------------------------------------------------------
+    const SIM_STORAGE_KEY = 'sasana_3role_sim_v5';
+    const DAYS_SHORT = ['Sen', 'Sel', 'Rab', 'Kam', 'Jum', 'Sab'];
+    const DAYS_FULL = ['Senin', 'Selasa', 'Rabu', 'Kamis', 'Jumat', 'Sabtu'];
+
+    const BRAND_PRESETS = [
+      { id: 'arena', name: 'Arena Tinju', monogram: 'AT', ig: '@arenatinju.id', color: '#D99B16', address: 'Jl Tebet Raya No 22, Jakarta Selatan', bankHolder: 'ARENA TINJU INDONESIA', hero: 'https://images.unsplash.com/photo-1549719386-74dfcbf7dbed?auto=format&fit=crop&w=800&q=80' },
+      { id: 'garuda', name: 'Garuda Muaythai', monogram: 'GM', ig: '@garudamuaythai', color: '#E11D48', address: 'Jl Kemang Raya No 19, Jakarta Selatan', bankHolder: 'GARUDA MUAYTHAI CLUB', hero: 'https://images.unsplash.com/photo-1555597673-b21d5c935865?auto=format&fit=crop&w=800&q=80' },
+      { id: 'karya', name: 'Karya BJJ', monogram: 'KB', ig: '@karyabjj.id', color: '#2563EB', address: 'Jl Radio Dalam No 88, Jakarta Selatan', bankHolder: 'KARYA BJJ ACADEMY', hero: 'https://images.unsplash.com/photo-1517438322307-e67111335449?auto=format&fit=crop&w=800&q=80' },
+      { id: 'bara', name: 'Bara Fitness', monogram: 'BF', ig: '@barafitness.id', color: '#10B981', address: 'Jl Boulevard Kelapa Gading, Jakarta Utara', bankHolder: 'BARA FITNESS STUDIO', hero: 'https://images.unsplash.com/photo-1534438327276-14e5300c3a48?auto=format&fit=crop&w=800&q=80' }
+    ];
+
+    const SIM_ICONS = {
+      home: '<path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/>',
+      calendar: '<rect width="18" height="18" x="3" y="4" rx="2"/><line x1="16" x2="16" y1="2" y2="6"/><line x1="8" x2="8" y1="2" y2="6"/><line x1="3" x2="21" y1="10" y2="10"/>',
+      bookmark: '<path d="m19 21-7-4-7 4V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v16z"/>',
+      qr: '<rect width="5" height="5" x="3" y="3" rx="1"/><rect width="5" height="5" x="16" y="3" rx="1"/><rect width="5" height="5" x="3" y="16" rx="1"/><path d="M21 16h-3a2 2 0 0 0-2 2v3"/><path d="M12 7v3a2 2 0 0 1-2 2H7"/><path d="M16 12h1"/><path d="M12 21v-1"/>',
+      scan: '<path d="M3 7V5a2 2 0 0 1 2-2h2"/><path d="M17 3h2a2 2 0 0 1 2 2v2"/><path d="M21 17v2a2 2 0 0 1-2 2h-2"/><path d="M7 21H5a2 2 0 0 1-2-2v-2"/><line x1="7" x2="17" y1="12" y2="12"/>',
+      clipboard: '<rect width="8" height="4" x="8" y="2" rx="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><path d="m9 14 2 2 4-4"/>',
+      tag: '<path d="M12 2H2v10l9.29 9.29c.94.94 2.48.94 3.42 0l6.58-6.58c.94-.94.94-2.48 0-3.42L12 2Z"/><path d="M7 7h.01"/>',
+      users: '<path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/>',
+      sliders: '<line x1="4" x2="20" y1="21" y2="21"/><line x1="4" x2="20" y1="12" y2="12"/><line x1="4" x2="20" y1="3" y2="3"/><circle cx="14" cy="21" r="2"/><circle cx="8" cy="12" r="2"/><circle cx="16" cy="3" r="2"/>',
+      barChart: '<line x1="12" x2="12" y1="20" y2="10"/><line x1="18" x2="18" y1="20" y2="4"/><line x1="6" x2="6" y1="20" y2="16"/>',
+      receipt: '<path d="M4 2v20l2-1 2 1 2-1 2 1 2-1 2 1 2-1 2 1V2l-2 1-2-1-2 1-2-1-2 1-2-1-2 1Z"/><path d="M8 7h8"/><path d="M8 11h8"/><path d="M8 15h5"/>',
+      trendingUp: '<polyline points="22 7 13.5 15.5 8.5 10.5 2 17"/><polyline points="16 7 22 7 22 13"/>',
+      download: '<path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" x2="12" y1="15" y2="3"/>',
+      x: '<path d="M18 6 6 18"/><path d="m6 6 12 12"/>',
+      plus: '<path d="M5 12h14"/><path d="M12 5v14"/>',
+      edit: '<path d="M17 3a2.85 2.83 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5Z"/>',
+      trash: '<path d="M3 6h18"/><path d="M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6"/><path d="M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2"/>',
+      copy: '<rect width="14" height="14" x="8" y="8" rx="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/>',
+      upload: '<path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" x2="12" y1="3" y2="15"/>',
+      image: '<rect width="18" height="18" x="3" y="3" rx="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21"/>',
+      camera: '<path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3l-2.5-3z"/><circle cx="12" cy="13" r="3"/>'
+    };
+
+    function sIcon(name, cls = 'w-4 h-4') {
+      return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" class="${cls} shrink-0">${SIM_ICONS[name] || ''}</svg>`;
+    }
+
+    function getTodayIdx() { const d = new Date().getDay(); return d === 0 ? 0 : d - 1; }
+    function getOffsetDate(days) { const d = new Date(); d.setDate(d.getDate() + days); return d.toISOString().split('T')[0]; }
+    function fmtRp(n) { return 'Rp ' + Number(n || 0).toLocaleString('id-ID'); }
+    function fmtJt(n) { return 'Rp ' + (Number(n || 0) / 1000000).toFixed(1).replace('.', ',') + ' jt'; }
+    function fmtK(n) { return (Number(n || 0) / 1000).toLocaleString('id-ID') + 'k'; }
+    function fmtDateId(str) {
+      if (!str) return 'Aktif sejak latihan pertama';
+      const m = ['Jan','Feb','Mar','Apr','Mei','Jun','Jul','Agu','Sep','Okt','Nov','Des'];
+      const p = str.split('-');
+      return `${parseInt(p[2], 10)} ${m[parseInt(p[1], 10) - 1]} ${p[0]}`;
+    }
+    function discPct(norm, promo) { return norm > promo ? Math.round(((norm - promo) / norm) * 100) : 0; }
+    function nowTimeStr() { return new Date().toTimeString().slice(0, 5); }
+
+    function buildGeneralClasses() {
+      const list = [];
+      let id = 1;
+      const add = (dayIndex, startTime, endTime, title, category, coach, booked = [], attended = []) => {
+        list.push({ id: 'c_' + (id++), dayIndex, startTime, endTime, title, category, coach, capacity: 14, bookedMemberIds: booked, attendedMemberIds: attended });
+      };
+      [0, 2, 4].forEach(d => {
+        add(d, '16:00', '17:30', 'Muaythai', 'Muaythai', 'Coach Bima', ['m_andi', 'm_siti'], d === getTodayIdx() ? ['m_andi'] : []);
+        add(d, '17:30', '19:00', 'Boxing', 'Boxing', 'Coach Reza', ['m_budi', 'm_andi', 'm_dimas'], []);
+        add(d, '19:00', '20:30', 'Conditioning', 'Conditioning', 'Coach Hendra', ['m_siti', 'm_dimas'], []);
+      });
+      [1, 3].forEach(d => {
+        add(d, '16:00', '17:30', 'Kickboxing', 'Kickboxing', 'Coach Reza', ['m_andi'], []);
+        add(d, '17:30', '19:00', 'Grappling', 'Grappling', 'Coach Bima', ['m_budi', 'm_siti'], []);
+        add(d, '19:00', '20:30', 'Boxing', 'Boxing', 'Coach Hendra', ['m_dimas'], []);
+      });
+      add(5, '08:00', '09:30', 'Boxing', 'Boxing', 'Coach Reza', ['m_budi', 'm_andi'], []);
+      add(5, '09:30', '11:00', 'Muaythai', 'Muaythai', 'Coach Bima', ['m_siti'], []);
+      add(5, '16:00', '17:30', 'Sparring', 'Sparring', 'Coach Hendra', ['m_andi', 'm_dimas'], []);
+      return list;
+    }
+
+    function getDefaultSimState() {
+      return {
+        presetId: 'arena',
+        role: 'member', // 'member' | 'admin' | 'owner'
+        memberTab: 'beranda',
+        adminTab: 'hari_ini',
+        adminMemberSub: 'approvals',
+        ownerTab: 'ringkasan',
+        ownerMonth: '2026-12',
+        ownerSelectedBarIdx: 5, // Des 2026
+        ownerTxFilter: 'Semua',
+        ownerTxSearch: '',
+        selectedDay: getTodayIdx(),
+        catFilter: 'Semua',
+        adminSchedDay: getTodayIdx(),
+
+        gym: {
+          name: 'Arena Tinju',
+          monogram: 'AT',
+          ig: '@arenatinju.id',
+          color: '#D99B16',
+          address: 'Jl Tebet Raya No 22, Jakarta Selatan',
+          whatsapp: '6281234567890',
+          bankName: 'BCA',
+          bankAccount: '8820 1144 90',
+          bankHolder: 'ARENA TINJU INDONESIA',
+          hero: BRAND_PRESETS[0].hero
+        },
+
+        plans: [
+          { id: 'p_1x', name: '1x Drop-in', normalPrice: 125000, price: 110000, credits: 1, maxPerDay: null, active: true },
+          { id: 'p_4x', name: 'Paket 4 Sesi', normalPrice: 400000, price: 335000, credits: 4, maxPerDay: null, active: true },
+          { id: 'p_8x', name: 'Paket 8 Sesi', normalPrice: 700000, price: 565000, credits: 8, maxPerDay: null, active: true },
+          { id: 'p_12x', name: 'Paket 12 Sesi', normalPrice: 900000, price: 699000, credits: 12, maxPerDay: null, active: true },
+          { id: 'p_unlim', name: 'Unlimited', normalPrice: 1150000, price: 850000, credits: null, maxPerDay: 1, active: true }
+        ],
+
+        members: [
+          { id: 'm_budi', code: 'AT-2026-0042', name: 'Budi Santoso', phone: '6281298765432', planName: 'Paket 8 Sesi', status: 'active', credits: 8, maxPerDay: null, startsAt: null, endsAt: null, isMe: true },
+          { id: 'm_andi', code: 'AT-2026-0018', name: 'Andi Pratama', phone: '6281311223344', planName: 'Paket 12 Sesi', status: 'active', credits: 2, maxPerDay: null, startsAt: getOffsetDate(-25), endsAt: getOffsetDate(5), isMe: false },
+          { id: 'm_siti', code: 'AT-2026-0029', name: 'Siti Rahma', phone: '6281555667788', planName: 'Unlimited', status: 'active', credits: null, maxPerDay: 1, startsAt: getOffsetDate(-26), endsAt: getOffsetDate(4), isMe: false },
+          { id: 'm_dimas', code: 'AT-2026-0035', name: 'Dimas Saputra', phone: '6281799887766', planName: 'Paket 4 Sesi', status: 'active', credits: 1, maxPerDay: null, startsAt: getOffsetDate(-27), endsAt: getOffsetDate(3), isMe: false },
+          { id: 'm_rina', code: 'AT-2026-0051', name: 'Rina Wijaya', phone: '6281822334455', planName: 'Unlimited', status: 'pending', credits: 0, maxPerDay: 1, startsAt: null, endsAt: null, isMe: false }
+        ],
+
+        // Unified transaction ledger (Pending items appear in Admin Gym Approvals AND Owner Transaksi)
+        transactions: [
+          { id: 'tx_101', invoice: 'INV-2612-041', month: '2026-12', memberId: 'm_rina', memberName: 'Rina Wijaya', planId: 'p_unlim', planName: 'Unlimited', amount: 850000, method: 'Transfer BCA', date: '06 Des 2026, 16:40', status: 'Menunggu', validatedBy: null, proofType: 'mbca', proofUrl: null },
+          { id: 'tx_102', invoice: 'INV-2612-040', month: '2026-12', memberId: 'm_andi', memberName: 'Andi Pratama', planId: 'p_12x', planName: 'Paket 12 Sesi', amount: 699000, method: 'QRIS', date: '05 Des 2026, 19:12', status: 'Lunas', validatedBy: 'Admin Gym', proofType: 'mbca', proofUrl: null },
+          { id: 'tx_103', invoice: 'INV-2612-039', month: '2026-12', memberId: 'm_siti', memberName: 'Siti Rahma', planId: 'p_unlim', planName: 'Unlimited', amount: 850000, method: 'Transfer BCA', date: '04 Des 2026, 14:25', status: 'Lunas', validatedBy: 'Admin Gym', proofType: 'mbca', proofUrl: null },
+          { id: 'tx_104', invoice: 'INV-2612-038', month: '2026-12', memberId: 'm_dimas', memberName: 'Dimas Saputra', planId: 'p_8x', planName: 'Paket 8 Sesi', amount: 565000, method: 'QRIS', date: '02 Des 2026, 17:50', status: 'Lunas', validatedBy: 'Admin Gym', proofType: 'mbca', proofUrl: null },
+          { id: 'tx_105', invoice: 'INV-2612-037', month: '2026-12', memberId: 'm_budi', memberName: 'Budi Santoso', planId: 'p_8x', planName: 'Paket 8 Sesi', amount: 565000, method: 'Transfer BCA', date: '01 Des 2026, 10:15', status: 'Lunas', validatedBy: 'Admin Gym', proofType: 'mbca', proofUrl: null },
+          // Nov 2026
+          { id: 'tx_091', invoice: 'INV-2611-088', month: '2026-11', memberId: 'm_siti', memberName: 'Siti Rahma', planId: 'p_unlim', planName: 'Unlimited', amount: 850000, method: 'Transfer BCA', date: '24 Nov 2026, 15:10', status: 'Lunas', validatedBy: 'Admin Gym', proofType: 'mbca', proofUrl: null },
+          { id: 'tx_092', invoice: 'INV-2611-085', month: '2026-11', memberId: 'm_andi', memberName: 'Andi Pratama', planId: 'p_12x', planName: 'Paket 12 Sesi', amount: 699000, method: 'QRIS', date: '18 Nov 2026, 18:40', status: 'Lunas', validatedBy: 'Admin Gym', proofType: 'mbca', proofUrl: null },
+          { id: 'tx_093', invoice: 'INV-2611-079', month: '2026-11', memberId: 'm_dimas', memberName: 'Dimas Saputra', planId: 'p_4x', planName: 'Paket 4 Sesi', amount: 335000, method: 'QRIS', date: '11 Nov 2026, 16:05', status: 'Lunas', validatedBy: 'Admin Gym', proofType: 'mbca', proofUrl: null },
+          // Okt 2026
+          { id: 'tx_081', invoice: 'INV-2610-064', month: '2026-10', memberId: 'm_siti', memberName: 'Siti Rahma', planId: 'p_unlim', planName: 'Unlimited', amount: 850000, method: 'Transfer BCA', date: '22 Okt 2026, 11:30', status: 'Lunas', validatedBy: 'Admin Gym', proofType: 'mbca', proofUrl: null },
+          { id: 'tx_082', invoice: 'INV-2610-059', month: '2026-10', memberId: 'm_budi', memberName: 'Budi Santoso', planId: 'p_4x', planName: 'Paket 4 Sesi', amount: 335000, method: 'QRIS', date: '14 Okt 2026, 19:20', status: 'Lunas', validatedBy: 'Admin Gym', proofType: 'mbca', proofUrl: null }
+        ],
+
+        // Historical 6-month baseline (Des 2026 adds live approved delta!)
+        monthlyHistory: [
+          { key: '2026-07', label: 'Jul', baseRevenue: 14200000, members: 48, occupancy: 64, retention: 76 },
+          { key: '2026-08', label: 'Agu', baseRevenue: 16800000, members: 56, occupancy: 69, retention: 79 },
+          { key: '2026-09', label: 'Sep', baseRevenue: 18400000, members: 63, occupancy: 72, retention: 81 },
+          { key: '2026-10', label: 'Okt', baseRevenue: 21500000, members: 74, occupancy: 76, retention: 84 },
+          { key: '2026-11', label: 'Nov', baseRevenue: 24800000, members: 82, occupancy: 79, retention: 86 },
+          { key: '2026-12', label: 'Des', baseRevenue: 26200000, members: 91, occupancy: 84, retention: 89 }
+        ],
+
+        // Real-time audit log for Owner
+        auditLogs: [
+          { time: '19:12', actor: 'Admin Gym', action: 'Menyetujui pembayaran Andi Pratama (Paket 12 Sesi)' },
+          { time: '18:05', actor: 'Admin Gym', action: 'Scan QR Check-in Andi Pratama — Kelas Muaythai' },
+          { time: '15:30', actor: 'Admin Gym', action: 'Memperbarui kapasitas kelas Boxing menjadi 14 slot' }
+        ],
+
+        classes: buildGeneralClasses()
+      };
+    }
+
+    let sim = loadSimState();
+    let simCameraStream = null;
+    let simDraftProof = { type: null, url: null };
+
+    function loadSimState() {
+      try {
+        const raw = localStorage.getItem(SIM_STORAGE_KEY);
+        if (raw) return JSON.parse(raw);
+      } catch (e) {}
+      return getDefaultSimState();
+    }
+    function saveSimState() { try { localStorage.setItem(SIM_STORAGE_KEY, JSON.stringify(sim)); } catch (e) {} }
+    function resetSimState() {
+      localStorage.removeItem(SIM_STORAGE_KEY);
+      sim = getDefaultSimState();
+      saveSimState();
+      renderAllSim();
+      simToast('Simulasi 3 Role di-reset ke kondisi awal.', 'info');
+    }
+    function getMe() { return sim.members.find(m => m.isMe) || sim.members[0]; }
+    function getPendingTxs() { return sim.transactions.filter(t => t.status === 'Menunggu'); }
+    function addAuditLog(action) {
+      sim.auditLogs.unshift({ time: nowTimeStr(), actor: 'Admin Gym', action });
+      if (sim.auditLogs.length > 12) sim.auditLogs.pop();
+    }
+
+    function hexToRgba(hex, alpha) {
+      const c = (hex || '#D99B16').replace('#', '');
+      const n = parseInt(c.length === 3 ? c.split('').map(x => x + x).join('') : c, 16);
+      return `rgba(${(n >> 16) & 255}, ${(n >> 8) & 255}, ${n & 255}, ${alpha})`;
+    }
+    function applySimBranding() {
+      const hex = sim.gym.color || '#D99B16';
+      document.documentElement.style.setProperty('--sim-accent', hex);
+      document.documentElement.style.setProperty('--sim-accent-soft', hexToRgba(hex, 0.14));
+      document.documentElement.style.setProperty('--sim-accent-border', hexToRgba(hex, 0.38));
+    }
+
+    function applyBrandPreset(presetId) {
+      const p = BRAND_PRESETS.find(x => x.id === presetId);
+      if (!p) return;
+      sim.presetId = p.id;
+      sim.gym.name = p.name;
+      sim.gym.monogram = p.monogram;
+      sim.gym.ig = p.ig;
+      sim.gym.color = p.color;
+      sim.gym.address = p.address;
+      sim.gym.bankHolder = p.bankHolder;
+      sim.gym.hero = p.hero;
+      saveSimState();
+      renderAllSim();
+      simToast(`Brand diubah ke ${p.name}`, 'info');
+    }
+
+    function runScenario(num) {
+      simCloseSheet();
+      if (num === 1) {
+        sim.role = 'member';
+        sim.memberTab = 'beranda';
+        saveSimState();
+        renderAllSim();
+        openSimCheckout('p_unlim');
+      } else if (num === 2) {
+        sim.role = 'admin';
+        sim.adminTab = 'hari_ini';
+        saveSimState();
+        renderAllSim();
+        openSimQrScanner();
+      } else if (num === 3) {
+        sim.role = 'owner';
+        sim.ownerTab = 'ringkasan';
+        saveSimState();
+        renderAllSim();
+        simToast('Mode Owner: Klik batang grafik atau buka tab Transaksi & Analitik.', 'info');
+      }
+    }
+
+    function simSwitchRole(r) { simStopCam(); sim.role = r; saveSimState(); renderAllSim(); }
+    function simSwitchMemTab(t) { sim.memberTab = t; saveSimState(); renderAllSim(); }
+    function simSwitchAdmTab(t) { sim.adminTab = t; saveSimState(); renderAllSim(); }
+    function simSwitchOwnTab(t) { sim.ownerTab = t; saveSimState(); renderAllSim(); }
+
+    function simToast(msg, type = 'success') {
+      const root = document.getElementById('sim-toast-root');
+      if (!root) return;
+      const el = document.createElement('div');
+      const cls = type === 'error' ? 'border-rose-500/50 bg-[#1F1215] text-rose-200' : (type === 'info' ? 'border-white/15 bg-[#18181B] text-chalk' : 'border-emerald-500/40 bg-[#101C16] text-emerald-200');
+      el.className = `pointer-events-auto px-3 py-2.5 rounded-xl border shadow-xl text-[11px] font-semibold animate-fade-in ${cls}`;
+      el.textContent = msg;
+      root.appendChild(el);
+      setTimeout(() => { el.style.opacity = '0'; el.style.transition = 'opacity 0.2s'; setTimeout(() => el.remove(), 220); }, 2800);
+    }
+
+    function simStopCam() {
+      if (simCameraStream) { simCameraStream.getTracks().forEach(t => t.stop()); simCameraStream = null; }
+    }
+    function simOpenSheet(html) {
+      document.getElementById('sim-sheet-body').innerHTML = html;
+      document.getElementById('sim-sheet-root').classList.remove('hidden');
+    }
+    function simCloseSheet() {
+      simStopCam();
+      document.getElementById('sim-sheet-root').classList.add('hidden');
+    }
+    function simHandleSheetBackdrop(e) { if (e.target.id === 'sim-sheet-root') simCloseSheet(); }
+
+    function makeQrSvg(seed) {
+      let h = 0;
+      for (let i = 0; i < seed.length; i++) { h = ((h << 5) - h) + seed.charCodeAt(i); h |= 0; }
+      const n = 23;
+      let r = '';
+      const finder = (row, col) => (row < 7 && col < 7) || (row < 7 && col >= n - 7) || (row >= n - 7 && col < 7);
+      for (let row = 0; row < n; row++) {
+        for (let col = 0; col < n; col++) {
+          let on = false;
+          if (finder(row, col)) {
+            const lr = row < 7 ? row : row - (n - 7);
+            const lc = col < 7 ? col : col - (n - 7);
+            on = lr === 0 || lr === 6 || lc === 0 || lc === 6 || (lr >= 2 && lr <= 4 && lc >= 2 && lc <= 4);
+          } else {
+            on = (Math.floor(Math.abs(Math.sin(h + row * 31 + col * 17) * 10000)) % 2) === 0;
+          }
+          if (on) r += `<rect x="${col}" y="${row}" width="1" height="1" fill="#09090B"/>`;
+        }
+      }
+      return `<svg viewBox="0 0 ${n} ${n}" class="w-full h-full" shape-rendering="crispEdges">${r}</svg>`;
+    }
+
+    function renderMbcaCard(amount, sender, dateStr = '06 Des 2026, 20:04 WIB') {
+      return `
+        <div class="bg-white text-zinc-900 rounded-xl overflow-hidden border border-zinc-200 text-left">
+          <div class="bg-[#005CAA] text-white px-3.5 py-2.5 flex items-center justify-between">
+            <span class="font-extrabold text-xs">m-BCA</span>
+            <span class="text-[9px] font-semibold bg-white/15 px-1.5 py-0.5 rounded">m-Transfer</span>
+          </div>
+          <div class="p-3.5">
+            <div class="text-center pb-2.5 border-b border-dashed border-zinc-300">
+              <p class="text-[11px] font-extrabold text-emerald-700 uppercase">Transfer Berhasil</p>
+              <p class="text-[9px] text-zinc-500 mt-0.5">${dateStr}</p>
+              <p class="font-mono-num text-xl font-bold text-zinc-900 mt-1">${fmtRp(amount)}</p>
+            </div>
+            <div class="pt-2.5 space-y-1.5 text-[10px]">
+              <div class="flex justify-between"><span class="text-zinc-500">Penerima</span><span class="font-bold">${sim.gym.bankHolder}</span></div>
+              <div class="flex justify-between"><span class="text-zinc-500">Rekening</span><span class="font-mono-num">${sim.gym.bankName} ${sim.gym.bankAccount}</span></div>
+              <div class="flex justify-between"><span class="text-zinc-500">Pengirim</span><span class="font-semibold">${(sender || 'BUDI SANTOSO').toUpperCase()}</span></div>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    // --- ROLE 1: MEMBER ACTIONS ---
+    function openMemberQrModal() {
+      const me = getMe();
+      simOpenSheet(`
+        <div class="p-4 text-center space-y-3">
+          <div class="flex items-center justify-between text-left">
+            <div>
+              <p class="font-mono-num text-[10px] uppercase tracking-widest sim-text font-bold">Kartu Check-in</p>
+              <h4 class="font-display text-2xl font-extrabold uppercase text-chalk">${sim.gym.name}</h4>
+            </div>
+            <button onclick="simCloseSheet()" class="p-1.5 rounded-full bg-elevated text-muted">${sIcon('x', 'w-4 h-4')}</button>
+          </div>
+          <div class="w-44 h-44 mx-auto bg-white p-3 rounded-2xl">${makeQrSvg(me.code)}</div>
+          <div>
+            <p class="text-sm font-bold text-chalk">${me.name}</p>
+            <p class="font-mono-num text-[11px] sim-text font-semibold mt-0.5">${me.planName} • ${me.credits === null ? 'Unlimited (1x/hr)' : me.credits + ' Sesi'}</p>
+            <p class="text-[10px] text-muted mt-0.5">${me.startsAt ? 'Aktif s/d ' + fmtDateId(me.endsAt) : 'Aktif sejak latihan pertama'}</p>
+          </div>
+        </div>
+      `);
+    }
+
+    function simToggleBook(clsId) {
+      const cls = sim.classes.find(c => c.id === clsId);
+      const me = getMe();
+      if (!cls || !me) return;
+      if (cls.bookedMemberIds.includes(me.id)) {
+        cls.bookedMemberIds = cls.bookedMemberIds.filter(id => id !== me.id);
+        cls.attendedMemberIds = cls.attendedMemberIds.filter(id => id !== me.id);
+        saveSimState();
+        renderAllSim();
+        simToast('Booking dibatalkan.', 'info');
+        return;
+      }
+      if (cls.bookedMemberIds.length >= cls.capacity) return simToast('Kuota kelas penuh.', 'error');
+      if (me.credits !== null && me.credits <= 0) return simToast('Sisa sesi habis. Beli paket dulu.', 'error');
+      if (me.maxPerDay === 1) {
+        const sameDay = sim.classes.some(c => c.dayIndex === cls.dayIndex && c.bookedMemberIds.includes(me.id));
+        if (sameDay) return simToast(`Paket Unlimited maks 1x sesi/hari (${DAYS_FULL[cls.dayIndex]}).`, 'error');
+      }
+      cls.bookedMemberIds.push(me.id);
+      saveSimState();
+      renderAllSim();
+      simToast(`Booked: ${cls.title} (${DAYS_SHORT[cls.dayIndex]} ${cls.startTime})`, 'success');
+    }
+
+    function openSimCheckout(planId) {
+      simDraftProof = { type: null, url: null };
+      renderSimCheckout(planId);
+    }
+
+    function renderSimCheckout(planId) {
+      const plan = sim.plans.find(p => p.id === planId);
+      if (!plan) return;
+      const me = getMe();
+      simOpenSheet(`
+        <div class="p-4 space-y-3 text-xs">
+          <div class="flex items-center justify-between">
+            <div>
+              <p class="font-mono-num text-[10px] uppercase tracking-widest sim-text font-bold">Checkout Paket</p>
+              <h4 class="font-display text-2xl font-extrabold uppercase text-chalk">${plan.name} — ${fmtRp(plan.price)}</h4>
+            </div>
+            <button onclick="simCloseSheet()" class="p-1.5 rounded-full bg-elevated text-muted">${sIcon('x', 'w-4 h-4')}</button>
+          </div>
+          <div class="bg-white text-zinc-900 rounded-xl p-3 text-center">
+            <div class="flex items-center justify-between pb-2 border-b border-zinc-200 text-[10px] font-bold">
+              <span class="px-1.5 py-0.5 bg-zinc-900 text-white rounded">QRIS</span>
+              <span class="text-zinc-500">${sim.gym.bankHolder}</span>
+            </div>
+            <div class="w-28 h-28 mx-auto my-2">${makeQrSvg('QRIS-' + sim.gym.name + '-' + plan.price)}</div>
+            <p class="text-[10px] text-zinc-500">Scan via m-BCA, GoPay, OVO, Dana</p>
+          </div>
+          <div class="p-2.5 rounded-xl bg-elevated border border-hairline flex items-center justify-between gap-2">
+            <div>
+              <p class="text-[10px] text-muted">Transfer ${sim.gym.bankName} a.n. ${sim.gym.bankHolder}</p>
+              <p class="font-mono-num text-sm font-bold text-chalk">${sim.gym.bankAccount}</p>
+            </div>
+            <button onclick="copyToClipboard('${sim.gym.bankAccount.replace(/\s/g, '')}', 'Rekening disalin')" class="px-2.5 py-1.5 rounded-lg bg-white/10 text-chalk text-[10px] font-bold flex items-center gap-1">
+              ${sIcon('copy', 'w-3 h-3')} Salin
+            </button>
+          </div>
+          ${simDraftProof.type === 'upload' && simDraftProof.url ? `
+            <div class="relative rounded-xl overflow-hidden border border-hairline">
+              <img src="${simDraftProof.url}" class="w-full max-h-32 object-cover" />
+              <button onclick="simDraftProof={type:null,url:null};renderSimCheckout('${plan.id}')" class="absolute top-1.5 right-1.5 p-1 rounded-full bg-black/75 text-white">${sIcon('x', 'w-3 h-3')}</button>
+            </div>
+          ` : simDraftProof.type === 'mbca' ? `
+            <div class="relative">
+              ${renderMbcaCard(plan.price, me.name)}
+              <button onclick="simDraftProof={type:null,url:null};renderSimCheckout('${plan.id}')" class="absolute top-1.5 right-1.5 p-1 rounded-full bg-black/75 text-white">${sIcon('x', 'w-3 h-3')}</button>
+            </div>
+          ` : `
+            <div class="grid grid-cols-2 gap-2">
+              <label class="cursor-pointer p-2.5 rounded-xl bg-elevated border border-dashed border-white/20 flex flex-col items-center gap-1 text-center">
+                <span class="sim-text">${sIcon('upload', 'w-4 h-4')}</span>
+                <span class="text-[10px] font-bold text-chalk">Upload Bukti</span>
+                <input type="file" accept="image/*" class="hidden" onchange="simHandleProofFile(event, '${plan.id}')" />
+              </label>
+              <button type="button" onclick="simDraftProof={type:'mbca',url:null};renderSimCheckout('${plan.id}')"
+                class="p-2.5 rounded-xl bg-elevated border border-hairline flex flex-col items-center gap-1 text-center">
+                <span class="text-emerald-400">${sIcon('image', 'w-4 h-4')}</span>
+                <span class="text-[10px] font-bold text-chalk">Pakai Contoh Bukti m-BCA</span>
+              </button>
+            </div>
+          `}
+          <p class="text-[10px] text-subtle">Pembayaran tidak dapat dikembalikan (non-refundable). Paket aktif sejak latihan pertama.</p>
+          <button onclick="simSubmitProof('${plan.id}')" class="w-full py-3 rounded-xl ${simDraftProof.type ? 'sim-bg text-obsidian' : 'bg-elevated text-zinc-500'} text-xs font-extrabold uppercase tracking-wider">
+            Kirim Bukti Pembayaran
+          </button>
+        </div>
+      `);
+    }
+
+    function simHandleProofFile(e, planId) {
+      const f = e.target.files && e.target.files[0];
+      if (!f) return;
+      const r = new FileReader();
+      r.onload = ev => { simDraftProof = { type: 'upload', url: ev.target.result }; renderSimCheckout(planId); };
+      r.readAsDataURL(f);
+    }
+
+    function simSubmitProof(planId) {
+      if (!simDraftProof.type) return simToast('Upload atau pilih contoh bukti m-BCA dulu.', 'error');
+      const plan = sim.plans.find(p => p.id === planId);
+      const me = getMe();
+      const invNum = String(42 + sim.transactions.length).padStart(3, '0');
+      sim.transactions.unshift({
+        id: 'tx_' + Date.now(),
+        invoice: `INV-2612-${invNum}`,
+        month: '2026-12',
+        memberId: me.id,
+        memberName: me.name,
+        planId: plan.id,
+        planName: plan.name,
+        amount: plan.price,
+        method: 'Transfer BCA',
+        date: `06 Des 2026, ${nowTimeStr()}`,
+        status: 'Menunggu',
+        validatedBy: null,
+        proofType: simDraftProof.type,
+        proofUrl: simDraftProof.url
+      });
+      saveSimState();
+      simCloseSheet();
+      renderAllSim();
+      simToast('Bukti terkirim! Pindah ke Admin Gym -> Member untuk validasi.', 'success');
+    }
+
+    // --- ROLE 2: ADMIN GYM ACTIONS ---
+    function openSimQrScanner() {
+      simOpenSheet(`
+        <div class="p-4 space-y-3.5 text-xs">
+          <div class="flex items-center justify-between">
+            <div>
+              <p class="font-mono-num text-[10px] uppercase tracking-widest sim-text font-bold">Kamera Absensi Admin Gym</p>
+              <h4 class="font-display text-2xl font-extrabold uppercase text-chalk">Scan QR Check-in</h4>
+            </div>
+            <button onclick="simCloseSheet()" class="p-1.5 rounded-full bg-elevated text-muted">${sIcon('x', 'w-4 h-4')}</button>
+          </div>
+          <div class="relative w-full aspect-[4/3] rounded-xl overflow-hidden bg-black border border-hairline flex items-center justify-center">
+            <video id="sim-qr-video" autoplay playsinline muted class="w-full h-full object-cover"></video>
+            <div id="sim-qr-fallback" class="hidden absolute inset-0 flex flex-col items-center justify-center p-4 text-center bg-obsidian">
+              <span class="text-muted mb-1.5">${sIcon('camera', 'w-7 h-7')}</span>
+              <p class="text-[11px] font-bold text-chalk">Mode Simulasi Viewfinder</p>
+              <p class="text-[10px] text-muted mt-0.5">Klik tombol simulasi di bawah untuk uji check-in QR.</p>
+            </div>
+            <div class="pointer-events-none absolute inset-0 flex items-center justify-center">
+              <div class="w-40 h-40 border-2 sim-border rounded-xl relative shadow-[0_0_0_9999px_rgba(0,0,0,0.45)]">
+                <div class="absolute left-2 right-2 h-0.5 sim-bg animate-scan-line"></div>
+              </div>
+            </div>
+          </div>
+          <button onclick="simCheckInBudi()" class="w-full py-3 rounded-xl sim-bg text-obsidian text-xs font-extrabold uppercase tracking-wider flex items-center justify-center gap-1.5">
+            ${sIcon('scan', 'w-4 h-4')} Simulasi Scan QR Budi Santoso
+          </button>
+        </div>
+      `);
+      const v = document.getElementById('sim-qr-video');
+      const fb = document.getElementById('sim-qr-fallback');
+      if (navigator.mediaDevices && navigator.mediaDevices.getUserMedia) {
+        navigator.mediaDevices.getUserMedia({ video: { facingMode: 'environment' } })
+          .then(s => { simCameraStream = s; if (v) v.srcObject = s; })
+          .catch(() => { if (fb) fb.classList.remove('hidden'); });
+      } else if (fb) fb.classList.remove('hidden');
+    }
+
+    function simCheckInBudi() {
+      simCloseSheet();
+      const me = getMe();
+      const todayIdx = getTodayIdx();
+      let cls = sim.classes.find(c => c.dayIndex === todayIdx && c.bookedMemberIds.includes(me.id)) || sim.classes.find(c => c.dayIndex === todayIdx);
+      if (!cls) return;
+      if (!cls.bookedMemberIds.includes(me.id)) cls.bookedMemberIds.push(me.id);
+      if (cls.attendedMemberIds.includes(me.id)) return simToast('Budi sudah check-in hari ini.', 'info');
+      cls.attendedMemberIds.push(me.id);
+      if (me.credits !== null && me.credits > 0) me.credits -= 1;
+      let extra = '';
+      if (!me.startsAt) {
+        me.startsAt = getOffsetDate(0);
+        me.endsAt = getOffsetDate(30);
+        extra = ' Masa aktif 30 hari dimulai hari ini.';
+      }
+      addAuditLog(`Scan QR Check-in ${me.name} — Kelas ${cls.title}`);
+      saveSimState();
+      renderAllSim();
+      simToast(`Hadir: ${me.name} (${cls.title}).${extra}`, 'success');
+    }
+
+    function simApproveTx(txId) {
+      const tx = sim.transactions.find(t => t.id === txId);
+      if (!tx || tx.status !== 'Menunggu') return;
+      tx.status = 'Lunas';
+      tx.validatedBy = 'Admin Gym';
+
+      const plan = sim.plans.find(p => p.id === tx.planId);
+      const mem = sim.members.find(m => m.id === tx.memberId);
+      if (mem && plan) {
+        mem.status = 'active';
+        mem.planName = plan.name;
+        mem.credits = plan.credits;
+        mem.maxPerDay = plan.maxPerDay;
+        mem.startsAt = null;
+        mem.endsAt = null;
+      }
+      addAuditLog(`Menyetujui pembayaran ${tx.memberName} (${tx.planName} • ${fmtRp(tx.amount)})`);
+      saveSimState();
+      simCloseSheet();
+      renderAllSim();
+      simToast(`Lunas! Omzet Owner Des 2026 bertambah ${fmtRp(tx.amount)}.`, 'success');
+    }
+
+    function simRejectTx(txId) {
+      const tx = sim.transactions.find(t => t.id === txId);
+      if (!tx) return;
+      tx.status = 'Ditolak';
+      tx.validatedBy = 'Admin Gym';
+      addAuditLog(`Menolak bukti pembayaran ${tx.memberName} (${tx.invoice})`);
+      saveSimState();
+      simCloseSheet();
+      renderAllSim();
+      simToast('Pembayaran ditolak.', 'info');
+    }
+
+    function openTxDetailSheet(txId, showAdminActions = false) {
+      const tx = sim.transactions.find(t => t.id === txId);
+      if (!tx) return;
+      simOpenSheet(`
+        <div class="p-4 space-y-3.5 text-xs">
+          <div class="flex items-center justify-between">
+            <div>
+              <p class="font-mono-num text-[10px] uppercase tracking-widest sim-text font-bold">${tx.invoice}</p>
+              <h4 class="font-display text-2xl font-extrabold uppercase text-chalk">${tx.memberName}</h4>
+            </div>
+            <button onclick="simCloseSheet()" class="p-1.5 rounded-full bg-elevated text-muted">${sIcon('x', 'w-4 h-4')}</button>
+          </div>
+          ${tx.proofType === 'upload' && tx.proofUrl
+            ? `<img src="${tx.proofUrl}" class="w-full rounded-xl max-h-60 object-contain bg-black" />`
+            : renderMbcaCard(tx.amount, tx.memberName, tx.date)}
+          <div class="p-2.5 rounded-lg bg-elevated border border-hairline flex items-center justify-between text-[11px]">
+            <span class="text-muted">Status: <strong class="text-chalk">${tx.status}</strong></span>
+            <span class="text-muted">${tx.validatedBy ? 'Oleh: ' + tx.validatedBy : 'Menunggu Admin Gym'}</span>
+          </div>
+          ${showAdminActions && tx.status === 'Menunggu' ? `
+            <div class="grid grid-cols-2 gap-2">
+              <button onclick="simRejectTx('${tx.id}')" class="py-2.5 rounded-xl bg-rose-500/15 text-rose-300 font-bold">Tolak</button>
+              <button onclick="simApproveTx('${tx.id}')" class="py-2.5 rounded-xl bg-emerald-500 text-obsidian font-extrabold">Setujui &amp; Lunas</button>
+            </div>
+          ` : ''}
+        </div>
+      `);
+    }
+
+    function openSimClassForm(clsId = null) {
+      const ex = clsId ? sim.classes.find(c => c.id === clsId) : null;
+      simOpenSheet(`
+        <div class="p-4 text-xs">
+          <div class="flex items-center justify-between mb-3">
+            <h4 class="font-display text-2xl font-extrabold uppercase text-chalk">${ex ? 'Edit Kelas' : 'Tambah Kelas'}</h4>
+            <button onclick="simCloseSheet()" class="p-1.5 rounded-full bg-elevated text-muted">${sIcon('x', 'w-4 h-4')}</button>
+          </div>
+          <form onsubmit="saveSimClass(event, '${ex ? ex.id : ''}')" class="space-y-2.5">
+            <input id="sc-title" required value="${ex ? ex.title : ''}" placeholder="Nama Kelas (cth: Boxing, Muaythai)" class="w-full px-3 py-2.5 rounded-lg bg-elevated border border-hairline text-chalk" />
+            <div class="grid grid-cols-3 gap-2">
+              <select id="sc-day" class="px-2 py-2.5 rounded-lg bg-elevated border border-hairline text-chalk">
+                ${DAYS_SHORT.map((d, i) => `<option value="${i}" ${(ex ? ex.dayIndex : sim.adminSchedDay) === i ? 'selected' : ''}>${d}</option>`).join('')}
+              </select>
+              <input id="sc-start" type="time" required value="${ex ? ex.startTime : '17:30'}" class="px-2 py-2.5 rounded-lg bg-elevated border border-hairline text-chalk" />
+              <input id="sc-end" type="time" required value="${ex ? ex.endTime : '19:00'}" class="px-2 py-2.5 rounded-lg bg-elevated border border-hairline text-chalk" />
+            </div>
+            <div class="grid grid-cols-2 gap-2">
+              <select id="sc-cat" class="px-2.5 py-2.5 rounded-lg bg-elevated border border-hairline text-chalk">
+                ${['Boxing','Muaythai','Kickboxing','Conditioning','Sparring','Grappling'].map(ct => `<option value="${ct}" ${ex && ex.category === ct ? 'selected' : ''}>${ct}</option>`).join('')}
+              </select>
+              <input id="sc-coach" required value="${ex ? ex.coach : 'Coach Reza'}" class="px-3 py-2.5 rounded-lg bg-elevated border border-hairline text-chalk" />
+            </div>
+            <button type="submit" class="w-full py-3 rounded-xl sim-bg text-obsidian font-extrabold uppercase tracking-wider">Simpan Kelas</button>
+          </form>
+        </div>
+      `);
+    }
+
+    function saveSimClass(e, id) {
+      e.preventDefault();
+      const data = {
+        title: document.getElementById('sc-title').value.trim(),
+        dayIndex: parseInt(document.getElementById('sc-day').value, 10),
+        startTime: document.getElementById('sc-start').value,
+        endTime: document.getElementById('sc-end').value,
+        category: document.getElementById('sc-cat').value,
+        coach: document.getElementById('sc-coach').value.trim(),
+        capacity: 14
+      };
+      if (id) {
+        const c = sim.classes.find(x => x.id === id);
+        if (c) Object.assign(c, data);
+        addAuditLog(`Mengubah jadwal kelas ${data.title} (${DAYS_SHORT[data.dayIndex]})`);
+      } else {
+        sim.classes.push({ id: 'c_' + Date.now(), ...data, bookedMemberIds: [], attendedMemberIds: [] });
+        addAuditLog(`Menambah kelas baru ${data.title} (${DAYS_SHORT[data.dayIndex]} ${data.startTime})`);
+      }
+      sim.adminSchedDay = data.dayIndex;
+      saveSimState();
+      simCloseSheet();
+      renderAllSim();
+      simToast('Jadwal disimpan & sinkron ke Member.', 'success');
+    }
+
+    function deleteSimClass(id) {
+      const c = sim.classes.find(x => x.id === id);
+      sim.classes = sim.classes.filter(x => x.id !== id);
+      if (c) addAuditLog(`Menghapus kelas ${c.title} (${DAYS_SHORT[c.dayIndex]})`);
+      saveSimState();
+      renderAllSim();
+      simToast('Kelas dihapus.', 'info');
+    }
+
+    function openSimPlanForm(planId = null) {
+      const ex = planId ? sim.plans.find(p => p.id === planId) : null;
+      const isU = ex ? ex.credits === null : false;
+      simOpenSheet(`
+        <div class="p-4 text-xs">
+          <div class="flex items-center justify-between mb-3">
+            <h4 class="font-display text-2xl font-extrabold uppercase text-chalk">${ex ? 'Edit Paket' : 'Tambah Paket'}</h4>
+            <button onclick="simCloseSheet()" class="p-1.5 rounded-full bg-elevated text-muted">${sIcon('x', 'w-4 h-4')}</button>
+          </div>
+          <form onsubmit="saveSimPlan(event, '${ex ? ex.id : ''}')" class="space-y-2.5">
+            <input id="sp-name" required value="${ex ? ex.name : ''}" placeholder="Nama Paket" class="w-full px-3 py-2.5 rounded-lg bg-elevated border border-hairline text-chalk" />
+            <div class="grid grid-cols-2 gap-2">
+              <input id="sp-norm" type="number" required value="${ex ? ex.normalPrice : 400000}" placeholder="Harga Normal" class="px-3 py-2.5 rounded-lg bg-elevated border border-hairline text-chalk" />
+              <input id="sp-price" type="number" required value="${ex ? ex.price : 335000}" placeholder="Harga Promo" class="px-3 py-2.5 rounded-lg bg-elevated border border-hairline text-chalk" />
+            </div>
+            <label class="flex items-center justify-between p-2.5 rounded-lg bg-elevated border border-hairline">
+              <span>Unlimited (1x/hari)</span>
+              <input id="sp-unlim" type="checkbox" ${isU ? 'checked' : ''} />
+            </label>
+            <input id="sp-cred" type="number" value="${ex && ex.credits ? ex.credits : 4}" placeholder="Jumlah Sesi" class="w-full px-3 py-2.5 rounded-lg bg-elevated border border-hairline text-chalk" />
+            <button type="submit" class="w-full py-3 rounded-xl sim-bg text-obsidian font-extrabold uppercase tracking-wider">Simpan Paket</button>
+          </form>
+        </div>
+      `);
+    }
+
+    function saveSimPlan(e, id) {
+      e.preventDefault();
+      const unlim = document.getElementById('sp-unlim').checked;
+      const data = {
+        name: document.getElementById('sp-name').value.trim(),
+        normalPrice: parseInt(document.getElementById('sp-norm').value, 10) || 0,
+        price: parseInt(document.getElementById('sp-price').value, 10) || 0,
+        credits: unlim ? null : (parseInt(document.getElementById('sp-cred').value, 10) || 1),
+        maxPerDay: unlim ? 1 : null,
+        active: true
+      };
+      if (id) {
+        const p = sim.plans.find(x => x.id === id);
+        if (p) Object.assign(p, data);
+        addAuditLog(`Mengubah harga paket ${data.name} (${fmtRp(data.price)})`);
+      } else {
+        sim.plans.push({ id: 'p_' + Date.now(), ...data });
+        addAuditLog(`Menambah paket baru ${data.name} (${fmtRp(data.price)})`);
+      }
+      saveSimState();
+      simCloseSheet();
+      renderAllSim();
+      simToast('Paket diperbarui & sinkron ke Member.', 'success');
+    }
+
+    function deleteSimPlan(id) {
+      const p = sim.plans.find(x => x.id === id);
+      sim.plans = sim.plans.filter(x => x.id !== id);
+      if (p) addAuditLog(`Menghapus paket ${p.name}`);
+      saveSimState();
+      renderAllSim();
+      simToast('Paket dihapus.', 'info');
+    }
+
+    function saveSimBranding(e) {
+      e.preventDefault();
+      const nm = document.getElementById('sb-name').value.trim() || 'Arena Tinju';
+      sim.gym.name = nm;
+      sim.gym.monogram = nm.split(' ').map(w => w[0]).join('').slice(0, 2).toUpperCase();
+      addAuditLog(`Mengubah nama brand white-label menjadi ${nm}`);
+      saveSimState();
+      renderAllSim();
+      simToast('Branding white-label diperbarui.', 'success');
+    }
+
+    // --- ROLE 3: OWNER EXPORT CSV ---
+    function exportOwnerCsv() {
+      const rows = sim.transactions.filter(t => t.month === sim.ownerMonth);
+      const header = ['Invoice', 'Tanggal', 'Member', 'Paket', 'Metode', 'Nominal (Rp)', 'Status', 'Divalidasi Oleh'];
+      const csvLines = [
+        header.join(','),
+        ...rows.map(r => [r.invoice, `"${r.date}"`, `"${r.memberName}"`, `"${r.planName}"`, r.method, r.amount, r.status, r.validatedBy || '-'].join(','))
+      ];
+      const blob = new Blob([csvLines.join('\n')], { type: 'text/csv;charset=utf-8;' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `laporan-transaksi-${sim.gym.name.toLowerCase().replace(/\s+/g, '-')}-${sim.ownerMonth}.csv`;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+      simToast(`File CSV ${sim.ownerMonth} berhasil diunduh.`, 'success');
+    }
+
+    // --- RENDERERS: ROLE 1 (MEMBER) ---
+    function renderSimMemberScreen() {
+      const me = getMe();
+      if (sim.memberTab === 'beranda') {
+        return `
+          <div class="relative h-36 w-full overflow-hidden">
+            <img src="${sim.gym.hero}" onerror="this.src='https://placehold.co/600x300/18181B/52525B?text=SASANA'" class="w-full h-full object-cover editorial-photo" />
+            <div class="absolute inset-0 bg-gradient-to-t from-obsidian via-obsidian/55 to-transparent"></div>
+            <div class="absolute top-3 left-3.5 w-8 h-8 rounded bg-obsidian/85 border sim-border-soft flex items-center justify-center font-display text-sm font-extrabold sim-text">${sim.gym.monogram}</div>
+            <div class="absolute bottom-3 left-3.5 right-3.5">
+              <span class="font-mono-num text-[9px] uppercase tracking-widest sim-text font-bold">${sim.gym.ig}</span>
+              <h3 class="font-display text-2xl font-extrabold uppercase text-chalk leading-none mt-0.5">${sim.gym.name}</h3>
+            </div>
+          </div>
+
+          <div class="p-3.5 space-y-4">
+            <div class="p-3.5 rounded-xl bg-surface border border-hairline">
+              <div class="flex items-center justify-between">
+                <div>
+                  <p class="text-[10px] text-muted uppercase font-semibold">Member Aktif</p>
+                  <p class="text-xs font-bold text-chalk">${me.name}</p>
+                </div>
+                <span class="px-2 py-0.5 rounded sim-soft sim-text font-mono-num text-[10px] font-bold">${me.planName}</span>
+              </div>
+              <div class="mt-3 pt-2.5 border-t border-hairline flex items-end justify-between">
+                <div>
+                  <p class="text-[9px] text-muted uppercase">Sisa Sesi</p>
+                  <p class="font-mono-num text-xl font-bold text-chalk leading-none mt-0.5">${me.credits === null ? 'UNLIMITED' : me.credits + ' Sesi'}</p>
+                </div>
+                <div class="text-right">
+                  <p class="text-[9px] text-muted uppercase">Masa Aktif</p>
+                  <p class="text-[10px] font-semibold sim-text mt-0.5">${me.startsAt ? 's/d ' + fmtDateId(me.endsAt) : 'Aktif sejak latihan pertama'}</p>
+                </div>
+              </div>
+              <button onclick="openMemberQrModal()" class="mt-3 w-full py-2 rounded-lg bg-elevated hover:bg-white/10 border border-hairline text-[11px] font-bold text-chalk flex items-center justify-center gap-1.5 transition">
+                ${sIcon('qr', 'w-3.5 h-3.5 sim-text')} Tampilkan QR Check-in
+              </button>
+            </div>
+
+            <div>
+              <div class="flex items-center justify-between mb-2">
+                <h4 class="font-display text-lg font-extrabold uppercase text-chalk">Paket Latihan</h4>
+                <span class="font-mono-num text-[9px] text-muted">QRIS / BCA</span>
+              </div>
+              <div class="space-y-2">
+                ${sim.plans.filter(p => p.active !== false).map(p => {
+                  const d = discPct(p.normalPrice, p.price);
+                  return `
+                    <div class="p-3 rounded-xl bg-surface border border-hairline flex items-center justify-between gap-2">
+                      <div>
+                        <div class="flex items-center gap-1.5">
+                          <span class="text-xs font-bold text-chalk">${p.name}</span>
+                          ${d > 0 ? `<span class="px-1.5 py-0.5 rounded sim-soft sim-text font-mono-num text-[9px] font-bold">-${d}%</span>` : ''}
+                        </div>
+                        <div class="flex items-baseline gap-1.5 mt-1">
+                          <span class="font-mono-num text-sm font-bold text-chalk">${fmtK(p.price)}</span>
+                          ${d > 0 ? `<span class="font-mono-num text-[10px] text-zinc-500 line-through">${fmtK(p.normalPrice)}</span>` : ''}
+                        </div>
+                      </div>
+                      <button onclick="openSimCheckout('${p.id}')" class="px-3 py-1.5 rounded-lg sim-bg text-obsidian text-[10px] font-extrabold uppercase">Beli Paket</button>
+                    </div>
+                  `;
+                }).join('')}
+              </div>
+            </div>
+          </div>
+        `;
+      }
+
+      if (sim.memberTab === 'jadwal') {
+        const list = sim.classes
+          .filter(c => c.dayIndex === sim.selectedDay && (sim.catFilter === 'Semua' || c.category === sim.catFilter))
+          .sort((a, b) => a.startTime.localeCompare(b.startTime));
+        return `
+          <div class="sticky top-0 z-10 bg-obsidian/95 backdrop-blur-md border-b border-hairline px-3.5 pt-3 pb-2.5 space-y-2">
+            <div class="flex items-center justify-between">
+              <h3 class="font-display text-xl font-extrabold uppercase text-chalk">Jadwal Kelas</h3>
+              <span class="font-mono-num text-[10px] sim-text font-bold">${me.credits === null ? 'Unlimited (1x/hr)' : me.credits + ' Sesi'}</span>
+            </div>
+            <div class="flex gap-1 overflow-x-auto no-scrollbar">
+              ${DAYS_SHORT.map((d, i) => `
+                <button onclick="sim.selectedDay=${i};saveSimState();renderAllSim()"
+                  class="flex-1 min-w-[44px] py-1.5 rounded-lg text-[10px] font-bold ${sim.selectedDay === i ? 'sim-bg text-obsidian' : 'bg-surface text-muted border border-hairline'}">${d}</button>
+              `).join('')}
+            </div>
+            <div class="flex gap-1 overflow-x-auto no-scrollbar">
+              ${['Semua', 'Boxing', 'Muaythai', 'Kickboxing', 'Conditioning', 'Sparring', 'Grappling'].map(ct => `
+                <button onclick="sim.catFilter='${ct}';saveSimState();renderAllSim()"
+                  class="px-2.5 py-1 rounded text-[10px] font-semibold shrink-0 ${sim.catFilter === ct ? 'bg-chalk text-obsidian' : 'bg-elevated text-muted'}">${ct}</button>
+              `).join('')}
+            </div>
+          </div>
+          <div class="p-3.5 space-y-2">
+            ${list.length === 0 ? `<p class="text-[11px] text-muted text-center py-6">Tidak ada kelas ${sim.catFilter} di hari ${DAYS_FULL[sim.selectedDay]}.</p>` : list.map(c => {
+              const booked = c.bookedMemberIds.includes(me.id);
+              return `
+                <div class="p-3 rounded-xl bg-surface border ${booked ? 'sim-border' : 'border-hairline'} flex items-center justify-between gap-2">
+                  <div class="min-w-0">
+                    <div class="flex items-center gap-1.5">
+                      <span class="font-mono-num text-[11px] font-bold sim-text">${c.startTime}–${c.endTime}</span>
+                      <span class="px-1.5 py-0.5 rounded bg-elevated text-[9px] font-semibold text-muted">${c.category}</span>
+                    </div>
+                    <p class="text-xs font-bold text-chalk truncate mt-0.5">${c.title}</p>
+                    <p class="text-[10px] text-muted">${c.coach} • ${c.bookedMemberIds.length}/${c.capacity} slot</p>
+                  </div>
+                  <button onclick="simToggleBook('${c.id}')"
+                    class="px-3 py-1.5 rounded-lg text-[10px] font-extrabold uppercase shrink-0 ${booked ? 'bg-rose-500/15 text-rose-300 border border-rose-500/30' : 'sim-bg text-obsidian'}">
+                    ${booked ? 'Batal' : 'Book'}
+                  </button>
+                </div>
+              `;
+            }).join('')}
+          </div>
+        `;
+      }
+
+      // Jadwalku
+      const myClasses = sim.classes.filter(c => c.bookedMemberIds.includes(me.id));
+      return `
+        <div class="p-3.5 space-y-3.5">
+          <div class="flex items-center justify-between">
+            <h3 class="font-display text-xl font-extrabold uppercase text-chalk">Jadwalku</h3>
+            <button onclick="openMemberQrModal()" class="px-2.5 py-1 rounded-lg sim-soft sim-text text-[10px] font-bold flex items-center gap-1">${sIcon('qr', 'w-3 h-3')} QR Saya</button>
+          </div>
+          <div class="space-y-2">
+            ${myClasses.length === 0 ? `<p class="text-[11px] text-muted text-center py-6">Belum ada kelas yang di-booking.</p>` : myClasses.map(c => `
+              <div class="p-3 rounded-xl bg-surface border border-hairline flex items-center justify-between">
+                <div>
+                  <span class="font-mono-num text-[10px] sim-text font-bold">${DAYS_FULL[c.dayIndex]} • ${c.startTime}</span>
+                  <p class="text-xs font-bold text-chalk mt-0.5">${c.title}</p>
+                  <p class="text-[10px] text-muted">${c.coach}</p>
+                </div>
+                <span class="font-mono-num text-[10px] font-bold px-2 py-0.5 rounded ${c.attendedMemberIds.includes(me.id) ? 'bg-emerald-500/15 text-emerald-400' : 'bg-elevated text-muted'}">
+                  ${c.attendedMemberIds.includes(me.id) ? 'HADIR' : 'BOOKED'}
+                </span>
+              </div>
+            `).join('')}
+          </div>
+        </div>
+      `;
+    }
+
+    // --- RENDERERS: ROLE 2 (ADMIN GYM) ---
+    function renderSimAdminScreen() {
+      const pending = getPendingTxs();
+      if (sim.adminTab === 'hari_ini') {
+        const today = getTodayIdx();
+        const list = sim.classes.filter(c => c.dayIndex === today).sort((a, b) => a.startTime.localeCompare(b.startTime));
+        return `
+          <div class="p-3.5 space-y-3">
+            <div class="flex items-center justify-between">
+              <div>
+                <p class="font-mono-num text-[9px] uppercase tracking-widest sim-text font-bold">Operasional Admin Gym</p>
+                <h3 class="font-display text-xl font-extrabold uppercase text-chalk">${sim.gym.name}</h3>
+              </div>
+              <span class="px-2 py-1 rounded bg-surface border border-hairline font-mono-num text-[10px] text-chalk">${DAYS_FULL[today]}</span>
+            </div>
+            <button onclick="openSimQrScanner()" class="w-full py-3 rounded-xl sim-bg text-obsidian text-xs font-extrabold uppercase tracking-wider flex items-center justify-center gap-1.5">
+              ${sIcon('scan', 'w-4 h-4')} Scan QR Check-in
+            </button>
+            <div class="space-y-2">
+              <p class="font-mono-num text-[10px] uppercase text-muted">Kelas Hari Ini (${list.length})</p>
+              ${list.map(c => `
+                <div class="p-3 rounded-xl bg-surface border border-hairline flex items-center justify-between">
+                  <div>
+                    <span class="font-mono-num text-[10px] font-bold sim-text">${c.startTime}–${c.endTime}</span>
+                    <p class="text-xs font-bold text-chalk">${c.title}</p>
+                    <p class="text-[10px] text-muted">${c.coach}</p>
+                  </div>
+                  <div class="text-right font-mono-num">
+                    <p class="text-xs font-bold text-chalk">${c.bookedMemberIds.length}/${c.capacity}</p>
+                    <p class="text-[10px] text-emerald-400">${c.attendedMemberIds.length} Hadir</p>
+                  </div>
+                </div>
+              `).join('')}
+            </div>
+          </div>
+        `;
+      }
+
+      if (sim.adminTab === 'jadwal') {
+        const list = sim.classes.filter(c => c.dayIndex === sim.adminSchedDay).sort((a, b) => a.startTime.localeCompare(b.startTime));
+        return `
+          <div class="p-3.5 space-y-3">
+            <div class="flex items-center justify-between">
+              <h3 class="font-display text-xl font-extrabold uppercase text-chalk">Kelola Jadwal</h3>
+              <button onclick="openSimClassForm()" class="px-2.5 py-1.5 rounded-lg sim-bg text-obsidian text-[10px] font-extrabold flex items-center gap-1">${sIcon('plus', 'w-3 h-3')} Kelas</button>
+            </div>
+            <div class="flex gap-1 overflow-x-auto no-scrollbar">
+              ${DAYS_SHORT.map((d, i) => `
+                <button onclick="sim.adminSchedDay=${i};saveSimState();renderAllSim()"
+                  class="flex-1 py-1.5 rounded-lg text-[10px] font-bold ${sim.adminSchedDay === i ? 'bg-chalk text-obsidian' : 'bg-surface text-muted border border-hairline'}">${d}</button>
+              `).join('')}
+            </div>
+            <div class="space-y-2">
+              ${list.map(c => `
+                <div class="p-2.5 rounded-xl bg-surface border border-hairline flex items-center justify-between gap-2">
+                  <div class="min-w-0">
+                    <p class="font-mono-num text-[10px] sim-text font-bold">${c.startTime}–${c.endTime} • ${c.category}</p>
+                    <p class="text-xs font-bold text-chalk truncate">${c.title}</p>
+                  </div>
+                  <div class="flex gap-1 shrink-0">
+                    <button onclick="openSimClassForm('${c.id}')" class="p-1.5 rounded bg-elevated text-muted hover:text-chalk">${sIcon('edit', 'w-3.5 h-3.5')}</button>
+                    <button onclick="deleteSimClass('${c.id}')" class="p-1.5 rounded bg-elevated text-muted hover:text-rose-400">${sIcon('trash', 'w-3.5 h-3.5')}</button>
+                  </div>
+                </div>
+              `).join('')}
+            </div>
+          </div>
+        `;
+      }
+
+      if (sim.adminTab === 'paket') {
+        return `
+          <div class="p-3.5 space-y-3">
+            <div class="flex items-center justify-between">
+              <h3 class="font-display text-xl font-extrabold uppercase text-chalk">Kelola Paket</h3>
+              <button onclick="openSimPlanForm()" class="px-2.5 py-1.5 rounded-lg sim-bg text-obsidian text-[10px] font-extrabold flex items-center gap-1">${sIcon('plus', 'w-3 h-3')} Paket</button>
+            </div>
+            <div class="space-y-2">
+              ${sim.plans.map(p => `
+                <div class="p-3 rounded-xl bg-surface border border-hairline flex items-center justify-between gap-2">
+                  <div>
+                    <p class="text-xs font-bold text-chalk">${p.name}</p>
+                    <p class="font-mono-num text-[11px] sim-text font-bold">${fmtRp(p.price)}</p>
+                  </div>
+                  <div class="flex gap-1">
+                    <button onclick="openSimPlanForm('${p.id}')" class="p-1.5 rounded bg-elevated text-muted hover:text-chalk">${sIcon('edit', 'w-3.5 h-3.5')}</button>
+                    <button onclick="deleteSimPlan('${p.id}')" class="p-1.5 rounded bg-elevated text-muted hover:text-rose-400">${sIcon('trash', 'w-3.5 h-3.5')}</button>
+                  </div>
+                </div>
+              `).join('')}
+            </div>
+          </div>
+        `;
+      }
+
+      if (sim.adminTab === 'member') {
+        const isApp = sim.adminMemberSub === 'approvals';
+        return `
+          <div class="p-3.5 space-y-3">
+            <h3 class="font-display text-xl font-extrabold uppercase text-chalk">Member &amp; Validasi</h3>
+            <div class="flex bg-surface p-1 rounded-lg border border-hairline text-[11px] font-bold">
+              <button onclick="sim.adminMemberSub='approvals';saveSimState();renderAllSim()" class="flex-1 py-1.5 rounded ${isApp ? 'bg-chalk text-obsidian' : 'text-muted'}">Persetujuan (${pending.length})</button>
+              <button onclick="sim.adminMemberSub='list';saveSimState();renderAllSim()" class="flex-1 py-1.5 rounded ${!isApp ? 'bg-chalk text-obsidian' : 'text-muted'}">Member (${sim.members.length})</button>
+            </div>
+            ${isApp ? (
+              pending.length === 0 ? `<p class="text-[11px] text-muted text-center py-6">Tidak ada bukti menunggu validasi.</p>` : pending.map(tx => `
+                <div class="p-3 rounded-xl bg-surface border sim-border-soft space-y-2.5">
+                  <div>
+                    <p class="text-xs font-bold text-chalk">${tx.memberName}</p>
+                    <p class="font-mono-num text-[11px] sim-text font-bold">${tx.planName} • ${fmtRp(tx.amount)}</p>
+                    <p class="text-[10px] text-muted">${tx.invoice} • ${tx.date}</p>
+                  </div>
+                  <button onclick="openTxDetailSheet('${tx.id}', true)" class="w-full py-2 rounded-lg bg-elevated border border-hairline text-[10px] font-bold text-chalk flex items-center justify-center gap-1.5">
+                    ${sIcon('image', 'w-3.5 h-3.5 sim-text')} Lihat Bukti m-BCA
+                  </button>
+                  <div class="grid grid-cols-2 gap-1.5 text-[10px]">
+                    <button onclick="simRejectTx('${tx.id}')" class="py-2 rounded-lg bg-rose-500/15 text-rose-300 font-bold">Tolak</button>
+                    <button onclick="simApproveTx('${tx.id}')" class="py-2 rounded-lg bg-emerald-500 text-obsidian font-extrabold">Setujui</button>
+                  </div>
+                </div>
+              `).join('')
+            ) : sim.members.map(m => `
+              <div class="p-2.5 rounded-xl bg-surface border border-hairline flex items-center justify-between">
+                <div>
+                  <p class="text-xs font-bold text-chalk">${m.name}</p>
+                  <p class="text-[10px] text-muted">${m.planName} • ${m.credits === null ? 'Unlimited' : m.credits + ' sesi'}</p>
+                </div>
+                <span class="font-mono-num text-[9px] uppercase px-2 py-0.5 rounded ${m.status === 'active' ? 'bg-emerald-500/15 text-emerald-400' : 'bg-amber-500/15 text-amber-400'}">${m.status}</span>
+              </div>
+            `).join('')}
+          </div>
+        `;
+      }
+
+      // Atur
+      return `
+        <div class="p-3.5 space-y-3 text-xs">
+          <h3 class="font-display text-xl font-extrabold uppercase text-chalk">Pengaturan Brand</h3>
+          <form onsubmit="saveSimBranding(event)" class="p-3.5 rounded-xl bg-surface border border-hairline space-y-3">
+            <div>
+              <label class="block text-[10px] text-muted mb-1">Nama Sasana / Gym</label>
+              <input id="sb-name" value="${sim.gym.name}" required class="w-full px-3 py-2 rounded-lg bg-elevated border border-hairline text-chalk" />
+            </div>
+            <div>
+              <label class="block text-[10px] text-muted mb-1.5">Warna Aksen</label>
+              <div class="grid grid-cols-4 gap-1.5">
+                ${BRAND_PRESETS.map(p => `
+                  <button type="button" onclick="sim.gym.color='${p.color}';saveSimState();renderAllSim()"
+                    class="py-2 rounded-lg border flex justify-center ${sim.gym.color === p.color ? 'border-chalk bg-elevated' : 'border-hairline'}">
+                    <span class="w-4 h-4 rounded-full" style="background:${p.color}"></span>
+                  </button>
+                `).join('')}
+              </div>
+            </div>
+            <button type="submit" class="w-full py-2.5 rounded-lg sim-bg text-obsidian font-extrabold uppercase tracking-wider">Simpan Branding</button>
+          </form>
+        </div>
+      `;
+    }
+
+    // --- RENDERERS: ROLE 3 (OWNER — EXECUTIVE BI & FINANCIAL REPORTING) ---
+    function getOwnerMetrics() {
+      // Calculate live Des 2026 delta from newly approved transactions beyond initial seed
+      const desLunas = sim.transactions.filter(t => t.month === '2026-12' && t.status === 'Lunas');
+      const initialDesSeedSum = 699000 + 850000 + 565000 + 565000; // 2,679,000
+      const currentDesSum = desLunas.reduce((s, t) => s + t.amount, 0);
+      const liveDelta = Math.max(0, currentDesSum - initialDesSeedSum);
+
+      const history = sim.monthlyHistory.map(m => {
+        if (m.key === '2026-12') {
+          return { ...m, revenue: m.baseRevenue + liveDelta };
+        }
+        return { ...m, revenue: m.baseRevenue };
+      });
+
+      const currentMonthData = history.find(h => h.key === sim.ownerMonth) || history[5];
+      const idx = history.findIndex(h => h.key === currentMonthData.key);
+      const prevMonthData = idx > 0 ? history[idx - 1] : null;
+      const growthPct = prevMonthData ? Math.round(((currentMonthData.revenue - prevMonthData.revenue) / prevMonthData.revenue) * 100) : 12;
+
+      return { history, currentMonthData, growthPct, liveDelta };
+    }
+
+    function renderOwnerComboChart(history) {
+      const maxRev = Math.max(...history.map(h => h.revenue), 30000000);
+      const maxMem = Math.max(...history.map(h => h.members), 100);
+      const W = 320, H = 135, padL = 8, padR = 8, padT = 18, padB = 22;
+      const plotW = W - padL - padR;
+      const plotH = H - padT - padB;
+      const step = plotW / history.length;
+      const barW = 24;
+
+      const selected = history[sim.ownerSelectedBarIdx] || history[5];
+
+      const bars = history.map((h, i) => {
+        const bh = Math.max(10, (h.revenue / maxRev) * plotH);
+        const x = padL + i * step + (step - barW) / 2;
+        const y = padT + plotH - bh;
+        const isSel = i === sim.ownerSelectedBarIdx;
+        return `
+          <g class="cursor-pointer" onclick="sim.ownerSelectedBarIdx=${i};saveSimState();renderAllSim()">
+            <rect x="${x}" y="${y}" width="${barW}" height="${bh}" rx="4" fill="${isSel ? sim.gym.color : '#27272A'}" />
+            <text x="${x + barW / 2}" y="${H - 6}" text-anchor="middle" fill="${isSel ? '#FAFAFA' : '#71717A'}" font-size="9" font-family="JetBrains Mono">${h.label}</text>
+          </g>
+        `;
+      }).join('');
+
+      const linePts = history.map((h, i) => {
+        const cx = padL + i * step + step / 2;
+        const cy = padT + plotH - ((h.members / maxMem) * (plotH * 0.85));
+        return `${cx},${cy}`;
+      }).join(' ');
+
+      const dots = history.map((h, i) => {
+        const cx = padL + i * step + step / 2;
+        const cy = padT + plotH - ((h.members / maxMem) * (plotH * 0.85));
+        const isSel = i === sim.ownerSelectedBarIdx;
+        return `<circle cx="${cx}" cy="${cy}" r="${isSel ? 4 : 2.5}" fill="#FAFAFA" stroke="${sim.gym.color}" stroke-width="1.5" />`;
+      }).join('');
+
+      return `
+        <div class="p-3.5 rounded-xl bg-surface border border-hairline space-y-2">
+          <div class="flex items-start justify-between gap-2">
+            <div>
+              <p class="font-mono-num text-[9px] uppercase tracking-wider text-muted">Tren Omzet &amp; Member (6 Bln)</p>
+              <p class="font-mono-num text-sm font-bold text-chalk mt-0.5">${selected.label} 2026: <span class="sim-text">${fmtJt(selected.revenue)}</span></p>
+            </div>
+            <span class="font-mono-num text-[10px] px-2 py-0.5 rounded bg-elevated text-chalk">${selected.members} Member</span>
+          </div>
+          <svg viewBox="0 0 ${W} ${H}" class="w-full h-auto overflow-visible">
+            <line x1="${padL}" y1="${padT + plotH}" x2="${W - padR}" y2="${padT + plotH}" stroke="#27272A" stroke-width="1" />
+            ${bars}
+            <polyline fill="none" stroke="#FAFAFA" stroke-width="1.5" stroke-dasharray="3 2" points="${linePts}" />
+            ${dots}
+          </svg>
+        </div>
+      `;
+    }
+
+    function renderOwnerDonutChart(totalRev) {
+      const slices = [
+        { label: 'Unlimited', pct: 42, color: sim.gym.color },
+        { label: 'Paket 12 Sesi', pct: 24, color: '#FAFAFA' },
+        { label: 'Paket 8 Sesi', pct: 18, color: '#71717A' },
+        { label: 'Paket 4 Sesi', pct: 11, color: '#3F3F46' },
+        { label: 'Drop-in', pct: 5, color: '#27272A' }
+      ];
+      const r = 34, cx = 44, cy = 44, circ = 2 * Math.PI * r;
+      let offset = 0;
+      const circles = slices.map(s => {
+        const dash = (s.pct / 100) * circ;
+        const el = `<circle cx="${cx}" cy="${cy}" r="${r}" fill="none" stroke="${s.color}" stroke-width="12" stroke-dasharray="${dash} ${circ - dash}" stroke-dashoffset="${-offset}" transform="rotate(-90 ${cx} ${cy})" />`;
+        offset += dash;
+        return el;
+      }).join('');
+
+      return `
+        <div class="p-3.5 rounded-xl bg-surface border border-hairline">
+          <p class="font-mono-num text-[9px] uppercase tracking-wider text-muted mb-2.5">Komposisi Omzet per Paket</p>
+          <div class="flex items-center gap-3.5">
+            <svg viewBox="0 0 88 88" class="w-24 h-24 shrink-0">
+              ${circles}
+              <text x="44" y="42" text-anchor="middle" fill="#A1A1AA" font-size="7" font-family="JetBrains Mono">TOTAL</text>
+              <text x="44" y="52" text-anchor="middle" fill="#FAFAFA" font-size="9" font-weight="bold" font-family="JetBrains Mono">${(totalRev / 1000000).toFixed(1)}jt</text>
+            </svg>
+            <div class="flex-1 space-y-1.5 text-[10px]">
+              ${slices.map(s => `
+                <div class="flex items-center justify-between gap-2">
+                  <div class="flex items-center gap-1.5 min-w-0">
+                    <span class="w-2 h-2 rounded-sm shrink-0" style="background:${s.color}"></span>
+                    <span class="text-zinc-300 truncate">${s.label}</span>
+                  </div>
+                  <span class="font-mono-num font-bold text-chalk">${s.pct}%</span>
+                </div>
+              `).join('')}
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderSimOwnerScreen() {
+      const { history, currentMonthData, growthPct } = getOwnerMetrics();
+      const pendingCount = getPendingTxs().length;
+
+      if (sim.ownerTab === 'ringkasan') {
+        return `
+          <div class="p-3.5 space-y-3">
+            <div class="flex items-center justify-between gap-2">
+              <div>
+                <p class="font-mono-num text-[9px] uppercase tracking-widest sim-text font-bold">Executive Dashboard</p>
+                <h3 class="font-display text-xl font-extrabold uppercase text-chalk">${sim.gym.name}</h3>
+              </div>
+              <select onchange="sim.ownerMonth=this.value;sim.ownerSelectedBarIdx=this.value==='2026-12'?5:(this.value==='2026-11'?4:3);saveSimState();renderAllSim()"
+                class="px-2.5 py-1.5 rounded-lg bg-surface border border-hairline font-mono-num text-[10px] font-bold text-chalk">
+                <option value="2026-12" ${sim.ownerMonth === '2026-12' ? 'selected' : ''}>Des 2026</option>
+                <option value="2026-11" ${sim.ownerMonth === '2026-11' ? 'selected' : ''}>Nov 2026</option>
+                <option value="2026-10" ${sim.ownerMonth === '2026-10' ? 'selected' : ''}>Okt 2026</option>
+              </select>
+            </div>
+
+            <!-- 4 Executive KPI Cards -->
+            <div class="grid grid-cols-2 gap-2">
+              <div class="p-3 rounded-xl bg-surface border border-hairline">
+                <p class="text-[9px] uppercase text-muted font-semibold">Omzet Bulan Ini</p>
+                <p class="font-mono-num text-base font-bold text-chalk mt-1">${fmtJt(currentMonthData.revenue)}</p>
+                <p class="font-mono-num text-[9px] text-emerald-400 font-bold mt-0.5">+${growthPct}% vs bln lalu</p>
+              </div>
+              <div class="p-3 rounded-xl bg-surface border border-hairline">
+                <p class="text-[9px] uppercase text-muted font-semibold">Member Aktif</p>
+                <p class="font-mono-num text-base font-bold text-chalk mt-1">${currentMonthData.members} <span class="text-[10px] text-muted font-normal">org</span></p>
+                <p class="font-mono-num text-[9px] sim-text font-bold mt-0.5">Retensi ${currentMonthData.retention}%</p>
+              </div>
+              <div class="p-3 rounded-xl bg-surface border border-hairline">
+                <p class="text-[9px] uppercase text-muted font-semibold">Okupansi Kelas</p>
+                <p class="font-mono-num text-base font-bold text-chalk mt-1">${currentMonthData.occupancy}%</p>
+                <p class="text-[9px] text-muted mt-0.5">Rata-rata 6 hari</p>
+              </div>
+              <div class="p-3 rounded-xl bg-surface border ${pendingCount > 0 ? 'sim-border-soft' : 'border-hairline'}">
+                <p class="text-[9px] uppercase text-muted font-semibold">Pending Validasi</p>
+                <p class="font-mono-num text-base font-bold ${pendingCount > 0 ? 'sim-text' : 'text-chalk'} mt-1">${pendingCount} <span class="text-[10px] text-muted font-normal">tx</span></p>
+                <p class="text-[9px] text-muted mt-0.5">Antrean Admin Gym</p>
+              </div>
+            </div>
+
+            ${renderOwnerComboChart(history)}
+            ${renderOwnerDonutChart(currentMonthData.revenue)}
+          </div>
+        `;
+      }
+
+      if (sim.ownerTab === 'transaksi') {
+        const monthTxs = sim.transactions.filter(t => t.month === sim.ownerMonth);
+        const filtered = monthTxs.filter(t => {
+          const matchStatus = sim.ownerTxFilter === 'Semua' || t.status === sim.ownerTxFilter;
+          const q = (sim.ownerTxSearch || '').toLowerCase();
+          const matchSearch = !q || t.memberName.toLowerCase().includes(q) || t.invoice.toLowerCase().includes(q) || t.planName.toLowerCase().includes(q);
+          return matchStatus && matchSearch;
+        });
+        const lunasTxs = monthTxs.filter(t => t.status === 'Lunas');
+        const totalLunas = lunasTxs.reduce((s, t) => s + t.amount, 0);
+        const aov = lunasTxs.length ? Math.round(totalLunas / lunasTxs.length) : 0;
+
+        return `
+          <div class="p-3.5 space-y-3">
+            <div class="flex items-center justify-between gap-2">
+              <h3 class="font-display text-xl font-extrabold uppercase text-chalk">Laporan Transaksi</h3>
+              <button onclick="exportOwnerCsv()" class="px-2.5 py-1.5 rounded-lg sim-bg text-obsidian text-[10px] font-extrabold uppercase flex items-center gap-1">
+                ${sIcon('download', 'w-3 h-3')} Export CSV
+              </button>
+            </div>
+
+            <!-- Financial Summary Bar -->
+            <div class="grid grid-cols-3 gap-1.5 p-2.5 rounded-xl bg-surface border border-hairline text-center">
+              <div>
+                <p class="text-[9px] text-muted uppercase">Lunas</p>
+                <p class="font-mono-num text-xs font-bold sim-text mt-0.5">${fmtK(totalLunas)}</p>
+              </div>
+              <div class="border-x border-hairline">
+                <p class="text-[9px] text-muted uppercase">Transaksi</p>
+                <p class="font-mono-num text-xs font-bold text-chalk mt-0.5">${lunasTxs.length}</p>
+              </div>
+              <div>
+                <p class="text-[9px] text-muted uppercase">Rata-rata</p>
+                <p class="font-mono-num text-xs font-bold text-chalk mt-0.5">${fmtK(aov)}</p>
+              </div>
+            </div>
+
+            <!-- Search & Filter Pills -->
+            <input value="${sim.ownerTxSearch}" oninput="sim.ownerTxSearch=this.value;renderAllSim()" placeholder="Cari invoice atau nama member..."
+              class="w-full px-3 py-2 rounded-lg bg-surface border border-hairline text-xs text-chalk placeholder-zinc-600 focus:outline-none focus:border-gold" />
+
+            <div class="flex gap-1 overflow-x-auto no-scrollbar">
+              ${['Semua', 'Lunas', 'Menunggu', 'Ditolak'].map(st => `
+                <button onclick="sim.ownerTxFilter='${st}';saveSimState();renderAllSim()"
+                  class="px-2.5 py-1 rounded text-[10px] font-bold shrink-0 ${sim.ownerTxFilter === st ? 'bg-chalk text-obsidian' : 'bg-surface text-muted border border-hairline'}">${st}</button>
+              `).join('')}
+            </div>
+
+            <!-- Transaction Ledger -->
+            <div class="space-y-2">
+              ${filtered.length === 0 ? `<p class="text-[11px] text-muted text-center py-6">Tidak ada transaksi ditemukan.</p>` : filtered.map(tx => {
+                const badgeCls = tx.status === 'Lunas' ? 'bg-emerald-500/15 text-emerald-400' : (tx.status === 'Menunggu' ? 'bg-amber-500/15 text-amber-400' : 'bg-rose-500/15 text-rose-400');
+                return `
+                  <div onclick="openTxDetailSheet('${tx.id}', false)" class="cursor-pointer p-3 rounded-xl bg-surface hover:bg-elevated border border-hairline space-y-1.5 transition">
+                    <div class="flex items-center justify-between gap-2">
+                      <span class="font-mono-num text-[10px] text-muted">${tx.invoice}</span>
+                      <span class="font-mono-num text-[9px] font-bold uppercase px-2 py-0.5 rounded ${badgeCls}">${tx.status}</span>
+                    </div>
+                    <div class="flex items-center justify-between gap-2">
+                      <div>
+                        <p class="text-xs font-bold text-chalk">${tx.memberName}</p>
+                        <p class="text-[10px] text-muted">${tx.planName} • ${tx.method}</p>
+                      </div>
+                      <p class="font-mono-num text-xs font-bold text-chalk">${fmtRp(tx.amount)}</p>
+                    </div>
+                    <div class="flex items-center justify-between text-[9px] text-subtle pt-1 border-t border-hairline">
+                      <span>${tx.date}</span>
+                      <span>${tx.validatedBy ? 'Divalidasi oleh ' + tx.validatedBy : 'Menunggu validasi'}</span>
+                    </div>
+                  </div>
+                `;
+              }).join('')}
+            </div>
+          </div>
+        `;
+      }
+
+      // Analitik Tab
+      const occDays = [
+        { d: 'Sen', pct: 78 }, { d: 'Sel', pct: 72 }, { d: 'Rab', pct: 86 },
+        { d: 'Kam', pct: 81 }, { d: 'Jum', pct: 88 }, { d: 'Sab', pct: 94 }
+      ];
+      const peakHours = [
+        { slot: '16:00 – 17:30', pct: 68 },
+        { slot: '17:30 – 19:00', pct: 95 },
+        { slot: '19:00 – 20:30', pct: 92 },
+        { slot: '20:30 – 22:00', pct: 64 },
+        { slot: 'Pagi Sabtu', pct: 85 }
+      ];
+      const expiringSoon = sim.members.filter(m => m.endsAt && m.status === 'active');
+
+      return `
+        <div class="p-3.5 space-y-3">
+          <h3 class="font-display text-xl font-extrabold uppercase text-chalk">Analitik &amp; Audit</h3>
+
+          <!-- Chart 3: Daily Occupancy -->
+          <div class="p-3.5 rounded-xl bg-surface border border-hairline">
+            <p class="font-mono-num text-[9px] uppercase tracking-wider text-muted mb-3">Okupansi Kelas per Hari (%)</p>
+            <div class="grid grid-cols-6 gap-2 items-end h-24">
+              ${occDays.map(o => `
+                <div class="flex flex-col items-center gap-1 h-full justify-end">
+                  <span class="font-mono-num text-[9px] text-chalk font-bold">${o.pct}%</span>
+                  <div class="w-full rounded-t bg-elevated overflow-hidden flex items-end" style="height:64px">
+                    <div class="w-full ${o.pct >= 85 ? 'sim-bg' : 'bg-zinc-600'} rounded-t" style="height:${o.pct}%"></div>
+                  </div>
+                  <span class="font-mono-num text-[9px] text-muted">${o.d}</span>
+                </div>
+              `).join('')}
+            </div>
+          </div>
+
+          <!-- Chart 4: Peak Hours Heatmap Bars -->
+          <div class="p-3.5 rounded-xl bg-surface border border-hairline space-y-2">
+            <p class="font-mono-num text-[9px] uppercase tracking-wider text-muted">Jam Paling Ramai (Peak Hours)</p>
+            ${peakHours.map(p => `
+              <div class="space-y-1">
+                <div class="flex justify-between text-[10px]">
+                  <span class="text-zinc-300 font-medium">${p.slot}</span>
+                  <span class="font-mono-num font-bold ${p.pct >= 90 ? 'sim-text' : 'text-chalk'}">${p.pct}%</span>
+                </div>
+                <div class="w-full h-1.5 rounded-full bg-elevated overflow-hidden">
+                  <div class="h-full rounded-full ${p.pct >= 90 ? 'sim-bg' : 'bg-zinc-500'}" style="width:${p.pct}%"></div>
+                </div>
+              </div>
+            `).join('')}
+          </div>
+
+          <!-- Retensi & Expiring Soon -->
+          <div class="p-3.5 rounded-xl bg-surface border border-hairline space-y-2">
+            <div class="flex items-center justify-between">
+              <p class="font-mono-num text-[9px] uppercase tracking-wider text-muted">Akan Berakhir (&le; 7 Hari)</p>
+              <span class="font-mono-num text-[10px] text-emerald-400 font-bold">Renewal 89%</span>
+            </div>
+            ${expiringSoon.map(m => `
+              <div class="flex items-center justify-between gap-2 py-1.5 border-t border-hairline text-[11px]">
+                <div>
+                  <p class="font-bold text-chalk">${m.name}</p>
+                  <p class="text-[10px] text-muted">${m.planName} • Exp ${fmtDateId(m.endsAt)}</p>
+                </div>
+                <a href="https://wa.me/${m.phone}?text=${encodeURIComponent(`Halo ${m.name}, paket ${m.planName} Anda di ${sim.gym.name} akan berakhir pada ${fmtDateId(m.endsAt)}. Yuk perpanjang di aplikasi!`)}" target="_blank" rel="noopener"
+                  class="px-2.5 py-1 rounded bg-emerald-500/15 text-emerald-400 text-[10px] font-bold shrink-0">Ingatkan WA</a>
+              </div>
+            `).join('')}
+          </div>
+
+          <!-- Real-Time Audit Log Admin Gym -->
+          <div class="p-3.5 rounded-xl bg-surface border border-hairline space-y-2">
+            <p class="font-mono-num text-[9px] uppercase tracking-wider text-muted">Log Aktivitas Admin Gym (Real-Time)</p>
+            <div class="space-y-2">
+              ${sim.auditLogs.slice(0, 6).map(log => `
+                <div class="flex items-start gap-2 text-[10px] border-t border-hairline pt-2 first:border-0 first:pt-0">
+                  <span class="font-mono-num sim-text font-bold shrink-0">${log.time}</span>
+                  <p class="text-zinc-300 leading-snug"><strong class="text-chalk">${log.actor}:</strong> ${log.action}</p>
+                </div>
+              `).join('')}
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderAllSim() {
+      applySimBranding();
+
+      // Brand Presets
+      const presetWrap = document.getElementById('brand-preset-buttons');
+      if (presetWrap) {
+        document.getElementById('active-preset-label').textContent = sim.gym.name;
+        presetWrap.innerHTML = BRAND_PRESETS.map(p => {
+          const active = sim.presetId === p.id;
+          return `
+            <button type="button" onclick="applyBrandPreset('${p.id}')"
+              class="p-2.5 rounded-lg border text-left transition flex items-center gap-2 ${active ? 'bg-elevated border-gold text-chalk' : 'bg-surface border-hairline text-muted hover:text-chalk'}">
+              <span class="w-3 h-3 rounded-full shrink-0" style="background:${p.color}"></span>
+              <span class="text-[11px] font-bold truncate">${p.name}</span>
+            </button>
+          `;
+        }).join('');
+      }
+
+      // Top 3-Role Switcher
+      const pendingCount = getPendingTxs().length;
+      const bMem = document.getElementById('sim-btn-member');
+      const bAdm = document.getElementById('sim-btn-admin');
+      const bOwn = document.getElementById('sim-btn-owner');
+      const badge = document.getElementById('sim-admin-badge');
+
+      bMem.className = `py-2 px-2 rounded-lg text-[11px] font-bold transition flex items-center justify-center gap-1 ${sim.role === 'member' ? 'sim-bg text-obsidian' : 'text-muted hover:text-chalk'}`;
+      bAdm.className = `py-2 px-2 rounded-lg text-[11px] font-bold transition flex items-center justify-center gap-1 relative ${sim.role === 'admin' ? 'sim-bg text-obsidian' : 'text-muted hover:text-chalk'}`;
+      bOwn.className = `py-2 px-2 rounded-lg text-[11px] font-bold transition flex items-center justify-center gap-1 ${sim.role === 'owner' ? 'sim-bg text-obsidian' : 'text-muted hover:text-chalk'}`;
+
+      if (pendingCount > 0) {
+        badge.textContent = pendingCount;
+        badge.classList.remove('hidden');
+      } else {
+        badge.classList.add('hidden');
+      }
+
+      // Viewport
+      const vp = document.getElementById('sim-viewport');
+      if (sim.role === 'member') vp.innerHTML = renderSimMemberScreen();
+      else if (sim.role === 'admin') vp.innerHTML = renderSimAdminScreen();
+      else vp.innerHTML = renderSimOwnerScreen();
+
+      // Bottom Nav
+      let items = [], cur = '', fn = '';
+      if (sim.role === 'member') {
+        items = [
+          { id: 'beranda', label: 'Beranda', ico: 'home' },
+          { id: 'jadwal', label: 'Jadwal', ico: 'calendar' },
+          { id: 'jadwalku', label: 'Jadwalku', ico: 'bookmark' }
+        ];
+        cur = sim.memberTab; fn = 'simSwitchMemTab';
+      } else if (sim.role === 'admin') {
+        items = [
+          { id: 'hari_ini', label: 'Hari Ini', ico: 'clipboard' },
+          { id: 'jadwal', label: 'Jadwal', ico: 'calendar' },
+          { id: 'paket', label: 'Paket', ico: 'tag' },
+          { id: 'member', label: 'Member', ico: 'users', badge: pendingCount },
+          { id: 'atur', label: 'Atur', ico: 'sliders' }
+        ];
+        cur = sim.adminTab; fn = 'simSwitchAdmTab';
+      } else {
+        items = [
+          { id: 'ringkasan', label: 'Ringkasan', ico: 'barChart' },
+          { id: 'transaksi', label: 'Transaksi', ico: 'receipt' },
+          { id: 'analitik', label: 'Analitik', ico: 'trendingUp' }
+        ];
+        cur = sim.ownerTab; fn = 'simSwitchOwnTab';
+      }
+
+      document.getElementById('sim-bottom-nav').innerHTML = items.map(it => {
+        const act = it.id === cur;
+        return `
+          <button onclick="${fn}('${it.id}')" class="flex-1 flex flex-col items-center justify-center py-0.5 relative ${act ? 'sim-text' : 'text-zinc-500 hover:text-zinc-300'}">
+            <div class="relative">
+              ${sIcon(it.ico, 'w-4 h-4')}
+              ${it.badge > 0 ? `<span class="absolute -top-1 -right-2 w-3.5 h-3.5 rounded-full sim-bg text-obsidian font-mono-num text-[8px] font-extrabold flex items-center justify-center">${it.badge}</span>` : ''}
+            </div>
+            <span class="text-[9px] mt-1 ${act ? 'font-bold' : 'font-medium'}">${it.label}</span>
+          </button>
+        `;
+      }).join('');
+    }
+
+    window.addEventListener('DOMContentLoaded', () => {
+      // FAQ Accordion: Event delegation pada container #faq
+      const faqSection = document.getElementById('faq');
+      if (faqSection) {
+        faqSection.addEventListener('click', (e) => {
+          const trigger = e.target.closest('.faq-trigger');
+          if (!trigger) return;
+          const item = trigger.closest('.faq-item');
+          if (!item) return;
+          const isOpen = item.getAttribute('data-open') === 'true';
+          item.setAttribute('data-open', String(!isOpen));
+          trigger.setAttribute('aria-expanded', String(!isOpen));
+        });
+      }
+
+      // Mobile Navigation Drawer Toggle
+      const menuBtn = document.getElementById('mobile-menu-btn');
+      const mobileMenu = document.getElementById('mobile-menu');
+      const icoOpen = document.getElementById('ico-menu-open');
+      const icoClose = document.getElementById('ico-menu-close');
+      if (menuBtn && mobileMenu) {
+        const setMenu = (open) => {
+          mobileMenu.classList.toggle('hidden', !open);
+          if (icoOpen) icoOpen.classList.toggle('hidden', open);
+          if (icoClose) icoClose.classList.toggle('hidden', !open);
+        };
+        menuBtn.addEventListener('click', () => setMenu(mobileMenu.classList.contains('hidden')));
+        mobileMenu.querySelectorAll('.mobile-nav-link').forEach((link) => {
+          link.addEventListener('click', () => setMenu(false));
+        });
+      }
+
+      const clk = document.getElementById('sim-clock');
+      const tick = () => { if (clk) clk.textContent = nowTimeStr(); };
+      tick();
+      setInterval(tick, 30000);
+      renderAllSim();
+
+      // Close modals cleanly with Escape key
+      document.addEventListener('keydown', (e) => {
+        if (e.key !== 'Escape') return;
+        const legalModal = document.getElementById('legalModal');
+        const leadModal = document.getElementById('lead-modal');
+        if (legalModal && !legalModal.classList.contains('hidden')) {
+          closeLegalModal();
+        } else if (leadModal && !leadModal.classList.contains('hidden')) {
+          closeLeadModal();
+        }
+      });
+    });
+  </script>
+</body>
+</html>
