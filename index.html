@@ -158,7 +158,10 @@
               <line x1="8" y1="13.5" x2="16" y2="13.5" />
             </svg>
           </div>
-          <span class="font-display text-2xl font-extrabold uppercase tracking-wider text-chalk">SASANA</span>
+          <div class="flex flex-col leading-none">
+            <span class="font-display text-2xl font-extrabold uppercase tracking-wider text-chalk leading-none">SASANA</span>
+            <span class="font-mono-num text-[9px] uppercase tracking-widest text-muted mt-0.5">Powered by Finsoft</span>
+          </div>
         </a>
 
         <!-- Desktop Links -->
@@ -1092,8 +1095,11 @@
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-6">
       <div class="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-6">
         <div>
-          <span class="font-display text-2xl font-extrabold uppercase tracking-wider text-chalk">SASANA</span>
-          <p class="text-xs text-muted mt-1">Platform aplikasi booking, absensi QR, &amp; laporan bisnis white-label untuk sasana dan gym Indonesia.</p>
+          <div class="flex flex-col leading-none">
+            <span class="font-display text-2xl font-extrabold uppercase tracking-wider text-chalk leading-none">SASANA</span>
+            <span class="font-mono-num text-[9px] uppercase tracking-widest text-gold/90 mt-0.5">Powered by Finsoft</span>
+          </div>
+          <p class="text-xs text-muted mt-2">Platform aplikasi booking, absensi QR, &amp; laporan bisnis white-label untuk sasana dan gym Indonesia.</p>
         </div>
         <div class="flex flex-wrap items-center gap-x-6 gap-y-2 text-xs font-semibold uppercase tracking-widest text-muted">
           <a href="#simulasi" class="hover:text-chalk transition">Simulasi</a>
@@ -1110,7 +1116,7 @@
         <p class="leading-relaxed max-w-3xl">
           Sasana adalah penyedia perangkat lunak manajemen operasional dan bukan penyelenggara sistem pembayaran maupun penanggung jawab aktivitas fisik di sasana.
         </p>
-        <span class="font-mono-num shrink-0">&copy; 2026 Sasana Indonesia</span>
+        <span class="font-mono-num shrink-0">&copy; 2026 Sasana Indonesia • Powered by Finsoft</span>
       </div>
     </div>
   </footer>
@@ -1124,6 +1130,7 @@
         <div>
           <p id="lead-modal-eyebrow" class="font-mono-num text-[10px] font-bold uppercase tracking-widest text-gold">Pendaftaran Pre-Launch</p>
           <h3 id="lead-modal-title" class="font-display text-3xl font-extrabold uppercase text-chalk leading-none mt-1">Aktifkan Sasana Anda</h3>
+          <p class="text-[11px] text-muted mt-1">Sasana by Finsoft • Konfirmasi langsung via WhatsApp</p>
         </div>
         <button type="button" onclick="closeLeadModal()" class="p-1.5 rounded bg-elevated text-muted hover:text-chalk transition">
           <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
@@ -1310,7 +1317,7 @@
           <section class="space-y-1.5">
             <h4 class="font-display text-xl font-bold uppercase text-chalk tracking-wide">8. Kontak Pelindungan Data (DPO / Support)</h4>
             <p>
-              Pertanyaan atau permintaan terkait privasi dan pelindungan data dapat dikirimkan melalui email resmi <a href="mailto:rizky.arifin00@gmail.com" class="text-gold hover:underline font-mono-num">rizky.arifin00@gmail.com</a> atau melalui <a href="https://wa.me/6287781728739" target="_blank" rel="noopener" class="text-gold hover:underline font-semibold">WhatsApp resmi Tim Sasana (+62 877-8172-8739)</a>.
+              Pertanyaan atau permintaan terkait privasi dan pelindungan data dapat dikirimkan melalui email resmi <a href="mailto:rizky.arifin00@gmail.com" class="text-gold hover:underline font-mono-num">rizky.arifin00@gmail.com</a> atau melalui <a href="https://wa.me/6287781728739" target="_blank" rel="noopener" class="text-gold hover:underline font-semibold">WhatsApp resmi Tim Sasana by Finsoft (+62 877-8172-8739)</a>.
             </p>
           </section>
         </div>
@@ -1473,8 +1480,8 @@
 
       const lines = [
         isMulti
-          ? 'Halo Tim Sasana, saya ingin berdiskusi lebih lanjut mengenai paket Multi-Cabang:'
-          : 'Halo Tim Sasana, saya ingin mendaftar Pre-Launch:',
+          ? 'Halo Tim Sasana by Finsoft, saya ingin berdiskusi lebih lanjut mengenai paket Multi-Cabang:'
+          : 'Halo Tim Sasana by Finsoft, saya ingin mendaftar Pre-Launch:',
         `Nama Pemilik: ${name}`,
         `Nama Sasana/Gym: ${gym}`,
         `Kota: ${city}`,
@@ -1488,7 +1495,7 @@
       document.getElementById('lead-summary-text').textContent = summary;
       const waBtn = document.getElementById('lead-wa-link');
       waBtn.href = `https://wa.me/6287781728739?text=${encodeURIComponent(summary)}`;
-      waBtn.textContent = isMulti ? 'Diskusi via WhatsApp' : 'Kirim via WhatsApp';
+      waBtn.textContent = isMulti ? 'Diskusi via WhatsApp (Sasana by Finsoft)' : 'Kirim via WhatsApp (Sasana by Finsoft)';
       document.getElementById('lead-result').classList.remove('hidden');
     }
 

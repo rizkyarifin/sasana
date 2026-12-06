@@ -1,7 +1,7 @@
 # Sasana — Project Context & Technical Specification
 
 ## 1. Product Overview
-- **Name:** Sasana
+- **Name:** Sasana (Powered by Finsoft)
 - **Type:** White-label B2B SaaS (Installable PWA) for boxing, Muaythai, martial arts, and fitness gyms in Indonesia.
 - **Core Value Proposition:** "Bangun loyalitas member, fokus besarkan bisnis — biar kami yang urus sisi aplikasinya tanpa ribet."
 - **Target Market:** Gym & martial arts studio owners in Indonesia who currently manage schedules, attendance, and memberships via WhatsApp, Instagram DM, or spreadsheets.
