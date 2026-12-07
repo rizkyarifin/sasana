@@ -453,7 +453,7 @@ function makeQrSvg(seed) {
 function renderGymLogoBox() {
   const mono = escapeHtml(sim.gym.monogram || 'GY');
   if (sim.gym.logo) {
-    return `<div class="absolute top-3 left-3.5 w-9 h-9 rounded-lg bg-obsidian/90 border sim-border-soft flex items-center justify-center overflow-hidden p-1">
+    return `<div class="absolute top-3 left-3.5 w-14 h-14 rounded-xl bg-obsidian/90 border sim-border-soft flex items-center justify-center overflow-hidden">
       <img src="${escapeAttr(sim.gym.logo)}" alt="${escapeAttr(sim.gym.name)}" class="w-full h-full object-contain" onerror="this.parentElement.innerHTML='<span class=&quot;font-display text-sm font-extrabold sim-text&quot;>${mono}</span>'" />
     </div>`;
   }

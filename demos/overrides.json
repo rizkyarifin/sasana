@@ -1,1 +1,32 @@
-{}
+{
+  "14": {
+    "logo": "/demos/logos/gorilla-fight-club-qdu6.png"
+  },
+  "20": {
+    "logo": "/demos/logos/tebet-camp-fight-community-zdy1.png"
+  },
+  "33": {
+    "logo": "/demos/logos/zenwalk-gym-zzqk.png",
+    "color": "#84CC16"
+  },
+  "40": {
+    "logo": "/demos/logos/meet-move-tebet-of5d.png",
+    "color": "#D8E828"
+  },
+  "43": {
+    "logo": "/demos/logos/athleisure-fit-strength-training-9eb4.png"
+  },
+  "48": {
+    "logo": "/demos/logos/athleisure-sportlab-muay-thai-boxing-aiva.png"
+  },
+  "73": {
+    "logo": "/demos/logos/team-elite-mma-fitness-ciqt.png"
+  },
+  "82": {
+    "hero": "/demos/heroes/morning-rise-studio-4wok.jpg"
+  },
+  "1": {
+    "logo": "/demos/logos/bangkok-muaythai-jakarta-wjfs.png",
+    "ig": "@bangkokmuaythaijakarta"
+  }
+}
