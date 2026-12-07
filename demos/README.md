@@ -21,7 +21,7 @@ This folder holds the generated demo data (`demos/<slug>.json`) served by `/demo
        }
      }
      ```
-   - Supported override keys: `color`, `logo`, `hero`, `name`, `short`, `monogram`, `ig`, `address`, `discipline`.
+   - Supported override keys: `color`, `logo`, `logoBg` (`"white"` or `"dark"`), `hero`, `name`, `short`, `monogram`, `ig`, `address`, `hours`, `discipline`, `plans`, `classes`.
 4. **Re-run the generator:**
    ```bash
    python3 tools/build_demos.py

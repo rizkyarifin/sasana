@@ -2,7 +2,7 @@
 <html lang="id">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <meta name="robots" content="noindex, nofollow" />
   <title>Contoh Aplikasi — Sasana</title>
   <meta name="theme-color" content="#09090B" />
@@ -10,10 +10,10 @@
   <!-- Inline SVG Favicon (Sasana Shield) -->
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%2309090B'/%3E%3Cpath d='M16 5L7.5 8.5v7c0 5.3 3.7 10 8.5 11.5 4.8-1.5 8.5-6.2 8.5-11.5v-7L16 5z' fill='none' stroke='%23D99B16' stroke-width='2.2' stroke-linecap='square'/%3E%3Cline x1='11.5' y1='13.5' x2='20.5' y2='13.5' stroke='%23D99B16' stroke-width='2' stroke-linecap='square'/%3E%3Cline x1='11.5' y1='18' x2='20.5' y2='18' stroke='%23D99B16' stroke-width='2' stroke-linecap='square'/%3E%3C/svg%3E" />
 
-  <!-- Google Fonts: Barlow Condensed, Plus Jakarta Sans, JetBrains Mono -->
+  <!-- Google Fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700;800&family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
 
   <!-- Tailwind CSS CDN -->
   <script src="https://cdn.tailwindcss.com"></script>
@@ -52,139 +52,174 @@
     }
   </style>
 </head>
-<body class="bg-obsidian text-chalk antialiased min-h-screen flex flex-col">
-
-  <!-- Minimal Honest Top Strip -->
-  <header class="border-b border-hairline bg-surface/90 backdrop-blur-md">
-    <div class="max-w-lg mx-auto px-4 py-2 flex items-center justify-between gap-2">
-      <a href="/" class="flex items-center gap-2 shrink-0 group">
-        <div class="w-6 h-6 rounded bg-elevated border border-hairline flex items-center justify-center group-hover:border-gold/60 transition">
-          <svg class="w-3.5 h-3.5 text-gold" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="square">
-            <path d="M12 2.5L4.5 5.5v6c0 4.6 3.2 8.7 7.5 10 4.3-1.3 7.5-5.4 7.5-10v-6L12 2.5z" />
-            <line x1="8" y1="9.5" x2="16" y2="9.5" />
-            <line x1="8" y1="13.5" x2="16" y2="13.5" />
-          </svg>
-        </div>
-        <span class="font-display text-lg font-extrabold uppercase tracking-wider text-chalk leading-none">SASANA</span>
-      </a>
-      <span class="font-mono-num text-[10px] uppercase tracking-wider text-muted px-2 py-0.5 rounded bg-elevated border border-hairline">
-        Simulasi Demo
-      </span>
-    </div>
-  </header>
+<body class="bg-obsidian text-chalk antialiased h-[100dvh] overflow-hidden sm:h-auto sm:min-h-[100dvh] sm:overflow-x-hidden sm:overflow-y-auto flex flex-col">
 
   <!-- Loading State -->
-  <main id="demo-loading" class="flex-1 flex items-center justify-center px-4 py-16">
-    <div class="text-center space-y-2">
-      <div class="w-6 h-6 mx-auto rounded-full border-2 border-gold border-t-transparent animate-spin"></div>
-      <p class="text-xs text-muted">Menyiapkan contoh aplikasi...</p>
+  <main id="demo-loading" class="flex-1 flex items-center justify-center px-4">
+    <div class="text-center space-y-2.5">
+      <div class="w-5 h-5 mx-auto rounded-full border-2 border-white/25 border-t-chalk animate-spin"></div>
+      <p class="text-xs text-muted">Menyiapkan tampilan aplikasi...</p>
     </div>
   </main>
 
   <!-- Not Found State -->
-  <main id="demo-not-found" class="hidden flex-1 flex items-center justify-center px-4 py-16">
-    <div class="w-full max-w-md p-6 sm:p-8 rounded-2xl bg-surface border border-hairline text-center space-y-4">
-      <div class="w-11 h-11 mx-auto rounded-xl bg-elevated border border-hairline flex items-center justify-center text-gold">
-        <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+  <main id="demo-not-found" class="hidden flex-1 flex items-center justify-center px-5">
+    <div class="w-full max-w-sm p-7 rounded-3xl bg-surface border border-hairline text-center space-y-5">
+      <div class="w-11 h-11 mx-auto rounded-2xl bg-white/[0.05] border border-hairline flex items-center justify-center text-muted">
+        <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
           <circle cx="12" cy="12" r="10" />
           <line x1="12" y1="8" x2="12" y2="12" />
           <line x1="12" y1="16" x2="12.01" y2="16" />
         </svg>
       </div>
       <div class="space-y-1.5">
-        <h1 class="font-display text-3xl font-extrabold uppercase text-chalk leading-none">Demo tidak ditemukan</h1>
-        <p class="text-xs sm:text-sm text-muted leading-relaxed">
+        <h1 class="text-lg font-bold tracking-tight text-chalk">Demo tidak ditemukan</h1>
+        <p class="text-xs text-muted leading-relaxed">
           Link contoh aplikasi yang Anda buka tidak tersedia atau alamatnya kurang tepat.
         </p>
       </div>
-      <a href="/" class="inline-flex items-center justify-center px-5 py-3 rounded-lg bg-gold hover:bg-gold-hover text-obsidian text-xs font-extrabold uppercase tracking-wider transition">
-        Kembali ke Beranda Sasana
+      <a href="/" class="inline-flex items-center justify-center w-full py-3 px-4 rounded-xl bg-chalk hover:bg-zinc-200 text-obsidian text-xs font-semibold transition">
+        Kembali ke Sasana
       </a>
     </div>
   </main>
 
   <!-- Active Demo View -->
-  <main id="demo-app" class="hidden flex-1 flex flex-col items-center w-full max-w-lg mx-auto px-3 sm:px-4 pt-3 pb-24 sm:pb-8">
-    <!-- Short Header -->
-    <div class="w-full max-w-[408px] text-center mb-2.5 space-y-1">
-      <p id="demo-disclaimer" class="text-[11px] text-gold/90 font-medium leading-snug">
-        Contoh tampilan, dibuat oleh Sasana
-      </p>
-      <h1 id="demo-heading" class="font-display text-2xl sm:text-3xl font-extrabold uppercase tracking-tight text-chalk leading-tight">
-        Contoh aplikasi
-      </h1>
-      <p class="text-[11px] sm:text-xs text-muted leading-snug">
-        Coba booking kelas, QR check-in, setujui pembayaran di Admin Gym, dan lihat laporan Owner.
-      </p>
-    </div>
+  <!-- Mobile: edge-to-edge native app experience (no fake phone bezel) -->
+  <!-- Desktop: calm 2-column gallery layout with minimal dark frame -->
+  <div id="demo-app" class="hidden flex-1 min-h-0 flex flex-col sm:flex-row sm:items-center sm:justify-center sm:gap-12 sm:px-8 sm:py-8 sm:max-w-5xl sm:mx-auto sm:w-full overflow-hidden sm:overflow-visible">
 
-    <!-- 3-Role Segmented Switcher -->
-    <div class="w-full max-w-[408px] mb-2 bg-surface border border-hairline p-1 rounded-xl grid grid-cols-3 gap-1">
-      <button id="sim-btn-member" type="button" onclick="simSwitchRole('member')"
-        class="py-2 px-2 rounded-lg text-[11px] font-bold transition flex items-center justify-center gap-1">
-        <span>Member</span>
-      </button>
-      <button id="sim-btn-admin" type="button" onclick="simSwitchRole('admin')"
-        class="py-2 px-2 rounded-lg text-[11px] font-bold transition flex items-center justify-center gap-1 relative">
-        <span>Admin Gym</span>
-      </button>
-      <button id="sim-btn-owner" type="button" onclick="simSwitchRole('owner')"
-        class="py-2 px-2 rounded-lg text-[11px] font-bold transition flex items-center justify-center gap-1">
-        <span>Owner</span>
-      </button>
-    </div>
+    <!-- DESKTOP LEFT EDITORIAL PANEL (hidden on mobile) -->
+    <aside class="hidden sm:flex flex-col justify-between max-w-sm space-y-8">
+      <div class="space-y-6">
+        <a href="/" class="inline-flex items-center gap-2 text-muted hover:text-chalk transition">
+          <span class="w-7 h-7 rounded-lg bg-surface border border-hairline flex items-center justify-center">
+            <svg class="w-3.5 h-3.5 text-gold" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="square">
+              <path d="M12 2.5L4.5 5.5v6c0 4.6 3.2 8.7 7.5 10 4.3-1.3 7.5-5.4 7.5-10v-6L12 2.5z" />
+              <line x1="8" y1="9.5" x2="16" y2="9.5" />
+              <line x1="8" y1="13.5" x2="16" y2="13.5" />
+            </svg>
+          </span>
+          <span class="text-xs font-semibold tracking-wide text-chalk">Sasana</span>
+        </a>
 
-    <!-- Phone Simulator Frame -->
-    <div class="w-full max-w-[408px] h-[calc(100dvh-286px)] min-h-[470px] max-h-[700px] sm:h-[700px] bg-obsidian rounded-[30px] sm:rounded-[40px] border-[5px] sm:border-[6px] border-[#1F1F23] shadow-[0_28px_70px_-20px_rgba(0,0,0,0.95)] ring-1 ring-white/10 flex flex-col overflow-hidden relative">
-      <!-- Status Bar -->
-      <div class="flex items-center justify-between px-6 pt-2.5 pb-1.5 bg-obsidian text-[11px] font-mono-num font-semibold text-chalk shrink-0 select-none">
-        <span id="sim-clock">20:04</span>
-        <div class="w-20 h-3.5 bg-[#141417] rounded-full border border-white/10"></div>
-        <div class="flex items-center gap-1.5 text-muted">
-          <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"><path d="M12 20h.01"/><path d="M2 8.82a15 15 0 0 1 20 0"/><path d="M5 12.859a10 10 0 0 1 14 0"/><path d="M8.5 16.429a5 5 0 0 1 7 0"/></svg>
-          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"><rect width="16" height="10" x="2" y="7" rx="2"/><line x1="22" x2="22" y1="11" y2="13"/></svg>
+        <div class="space-y-3">
+          <h1 id="demo-heading-desktop" class="text-2xl font-bold tracking-tight text-chalk leading-snug">
+            Contoh aplikasi
+          </h1>
+          <p class="text-sm text-muted leading-relaxed">
+            Silakan coba langsung seperti aplikasi asli: pesan kelas, buka kartu QR, setujui pembayaran di Admin Gym, dan lihat ringkasan bisnis di Owner.
+          </p>
+        </div>
+
+        <div class="space-y-2.5 pt-2">
+          <a id="demo-cta-wa-desktop" href="#" target="_blank" rel="noopener"
+            class="inline-flex items-center justify-center gap-2 w-full py-3.5 px-5 rounded-2xl bg-chalk hover:bg-zinc-200 text-obsidian text-sm font-semibold transition">
+            <span>Saya tertarik</span>
+            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+          </a>
+          <button type="button" onclick="resetSimState()" class="w-full py-2 text-xs text-muted hover:text-chalk transition">
+            Reset simulasi
+          </button>
         </div>
       </div>
 
-      <!-- Dynamic Scrollable Screen -->
-      <div id="sim-viewport" class="flex-1 overflow-y-auto sim-scroll pb-6 bg-obsidian"></div>
+      <p id="demo-disclaimer-desktop" class="text-xs text-subtle leading-relaxed border-t border-hairline pt-4">
+        Contoh tampilan, dibuat oleh Sasana.
+      </p>
+    </aside>
 
-      <!-- Dynamic Bottom Navigation -->
-      <nav id="sim-bottom-nav" class="bg-[#0D0D10]/95 backdrop-blur-md border-t border-hairline px-1.5 pt-2 pb-3 flex items-center justify-around shrink-0 z-20"></nav>
+    <!-- MOBILE HEADER + APP SHELL (full-bleed on mobile, refined minimal frame on desktop) -->
+    <section class="flex-1 min-h-0 sm:flex-none flex flex-col w-full sm:w-[392px] overflow-hidden sm:overflow-visible">
 
-      <!-- Toast Container -->
-      <div id="sim-toast-root" class="pointer-events-none absolute top-11 left-3.5 right-3.5 z-50 flex flex-col gap-2"></div>
+      <!-- Mobile Quiet Context Bar (hidden on desktop) -->
+      <div class="sm:hidden flex items-center justify-between gap-2 px-4 pt-2.5 pb-2 bg-obsidian border-b border-hairline shrink-0">
+        <div class="flex items-center gap-2 min-w-0">
+          <a href="/" aria-label="Sasana" class="w-5 h-5 rounded-md bg-surface border border-hairline flex items-center justify-center shrink-0">
+            <svg class="w-3 h-3 text-gold" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="square">
+              <path d="M12 2.5L4.5 5.5v6c0 4.6 3.2 8.7 7.5 10 4.3-1.3 7.5-5.4 7.5-10v-6L12 2.5z" />
+              <line x1="8" y1="9.5" x2="16" y2="9.5" />
+              <line x1="8" y1="13.5" x2="16" y2="13.5" />
+            </svg>
+          </a>
+          <p id="demo-heading" class="text-[11px] font-medium text-zinc-300 truncate">
+            Contoh aplikasi
+          </p>
+        </div>
+        <button type="button" onclick="resetSimState()" class="text-[11px] text-muted hover:text-chalk shrink-0 px-1.5 py-0.5">
+          Reset
+        </button>
+      </div>
 
-      <!-- Bottom Sheet Overlay -->
-      <div id="sim-sheet-root" class="hidden absolute inset-0 z-50 bg-black/75 backdrop-blur-[2px] flex items-end justify-center animate-fade-in" onclick="simHandleSheetBackdrop(event)">
-        <div class="w-full max-h-[88%] bg-surface border-t border-white/15 rounded-t-[26px] shadow-2xl overflow-hidden flex flex-col animate-sheet-up">
-          <div class="w-full pt-2.5 pb-1 flex justify-center shrink-0">
-            <div class="w-9 h-1 rounded-full bg-white/20"></div>
+      <!-- 3-Role Segmented Switcher -->
+      <div class="px-3.5 py-2 sm:px-0 sm:pt-0 sm:pb-3 bg-obsidian shrink-0">
+        <div class="bg-surface border border-hairline p-1 rounded-xl grid grid-cols-3 gap-1">
+          <button id="sim-btn-member" type="button" onclick="simSwitchRole('member')"
+            class="py-1.5 px-2.5 rounded-lg text-[11px] font-semibold transition flex items-center justify-center">
+            <span>Member</span>
+          </button>
+          <button id="sim-btn-admin" type="button" onclick="simSwitchRole('admin')"
+            class="py-1.5 px-2.5 rounded-lg text-[11px] font-semibold transition flex items-center justify-center relative">
+            <span>Admin Gym</span>
+          </button>
+          <button id="sim-btn-owner" type="button" onclick="simSwitchRole('owner')"
+            class="py-1.5 px-2.5 rounded-lg text-[11px] font-semibold transition flex items-center justify-center">
+            <span>Owner</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- App Viewport Container (edge-to-edge on mobile, sleek dark frame on desktop) -->
+      <div class="flex-1 min-h-0 sm:flex-none sm:h-[740px] w-full bg-obsidian sm:rounded-[38px] sm:border sm:border-white/[0.12] sm:shadow-[0_32px_90px_-24px_rgba(0,0,0,0.95)] flex flex-col overflow-hidden relative">
+
+        <!-- Desktop-only subtle status bar (never shown on real phones) -->
+        <div class="hidden sm:flex items-center justify-between px-6 pt-3 pb-2 bg-obsidian text-[11px] font-mono-num font-medium text-zinc-300 shrink-0 select-none">
+          <span id="sim-clock">12:00</span>
+          <div class="w-16 h-1 rounded-full bg-white/10"></div>
+          <div class="flex items-center gap-1.5 text-muted">
+            <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"><path d="M12 20h.01"/><path d="M2 8.82a15 15 0 0 1 20 0"/><path d="M5 12.859a10 10 0 0 1 14 0"/><path d="M8.5 16.429a5 5 0 0 1 7 0"/></svg>
+            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"><rect width="16" height="10" x="2" y="7" rx="2"/><line x1="22" x2="22" y1="11" y2="13"/></svg>
           </div>
-          <div id="sim-sheet-body" class="flex-1 overflow-y-auto sim-scroll"></div>
+        </div>
+
+        <!-- Scrollable App Screen -->
+        <div id="sim-viewport" class="flex-1 min-h-0 overflow-y-auto sim-scroll bg-obsidian"></div>
+
+        <!-- Native Frosted Bottom Tab Bar -->
+        <nav id="sim-bottom-nav" class="bg-[#0B0B0E]/95 backdrop-blur-xl border-t border-hairline px-2 pt-1.5 pb-2 flex items-center justify-around shrink-0 z-20"></nav>
+
+        <!-- Toast Container -->
+        <div id="sim-toast-root" class="pointer-events-none absolute top-3 sm:top-11 left-3.5 right-3.5 z-50 flex flex-col gap-2"></div>
+
+        <!-- Bottom Sheet Overlay -->
+        <div id="sim-sheet-root" class="hidden absolute inset-0 z-50 bg-black/75 backdrop-blur-[2px] flex items-end justify-center animate-fade-in" onclick="simHandleSheetBackdrop(event)">
+          <div class="w-full max-h-[88%] bg-surface border-t border-white/[0.12] rounded-t-[26px] shadow-2xl overflow-hidden flex flex-col animate-sheet-up">
+            <div class="w-full pt-2.5 pb-1 flex justify-center shrink-0">
+              <div class="w-9 h-1 rounded-full bg-white/20"></div>
+            </div>
+            <div id="sim-sheet-body" class="flex-1 overflow-y-auto sim-scroll"></div>
+          </div>
         </div>
       </div>
-    </div>
 
-    <!-- Subtle Honest Footer & Reset -->
-    <div class="w-full max-w-[408px] mt-3 flex items-center justify-between gap-2 text-[11px] text-subtle">
-      <span id="demo-honest-note" class="truncate">Contoh tampilan, dibuat oleh Sasana</span>
-      <button type="button" onclick="resetSimState()" class="shrink-0 text-muted hover:text-chalk underline">
-        Reset demo
-      </button>
-    </div>
-
-    <!-- Single CTA Bar (sticky on mobile, inline below phone on desktop) -->
-    <div class="fixed sm:static bottom-0 left-0 right-0 z-30 bg-obsidian/95 sm:bg-transparent backdrop-blur-md sm:backdrop-blur-none border-t sm:border-t-0 border-hairline px-4 py-3 sm:px-0 sm:pt-4 sm:pb-0 sm:w-full sm:max-w-[408px]">
-      <div class="max-w-[408px] mx-auto">
+      <!-- Mobile Quiet Footer Dock with Honest Label + Single CTA -->
+      <div class="sm:hidden shrink-0 bg-[#0D0D10] border-t border-hairline px-4 py-2.5 flex items-center justify-between gap-3">
+        <div class="min-w-0">
+          <p id="demo-disclaimer" class="text-[10px] text-muted leading-snug truncate">
+            Contoh tampilan, dibuat oleh Sasana
+          </p>
+          <p class="text-[10px] text-subtle leading-snug truncate">
+            Coba booking, QR, Admin &amp; Owner
+          </p>
+        </div>
         <a id="demo-cta-wa" href="#" target="_blank" rel="noopener"
-          class="w-full py-3.5 px-5 rounded-xl bg-gold hover:bg-gold-hover text-obsidian text-xs font-extrabold uppercase tracking-wider flex items-center justify-center gap-2 transition shadow-lg">
+          class="shrink-0 py-2.5 px-4 rounded-xl bg-chalk hover:bg-zinc-200 text-obsidian text-xs font-semibold flex items-center gap-1.5 transition">
           <span>Saya tertarik</span>
-          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+          <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
         </a>
       </div>
-    </div>
-  </main>
+    </section>
+  </div>
 
   <script>
     window.SASANA_SIM_MANUAL_INIT = true;
@@ -229,13 +264,19 @@
           }
 
           const gymName = cfg.short || cfg.name;
-          document.title = `Contoh aplikasi untuk ${gymName} — Sasana`;
-          document.getElementById('demo-heading').textContent = `Contoh aplikasi untuk ${gymName}`;
-          document.getElementById('demo-disclaimer').textContent = `Contoh tampilan untuk ${gymName}, dibuat oleh Sasana`;
-          document.getElementById('demo-honest-note').textContent = `Contoh tampilan untuk ${gymName}, dibuat oleh Sasana`;
+          const headingText = `Contoh aplikasi untuk ${gymName}`;
+          const disclaimerText = `Contoh tampilan untuk ${gymName}, dibuat oleh Sasana by Finsoft`;
+
+          document.title = `${headingText} — Sasana`;
+          document.getElementById('demo-heading').textContent = headingText;
+          document.getElementById('demo-heading-desktop').textContent = headingText;
+          document.getElementById('demo-disclaimer').textContent = disclaimerText;
+          document.getElementById('demo-disclaimer-desktop').textContent = disclaimerText;
 
           const waText = `Halo Tim Sasana by Finsoft, saya sudah coba contoh aplikasi untuk ${gymName} (demo: ${slug}) dan saya tertarik. Boleh info lebih lanjut?`;
-          document.getElementById('demo-cta-wa').href = `https://wa.me/${OWNER_WA_NUMBER}?text=${encodeURIComponent(waText)}`;
+          const waUrl = `https://wa.me/${OWNER_WA_NUMBER}?text=${encodeURIComponent(waText)}`;
+          document.getElementById('demo-cta-wa').href = waUrl;
+          document.getElementById('demo-cta-wa-desktop').href = waUrl;
 
           document.getElementById('demo-loading').classList.add('hidden');
           document.getElementById('demo-app').classList.remove('hidden');

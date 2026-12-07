@@ -17,7 +17,7 @@ const BRAND_PRESETS = [
 ];
 
 const DISCIPLINE_HERO = {
-  'Muay Thai': 'https://images.unsplash.com/photo-1555597673-b21d5c935865?auto=format&fit=crop&w=800&q=80',
+  'Muay Thai': 'https://images.unsplash.com/photo-1549719386-74dfcbf7dbed?auto=format&fit=crop&w=800&q=80',
   'tinju': 'https://images.unsplash.com/photo-1549719386-74dfcbf7dbed?auto=format&fit=crop&w=800&q=80',
   'kickboxing': 'https://images.unsplash.com/photo-1549719386-74dfcbf7dbed?auto=format&fit=crop&w=800&q=80',
   'bela diri': 'https://images.unsplash.com/photo-1517438322307-e67111335449?auto=format&fit=crop&w=800&q=80'
@@ -44,7 +44,10 @@ const SIM_ICONS = {
   copy: '<rect width="14" height="14" x="8" y="8" rx="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/>',
   upload: '<path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" x2="12" y1="3" y2="15"/>',
   image: '<rect width="18" height="18" x="3" y="3" rx="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21"/>',
-  camera: '<path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3l-2.5-3z"/><circle cx="12" cy="13" r="3"/>'
+  camera: '<path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3l-2.5-3z"/><circle cx="12" cy="13" r="3"/>',
+  clock: '<circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/>',
+  mapPin: '<path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/>',
+  chevronRight: '<path d="m9 18 6-6-6-6"/>'
 };
 
 function escapeHtml(str) {
@@ -101,7 +104,7 @@ function buildGeneralClasses(discipline = null) {
 
   if (discipline === 'Muay Thai') {
     [0, 2, 4].forEach(d => {
-      add(d, '16:00', '17:30', 'Muaythai Fundamentals', 'Muaythai', 'Coach Bima', ['m_andi', 'm_siti'], d === getTodayIdx() ? ['m_andi'] : []);
+      add(d, '16:00', '17:30', 'Muaythai Basic', 'Muaythai', 'Coach Bima', ['m_andi', 'm_siti'], d === getTodayIdx() ? ['m_andi'] : []);
       add(d, '17:30', '19:00', 'Muaythai Padwork', 'Muaythai', 'Coach Reza', ['m_budi', 'm_andi', 'm_dimas'], []);
       add(d, '19:00', '20:30', 'Muaythai Conditioning', 'Conditioning', 'Coach Hendra', ['m_siti', 'm_dimas'], []);
     });
@@ -118,7 +121,7 @@ function buildGeneralClasses(discipline = null) {
 
   if (discipline === 'tinju') {
     [0, 2, 4].forEach(d => {
-      add(d, '16:00', '17:30', 'Boxing Fundamentals', 'Boxing', 'Coach Reza', ['m_andi', 'm_siti'], d === getTodayIdx() ? ['m_andi'] : []);
+      add(d, '16:00', '17:30', 'Boxing Basic', 'Boxing', 'Coach Reza', ['m_andi', 'm_siti'], d === getTodayIdx() ? ['m_andi'] : []);
       add(d, '17:30', '19:00', 'Boxing Padwork', 'Boxing', 'Coach Bima', ['m_budi', 'm_andi', 'm_dimas'], []);
       add(d, '19:00', '20:30', 'Boxing Conditioning', 'Conditioning', 'Coach Hendra', ['m_siti', 'm_dimas'], []);
     });
@@ -135,7 +138,7 @@ function buildGeneralClasses(discipline = null) {
 
   if (discipline === 'kickboxing') {
     [0, 2, 4].forEach(d => {
-      add(d, '16:00', '17:30', 'Kickboxing Basics', 'Kickboxing', 'Coach Reza', ['m_andi', 'm_siti'], d === getTodayIdx() ? ['m_andi'] : []);
+      add(d, '16:00', '17:30', 'Kickboxing Basic', 'Kickboxing', 'Coach Reza', ['m_andi', 'm_siti'], d === getTodayIdx() ? ['m_andi'] : []);
       add(d, '17:30', '19:00', 'Kickboxing Padwork', 'Kickboxing', 'Coach Bima', ['m_budi', 'm_andi', 'm_dimas'], []);
       add(d, '19:00', '20:30', 'Fight Conditioning', 'Conditioning', 'Coach Hendra', ['m_siti', 'm_dimas'], []);
     });
@@ -157,7 +160,7 @@ function buildGeneralClasses(discipline = null) {
       add(d, '19:00', '20:30', 'Fight Conditioning', 'Conditioning', 'Coach Hendra', ['m_siti', 'm_dimas'], []);
     });
     [1, 3].forEach(d => {
-      add(d, '16:00', '17:30', 'Boxing Fundamentals', 'Boxing', 'Coach Reza', ['m_andi'], []);
+      add(d, '16:00', '17:30', 'Boxing Basic', 'Boxing', 'Coach Reza', ['m_andi'], []);
       add(d, '17:30', '19:00', 'No-Gi Grappling', 'Grappling', 'Coach Bima', ['m_budi', 'm_siti'], []);
       add(d, '19:00', '20:30', 'Kickboxing & Takedown', 'Kickboxing', 'Coach Hendra', ['m_dimas'], []);
     });
@@ -184,9 +187,15 @@ function buildGeneralClasses(discipline = null) {
   return list;
 }
 
+function demoConfigSignature(cfg) {
+  if (!cfg) return '';
+  return JSON.stringify([cfg.name, cfg.short, cfg.color, cfg.logo, cfg.logoBg, cfg.hero, cfg.ig, cfg.address, cfg.hours, cfg.plans, cfg.classes]);
+}
+
 function getDefaultSimState() {
   const base = {
     presetId: 'arena',
+    configSig: '',
     role: 'member', // 'member' | 'admin' | 'owner'
     memberTab: 'beranda',
     adminTab: 'hari_ini',
@@ -206,11 +215,13 @@ function getDefaultSimState() {
       ig: '@arenatinju.id',
       color: '#D99B16',
       address: 'Jl Tebet Raya No 22, Jakarta Selatan',
+      hours: '',
       whatsapp: '6281234567890',
       bankName: 'BCA',
       bankAccount: '8820 1144 90',
       bankHolder: 'ARENA TINJU INDONESIA',
       logo: null,
+      logoBg: 'white',
       hero: BRAND_PRESETS[0].hero
     },
 
@@ -230,23 +241,19 @@ function getDefaultSimState() {
       { id: 'm_rina', code: 'AT-2026-0051', name: 'Rina Wijaya', phone: '6281822334455', planName: 'Unlimited', status: 'pending', credits: 0, maxPerDay: 1, startsAt: null, endsAt: null, isMe: false }
     ],
 
-    // Unified transaction ledger (Pending items appear in Admin Gym Approvals AND Owner Transaksi)
     transactions: [
       { id: 'tx_101', invoice: 'INV-2612-041', month: '2026-12', memberId: 'm_rina', memberName: 'Rina Wijaya', planId: 'p_unlim', planName: 'Unlimited', amount: 850000, method: 'Transfer BCA', date: '06 Des 2026, 16:40', status: 'Menunggu', validatedBy: null, proofType: 'mbca', proofUrl: null },
       { id: 'tx_102', invoice: 'INV-2612-040', month: '2026-12', memberId: 'm_andi', memberName: 'Andi Pratama', planId: 'p_12x', planName: 'Paket 12 Sesi', amount: 699000, method: 'QRIS', date: '05 Des 2026, 19:12', status: 'Lunas', validatedBy: 'Admin Gym', proofType: 'mbca', proofUrl: null },
       { id: 'tx_103', invoice: 'INV-2612-039', month: '2026-12', memberId: 'm_siti', memberName: 'Siti Rahma', planId: 'p_unlim', planName: 'Unlimited', amount: 850000, method: 'Transfer BCA', date: '04 Des 2026, 14:25', status: 'Lunas', validatedBy: 'Admin Gym', proofType: 'mbca', proofUrl: null },
       { id: 'tx_104', invoice: 'INV-2612-038', month: '2026-12', memberId: 'm_dimas', memberName: 'Dimas Saputra', planId: 'p_8x', planName: 'Paket 8 Sesi', amount: 565000, method: 'QRIS', date: '02 Des 2026, 17:50', status: 'Lunas', validatedBy: 'Admin Gym', proofType: 'mbca', proofUrl: null },
       { id: 'tx_105', invoice: 'INV-2612-037', month: '2026-12', memberId: 'm_budi', memberName: 'Budi Santoso', planId: 'p_8x', planName: 'Paket 8 Sesi', amount: 565000, method: 'Transfer BCA', date: '01 Des 2026, 10:15', status: 'Lunas', validatedBy: 'Admin Gym', proofType: 'mbca', proofUrl: null },
-      // Nov 2026
       { id: 'tx_091', invoice: 'INV-2611-088', month: '2026-11', memberId: 'm_siti', memberName: 'Siti Rahma', planId: 'p_unlim', planName: 'Unlimited', amount: 850000, method: 'Transfer BCA', date: '24 Nov 2026, 15:10', status: 'Lunas', validatedBy: 'Admin Gym', proofType: 'mbca', proofUrl: null },
       { id: 'tx_092', invoice: 'INV-2611-085', month: '2026-11', memberId: 'm_andi', memberName: 'Andi Pratama', planId: 'p_12x', planName: 'Paket 12 Sesi', amount: 699000, method: 'QRIS', date: '18 Nov 2026, 18:40', status: 'Lunas', validatedBy: 'Admin Gym', proofType: 'mbca', proofUrl: null },
       { id: 'tx_093', invoice: 'INV-2611-079', month: '2026-11', memberId: 'm_dimas', memberName: 'Dimas Saputra', planId: 'p_4x', planName: 'Paket 4 Sesi', amount: 335000, method: 'QRIS', date: '11 Nov 2026, 16:05', status: 'Lunas', validatedBy: 'Admin Gym', proofType: 'mbca', proofUrl: null },
-      // Okt 2026
       { id: 'tx_081', invoice: 'INV-2610-064', month: '2026-10', memberId: 'm_siti', memberName: 'Siti Rahma', planId: 'p_unlim', planName: 'Unlimited', amount: 850000, method: 'Transfer BCA', date: '22 Okt 2026, 11:30', status: 'Lunas', validatedBy: 'Admin Gym', proofType: 'mbca', proofUrl: null },
       { id: 'tx_082', invoice: 'INV-2610-059', month: '2026-10', memberId: 'm_budi', memberName: 'Budi Santoso', planId: 'p_4x', planName: 'Paket 4 Sesi', amount: 335000, method: 'QRIS', date: '14 Okt 2026, 19:20', status: 'Lunas', validatedBy: 'Admin Gym', proofType: 'mbca', proofUrl: null }
     ],
 
-    // Historical 6-month baseline (Des 2026 adds live approved delta!)
     monthlyHistory: [
       { key: '2026-07', label: 'Jul', baseRevenue: 14200000, members: 48, occupancy: 64, retention: 76 },
       { key: '2026-08', label: 'Agu', baseRevenue: 16800000, members: 56, occupancy: 69, retention: 79 },
@@ -256,7 +263,6 @@ function getDefaultSimState() {
       { key: '2026-12', label: 'Des', baseRevenue: 26200000, members: 91, occupancy: 84, retention: 89 }
     ],
 
-    // Real-time audit log for Owner
     auditLogs: [
       { time: '19:12', actor: 'Admin Gym', action: 'Menyetujui pembayaran Andi Pratama (Paket 12 Sesi)' },
       { time: '18:05', actor: 'Admin Gym', action: 'Scan QR Check-in Andi Pratama — Kelas Muaythai' },
@@ -271,15 +277,40 @@ function getDefaultSimState() {
     const displayName = cfg.short || cfg.name || 'Sasana Gym';
     const monogram = cfg.monogram || displayName.split(/\s+/).map(w => w[0]).join('').slice(0, 2).toUpperCase();
     base.presetId = 'custom';
+    base.configSig = demoConfigSignature(cfg);
     base.gym.name = displayName;
     base.gym.monogram = monogram;
     base.gym.color = cfg.color || '#D99B16';
     base.gym.logo = cfg.logo || null;
+    base.gym.logoBg = cfg.logoBg || 'white';
     base.gym.ig = cfg.ig || '';
     base.gym.address = cfg.address || '';
+    base.gym.hours = cfg.hours || '';
     base.gym.bankHolder = displayName.toUpperCase();
     base.gym.hero = cfg.hero || DISCIPLINE_HERO[cfg.discipline] || BRAND_PRESETS[0].hero;
-    base.classes = buildGeneralClasses(cfg.discipline || null);
+    base.classes = Array.isArray(cfg.classes) && cfg.classes.length
+      ? cfg.classes.map((c, idx) => ({
+          id: c.id || ('cc_' + (idx + 1)),
+          dayIndex: c.dayIndex,
+          startTime: c.startTime,
+          endTime: c.endTime,
+          duration: c.duration || '90 mnt',
+          title: c.title,
+          category: c.category || 'Muaythai',
+          coach: c.coach || 'Trainer',
+          capacity: c.capacity || 14,
+          bookedMemberIds: Array.isArray(c.bookedMemberIds) ? [...c.bookedMemberIds] : [],
+          attendedMemberIds: Array.isArray(c.attendedMemberIds) ? [...c.attendedMemberIds] : []
+        }))
+      : buildGeneralClasses(cfg.discipline || null);
+    if (Array.isArray(cfg.plans) && cfg.plans.length) {
+      base.plans = cfg.plans;
+      const eightPlan = cfg.plans.find(p => p.credits === 8) || cfg.plans[Math.min(2, cfg.plans.length - 1)];
+      if (eightPlan) {
+        base.members[0].planName = eightPlan.name;
+        base.members[0].credits = eightPlan.credits;
+      }
+    }
     base.members = base.members.map(m => ({
       ...m,
       code: m.code.replace(/^AT-/, `${monogram}-`)
@@ -296,7 +327,14 @@ let simDraftProof = { type: null, url: null };
 function loadSimState() {
   try {
     const raw = localStorage.getItem(SIM_STORAGE_KEY);
-    if (raw) return JSON.parse(raw);
+    if (raw) {
+      const parsed = JSON.parse(raw);
+      // If gym JSON was updated (new logo/color/plans), refresh state so changes show immediately
+      if (DEMO_GYM_CONFIG && parsed.configSig !== demoConfigSignature(DEMO_GYM_CONFIG)) {
+        return getDefaultSimState();
+      }
+      return parsed;
+    }
   } catch (e) {}
   return getDefaultSimState();
 }
@@ -306,7 +344,7 @@ function resetSimState() {
   sim = getDefaultSimState();
   saveSimState();
   renderAllSim();
-  simToast('Simulasi 3 Role di-reset ke kondisi awal.', 'info');
+  simToast('Simulasi dikembalikan ke awal.', 'info');
 }
 function getMe() { return sim.members.find(m => m.isMe) || sim.members[0]; }
 function getPendingTxs() { return sim.transactions.filter(t => t.status === 'Menunggu'); }
@@ -354,8 +392,8 @@ function applySimBranding() {
   document.documentElement.style.setProperty('--sim-accent', hex);
   document.documentElement.style.setProperty('--sim-accent-fg', fg);
   document.documentElement.style.setProperty('--sim-accent-text', accentText);
-  document.documentElement.style.setProperty('--sim-accent-soft', hexToRgba(hex, 0.14));
-  document.documentElement.style.setProperty('--sim-accent-border', hexToRgba(hex, 0.38));
+  document.documentElement.style.setProperty('--sim-accent-soft', hexToRgba(hex, 0.12));
+  document.documentElement.style.setProperty('--sim-accent-border', hexToRgba(hex, 0.30));
 }
 
 function applyBrandPreset(presetId) {
@@ -382,7 +420,7 @@ function runScenario(num) {
     sim.memberTab = 'beranda';
     saveSimState();
     renderAllSim();
-    openSimCheckout('p_unlim');
+    openSimCheckout(sim.plans[sim.plans.length - 1].id);
   } else if (num === 2) {
     sim.role = 'admin';
     sim.adminTab = 'hari_ini';
@@ -394,7 +432,7 @@ function runScenario(num) {
     sim.ownerTab = 'ringkasan';
     saveSimState();
     renderAllSim();
-    simToast('Mode Owner: Klik batang grafik atau buka tab Transaksi & Analitik.', 'info');
+    simToast('Mode Owner: klik grafik atau buka Transaksi & Analitik.', 'info');
   }
 }
 
@@ -407,8 +445,10 @@ function simToast(msg, type = 'success') {
   const root = document.getElementById('sim-toast-root');
   if (!root) return;
   const el = document.createElement('div');
-  const cls = type === 'error' ? 'border-rose-500/50 bg-[#1F1215] text-rose-200' : (type === 'info' ? 'border-white/15 bg-[#18181B] text-chalk' : 'border-emerald-500/40 bg-[#101C16] text-emerald-200');
-  el.className = `pointer-events-auto px-3 py-2.5 rounded-xl border shadow-xl text-[11px] font-semibold animate-fade-in ${cls}`;
+  const cls = type === 'error'
+    ? 'border-rose-500/40 bg-[#1B1114]/95 text-rose-200'
+    : (type === 'info' ? 'border-white/12 bg-[#161619]/95 text-chalk' : 'border-emerald-500/35 bg-[#0F1B15]/95 text-emerald-200');
+  el.className = `pointer-events-auto px-3.5 py-2.5 rounded-xl border backdrop-blur-md shadow-xl text-[11px] font-medium animate-fade-in ${cls}`;
   el.textContent = msg;
   root.appendChild(el);
   setTimeout(() => { el.style.opacity = '0'; el.style.transition = 'opacity 0.2s'; setTimeout(() => el.remove(), 220); }, 2800);
@@ -450,14 +490,17 @@ function makeQrSvg(seed) {
   return `<svg viewBox="0 0 ${n} ${n}" class="w-full h-full" shape-rendering="crispEdges">${r}</svg>`;
 }
 
-function renderGymLogoBox() {
+function renderGymAvatar() {
   const mono = escapeHtml(sim.gym.monogram || 'GY');
   if (sim.gym.logo) {
-    return `<div class="absolute top-3 left-3.5 w-14 h-14 rounded-xl bg-obsidian/90 border sim-border-soft flex items-center justify-center overflow-hidden">
-      <img src="${escapeAttr(sim.gym.logo)}" alt="${escapeAttr(sim.gym.name)}" class="w-full h-full object-contain" onerror="this.parentElement.innerHTML='<span class=&quot;font-display text-sm font-extrabold sim-text&quot;>${mono}</span>'" />
+    const bgCls = sim.gym.logoBg === 'dark'
+      ? 'bg-obsidian/90 border border-white/15 p-1'
+      : 'bg-white ring-1 ring-black/10 p-1';
+    return `<div class="w-12 h-12 rounded-2xl ${bgCls} shadow-lg flex items-center justify-center overflow-hidden shrink-0">
+      <img src="${escapeAttr(sim.gym.logo)}" alt="${escapeAttr(sim.gym.name)}" class="w-full h-full object-contain" onerror="this.parentElement.className='w-12 h-12 rounded-2xl bg-obsidian/90 border sim-border-soft shadow-lg flex items-center justify-center shrink-0';this.parentElement.innerHTML='<span class=&quot;font-display text-lg font-extrabold sim-text&quot;>${mono}</span>'" />
     </div>`;
   }
-  return `<div class="absolute top-3 left-3.5 w-8 h-8 rounded bg-obsidian/85 border sim-border-soft flex items-center justify-center font-display text-sm font-extrabold sim-text">${mono}</div>`;
+  return `<div class="w-11 h-11 rounded-2xl bg-obsidian/85 backdrop-blur-md border sim-border-soft shadow-lg flex items-center justify-center font-display text-base font-extrabold sim-text shrink-0">${mono}</div>`;
 }
 
 function renderMbcaCard(amount, sender, dateStr = '06 Des 2026, 20:04 WIB') {
@@ -469,7 +512,7 @@ function renderMbcaCard(amount, sender, dateStr = '06 Des 2026, 20:04 WIB') {
       </div>
       <div class="p-3.5">
         <div class="text-center pb-2.5 border-b border-dashed border-zinc-300">
-          <p class="text-[11px] font-extrabold text-emerald-700 uppercase">Transfer Berhasil</p>
+          <p class="text-[11px] font-bold text-emerald-700">Transfer Berhasil</p>
           <p class="text-[9px] text-zinc-500 mt-0.5">${escapeHtml(dateStr)}</p>
           <p class="font-mono-num text-xl font-bold text-zinc-900 mt-1">${fmtRp(amount)}</p>
         </div>
@@ -487,19 +530,19 @@ function renderMbcaCard(amount, sender, dateStr = '06 Des 2026, 20:04 WIB') {
 function openMemberQrModal() {
   const me = getMe();
   simOpenSheet(`
-    <div class="p-4 text-center space-y-3">
+    <div class="p-5 text-center space-y-4">
       <div class="flex items-center justify-between text-left">
         <div>
-          <p class="font-mono-num text-[10px] uppercase tracking-widest sim-text font-bold">Kartu Check-in</p>
-          <h4 class="font-display text-2xl font-extrabold uppercase text-chalk">${escapeHtml(sim.gym.name)}</h4>
+          <p class="text-[11px] text-muted">Kartu Check-in</p>
+          <h4 class="text-base font-bold text-chalk mt-0.5">${escapeHtml(sim.gym.name)}</h4>
         </div>
-        <button onclick="simCloseSheet()" class="p-1.5 rounded-full bg-elevated text-muted">${sIcon('x', 'w-4 h-4')}</button>
+        <button onclick="simCloseSheet()" class="p-1.5 rounded-full bg-white/[0.06] text-muted hover:text-chalk">${sIcon('x', 'w-4 h-4')}</button>
       </div>
-      <div class="w-44 h-44 mx-auto bg-white p-3 rounded-2xl">${makeQrSvg(me.code)}</div>
-      <div>
-        <p class="text-sm font-bold text-chalk">${escapeHtml(me.name)}</p>
-        <p class="font-mono-num text-[11px] sim-text font-semibold mt-0.5">${escapeHtml(me.planName)} • ${me.credits === null ? 'Unlimited (1x/hr)' : me.credits + ' Sesi'}</p>
-        <p class="text-[10px] text-muted mt-0.5">${me.startsAt ? 'Aktif s/d ' + fmtDateId(me.endsAt) : 'Aktif sejak latihan pertama'}</p>
+      <div class="w-44 h-44 mx-auto bg-white p-3.5 rounded-2xl shadow-inner">${makeQrSvg(me.code)}</div>
+      <div class="space-y-0.5">
+        <p class="text-sm font-semibold text-chalk">${escapeHtml(me.name)}</p>
+        <p class="font-mono-num text-[11px] sim-text font-medium">${escapeHtml(me.planName)} · ${me.credits === null ? 'Unlimited (1x/hr)' : me.credits + ' Sesi'}</p>
+        <p class="text-[11px] text-muted">${me.startsAt ? 'Aktif s/d ' + fmtDateId(me.endsAt) : 'Aktif sejak latihan pertama'}</p>
       </div>
     </div>
   `);
@@ -518,7 +561,7 @@ function simToggleBook(clsId) {
     return;
   }
   if (cls.bookedMemberIds.length >= cls.capacity) return simToast('Kuota kelas penuh.', 'error');
-  if (me.credits !== null && me.credits <= 0) return simToast('Sisa sesi habis. Beli paket dulu.', 'error');
+  if (me.credits !== null && me.credits <= 0) return simToast('Sisa sesi habis. Pilih paket dulu.', 'error');
   if (me.maxPerDay === 1) {
     const sameDay = sim.classes.some(c => c.dayIndex === cls.dayIndex && c.bookedMemberIds.includes(me.id));
     if (sameDay) return simToast(`Paket Unlimited maks 1x sesi/hari (${DAYS_FULL[cls.dayIndex]}).`, 'error');
@@ -526,7 +569,7 @@ function simToggleBook(clsId) {
   cls.bookedMemberIds.push(me.id);
   saveSimState();
   renderAllSim();
-  simToast(`Booked: ${cls.title} (${DAYS_SHORT[cls.dayIndex]} ${cls.startTime})`, 'success');
+  simToast(`Terdaftar: ${cls.title} (${DAYS_SHORT[cls.dayIndex]} ${cls.startTime})`, 'success');
 }
 
 function openSimCheckout(planId) {
@@ -542,25 +585,25 @@ function renderSimCheckout(planId) {
     <div class="p-4 space-y-3 text-xs">
       <div class="flex items-center justify-between">
         <div>
-          <p class="font-mono-num text-[10px] uppercase tracking-widest sim-text font-bold">Checkout Paket</p>
-          <h4 class="font-display text-2xl font-extrabold uppercase text-chalk">${escapeHtml(plan.name)} — ${fmtRp(plan.price)}</h4>
+          <p class="text-[11px] text-muted">Pembayaran Paket</p>
+          <h4 class="text-base font-bold text-chalk mt-0.5">${escapeHtml(plan.name)} · <span class="font-mono-num">${fmtRp(plan.price)}</span></h4>
         </div>
-        <button onclick="simCloseSheet()" class="p-1.5 rounded-full bg-elevated text-muted">${sIcon('x', 'w-4 h-4')}</button>
+        <button onclick="simCloseSheet()" class="p-1.5 rounded-full bg-white/[0.06] text-muted">${sIcon('x', 'w-4 h-4')}</button>
       </div>
-      <div class="bg-white text-zinc-900 rounded-xl p-3 text-center">
+      <div class="bg-white text-zinc-900 rounded-2xl p-3.5 text-center">
         <div class="flex items-center justify-between pb-2 border-b border-zinc-200 text-[10px] font-bold">
           <span class="px-1.5 py-0.5 bg-zinc-900 text-white rounded">QRIS</span>
           <span class="text-zinc-500 truncate max-w-[190px]">${escapeHtml(sim.gym.bankHolder)}</span>
         </div>
-        <div class="w-28 h-28 mx-auto my-2">${makeQrSvg('QRIS-' + sim.gym.name + '-' + plan.price)}</div>
-        <p class="text-[10px] text-zinc-500">Scan via m-BCA, GoPay, OVO, Dana</p>
+        <div class="w-28 h-28 mx-auto my-2.5">${makeQrSvg('QRIS-' + sim.gym.name + '-' + plan.price)}</div>
+        <p class="text-[10px] text-zinc-500">Scan via m-BCA, GoPay, OVO, atau Dana</p>
       </div>
-      <div class="p-2.5 rounded-xl bg-elevated border border-hairline flex items-center justify-between gap-2">
+      <div class="p-3 rounded-xl bg-white/[0.04] border border-hairline flex items-center justify-between gap-2">
         <div class="min-w-0">
           <p class="text-[10px] text-muted truncate">Transfer ${escapeHtml(sim.gym.bankName)} a.n. ${escapeHtml(sim.gym.bankHolder)}</p>
-          <p class="font-mono-num text-sm font-bold text-chalk">${escapeHtml(sim.gym.bankAccount)}</p>
+          <p class="font-mono-num text-sm font-semibold text-chalk mt-0.5">${escapeHtml(sim.gym.bankAccount)}</p>
         </div>
-        <button onclick="copyToClipboard('${escapeAttr(sim.gym.bankAccount.replace(/\s/g, ''))}', 'Rekening disalin')" class="px-2.5 py-1.5 rounded-lg bg-white/10 text-chalk text-[10px] font-bold flex items-center gap-1 shrink-0">
+        <button onclick="copyToClipboard('${escapeAttr(sim.gym.bankAccount.replace(/\s/g, ''))}', 'Rekening disalin')" class="px-2.5 py-1.5 rounded-lg bg-white/10 text-chalk text-[11px] font-medium flex items-center gap-1 shrink-0">
           ${sIcon('copy', 'w-3 h-3')} Salin
         </button>
       </div>
@@ -576,20 +619,20 @@ function renderSimCheckout(planId) {
         </div>
       ` : `
         <div class="grid grid-cols-2 gap-2">
-          <label class="cursor-pointer p-2.5 rounded-xl bg-elevated border border-dashed border-white/20 flex flex-col items-center gap-1 text-center">
+          <label class="cursor-pointer p-3 rounded-xl bg-white/[0.03] border border-dashed border-white/15 flex flex-col items-center gap-1.5 text-center hover:bg-white/[0.05] transition">
             <span class="sim-text">${sIcon('upload', 'w-4 h-4')}</span>
-            <span class="text-[10px] font-bold text-chalk">Upload Bukti</span>
+            <span class="text-[11px] font-medium text-chalk">Upload Bukti</span>
             <input type="file" accept="image/*" class="hidden" onchange="simHandleProofFile(event, '${plan.id}')" />
           </label>
           <button type="button" onclick="simDraftProof={type:'mbca',url:null};renderSimCheckout('${plan.id}')"
-            class="p-2.5 rounded-xl bg-elevated border border-hairline flex flex-col items-center gap-1 text-center">
+            class="p-3 rounded-xl bg-white/[0.03] border border-hairline flex flex-col items-center gap-1.5 text-center hover:bg-white/[0.05] transition">
             <span class="text-emerald-400">${sIcon('image', 'w-4 h-4')}</span>
-            <span class="text-[10px] font-bold text-chalk">Pakai Contoh Bukti m-BCA</span>
+            <span class="text-[11px] font-medium text-chalk">Contoh m-BCA</span>
           </button>
         </div>
       `}
-      <p class="text-[10px] text-subtle">Pembayaran tidak dapat dikembalikan (non-refundable). Paket aktif sejak latihan pertama.</p>
-      <button onclick="simSubmitProof('${plan.id}')" class="w-full py-3 rounded-xl ${simDraftProof.type ? 'sim-bg sim-on-accent' : 'bg-elevated text-zinc-500'} text-xs font-extrabold uppercase tracking-wider">
+      <p class="text-[10px] text-subtle">Pembayaran tidak dapat dikembalikan. Masa aktif dihitung sejak latihan pertama.</p>
+      <button onclick="simSubmitProof('${plan.id}')" class="w-full py-3 rounded-xl ${simDraftProof.type ? 'sim-bg sim-on-accent' : 'bg-white/[0.06] text-zinc-500'} text-xs font-semibold transition">
         Kirim Bukti Pembayaran
       </button>
     </div>
@@ -605,7 +648,7 @@ function simHandleProofFile(e, planId) {
 }
 
 function simSubmitProof(planId) {
-  if (!simDraftProof.type) return simToast('Upload atau pilih contoh bukti m-BCA dulu.', 'error');
+  if (!simDraftProof.type) return simToast('Pilih atau upload bukti transfer dulu.', 'error');
   const plan = sim.plans.find(p => p.id === planId);
   const me = getMe();
   const invNum = String(42 + sim.transactions.length).padStart(3, '0');
@@ -628,7 +671,7 @@ function simSubmitProof(planId) {
   saveSimState();
   simCloseSheet();
   renderAllSim();
-  simToast('Bukti terkirim! Pindah ke Admin Gym -> Member untuk validasi.', 'success');
+  simToast('Bukti terkirim. Cek tab Admin -> Member untuk validasi.', 'success');
 }
 
 // --- ROLE 2: ADMIN GYM ACTIONS ---
@@ -637,26 +680,26 @@ function openSimQrScanner() {
     <div class="p-4 space-y-3.5 text-xs">
       <div class="flex items-center justify-between">
         <div>
-          <p class="font-mono-num text-[10px] uppercase tracking-widest sim-text font-bold">Kamera Absensi Admin Gym</p>
-          <h4 class="font-display text-2xl font-extrabold uppercase text-chalk">Scan QR Check-in</h4>
+          <p class="text-[11px] text-muted">Absensi Meja Depan</p>
+          <h4 class="text-base font-bold text-chalk mt-0.5">Scan QR Check-in</h4>
         </div>
-        <button onclick="simCloseSheet()" class="p-1.5 rounded-full bg-elevated text-muted">${sIcon('x', 'w-4 h-4')}</button>
+        <button onclick="simCloseSheet()" class="p-1.5 rounded-full bg-white/[0.06] text-muted">${sIcon('x', 'w-4 h-4')}</button>
       </div>
-      <div class="relative w-full aspect-[4/3] rounded-xl overflow-hidden bg-black border border-hairline flex items-center justify-center">
+      <div class="relative w-full aspect-[4/3] rounded-2xl overflow-hidden bg-black border border-hairline flex items-center justify-center">
         <video id="sim-qr-video" autoplay playsinline muted class="w-full h-full object-cover"></video>
         <div id="sim-qr-fallback" class="hidden absolute inset-0 flex flex-col items-center justify-center p-4 text-center bg-obsidian">
           <span class="text-muted mb-1.5">${sIcon('camera', 'w-7 h-7')}</span>
-          <p class="text-[11px] font-bold text-chalk">Mode Simulasi Viewfinder</p>
-          <p class="text-[10px] text-muted mt-0.5">Klik tombol simulasi di bawah untuk uji check-in QR.</p>
+          <p class="text-xs font-medium text-chalk">Kamera tidak aktif</p>
+          <p class="text-[11px] text-muted mt-0.5">Gunakan tombol di bawah untuk mencoba check-in QR.</p>
         </div>
         <div class="pointer-events-none absolute inset-0 flex items-center justify-center">
-          <div class="w-40 h-40 border-2 sim-border rounded-xl relative shadow-[0_0_0_9999px_rgba(0,0,0,0.45)]">
+          <div class="w-40 h-40 border-2 sim-border rounded-2xl relative shadow-[0_0_0_9999px_rgba(0,0,0,0.45)]">
             <div class="absolute left-2 right-2 h-0.5 sim-bg animate-scan-line"></div>
           </div>
         </div>
       </div>
-      <button onclick="simCheckInBudi()" class="w-full py-3 rounded-xl sim-bg sim-on-accent text-xs font-extrabold uppercase tracking-wider flex items-center justify-center gap-1.5">
-        ${sIcon('scan', 'w-4 h-4')} Simulasi Scan QR Budi Santoso
+      <button onclick="simCheckInBudi()" class="w-full py-3 rounded-xl sim-bg sim-on-accent text-xs font-semibold flex items-center justify-center gap-1.5">
+        ${sIcon('scan', 'w-4 h-4')} Simulasi Scan QR · Budi Santoso
       </button>
     </div>
   `);
@@ -683,9 +726,9 @@ function simCheckInBudi() {
   if (!me.startsAt) {
     me.startsAt = getOffsetDate(0);
     me.endsAt = getOffsetDate(30);
-    extra = ' Masa aktif 30 hari dimulai hari ini.';
+    extra = ' Masa aktif 30 hari dimulai.';
   }
-  addAuditLog(`Scan QR Check-in ${me.name} — Kelas ${cls.title}`);
+  addAuditLog(`Check-in QR ${me.name} · ${cls.title}`);
   saveSimState();
   renderAllSim();
   simToast(`Hadir: ${me.name} (${cls.title}).${extra}`, 'success');
@@ -707,11 +750,11 @@ function simApproveTx(txId) {
     mem.startsAt = null;
     mem.endsAt = null;
   }
-  addAuditLog(`Menyetujui pembayaran ${tx.memberName} (${tx.planName} • ${fmtRp(tx.amount)})`);
+  addAuditLog(`Menyetujui pembayaran ${tx.memberName} (${tx.planName} · ${fmtRp(tx.amount)})`);
   saveSimState();
   simCloseSheet();
   renderAllSim();
-  simToast(`Lunas! Omzet Owner Des 2026 bertambah ${fmtRp(tx.amount)}.`, 'success');
+  simToast(`Pembayaran disetujui. Omzet Owner bertambah ${fmtRp(tx.amount)}.`, 'success');
 }
 
 function simRejectTx(txId) {
@@ -733,22 +776,22 @@ function openTxDetailSheet(txId, showAdminActions = false) {
     <div class="p-4 space-y-3.5 text-xs">
       <div class="flex items-center justify-between">
         <div>
-          <p class="font-mono-num text-[10px] uppercase tracking-widest sim-text font-bold">${escapeHtml(tx.invoice)}</p>
-          <h4 class="font-display text-2xl font-extrabold uppercase text-chalk">${escapeHtml(tx.memberName)}</h4>
+          <p class="font-mono-num text-[10px] text-muted">${escapeHtml(tx.invoice)}</p>
+          <h4 class="text-base font-bold text-chalk mt-0.5">${escapeHtml(tx.memberName)}</h4>
         </div>
-        <button onclick="simCloseSheet()" class="p-1.5 rounded-full bg-elevated text-muted">${sIcon('x', 'w-4 h-4')}</button>
+        <button onclick="simCloseSheet()" class="p-1.5 rounded-full bg-white/[0.06] text-muted">${sIcon('x', 'w-4 h-4')}</button>
       </div>
       ${tx.proofType === 'upload' && tx.proofUrl
         ? `<img src="${tx.proofUrl}" class="w-full rounded-xl max-h-60 object-contain bg-black" />`
         : renderMbcaCard(tx.amount, tx.memberName, tx.date)}
-      <div class="p-2.5 rounded-lg bg-elevated border border-hairline flex items-center justify-between text-[11px]">
-        <span class="text-muted">Status: <strong class="text-chalk">${escapeHtml(tx.status)}</strong></span>
-        <span class="text-muted">${tx.validatedBy ? 'Oleh: ' + escapeHtml(tx.validatedBy) : 'Menunggu Admin Gym'}</span>
+      <div class="p-3 rounded-xl bg-white/[0.04] border border-hairline flex items-center justify-between text-[11px]">
+        <span class="text-muted">Status: <span class="text-chalk font-semibold">${escapeHtml(tx.status)}</span></span>
+        <span class="text-muted">${tx.validatedBy ? 'Oleh ' + escapeHtml(tx.validatedBy) : 'Menunggu validasi'}</span>
       </div>
       ${showAdminActions && tx.status === 'Menunggu' ? `
         <div class="grid grid-cols-2 gap-2">
-          <button onclick="simRejectTx('${tx.id}')" class="py-2.5 rounded-xl bg-rose-500/15 text-rose-300 font-bold">Tolak</button>
-          <button onclick="simApproveTx('${tx.id}')" class="py-2.5 rounded-xl bg-emerald-500 text-obsidian font-extrabold">Setujui &amp; Lunas</button>
+          <button onclick="simRejectTx('${tx.id}')" class="py-2.5 rounded-xl bg-rose-500/15 text-rose-300 font-semibold">Tolak</button>
+          <button onclick="simApproveTx('${tx.id}')" class="py-2.5 rounded-xl bg-emerald-500 text-obsidian font-semibold">Setujui &amp; Lunas</button>
         </div>
       ` : ''}
     </div>
@@ -760,25 +803,25 @@ function openSimClassForm(clsId = null) {
   simOpenSheet(`
     <div class="p-4 text-xs">
       <div class="flex items-center justify-between mb-3">
-        <h4 class="font-display text-2xl font-extrabold uppercase text-chalk">${ex ? 'Edit Kelas' : 'Tambah Kelas'}</h4>
-        <button onclick="simCloseSheet()" class="p-1.5 rounded-full bg-elevated text-muted">${sIcon('x', 'w-4 h-4')}</button>
+        <h4 class="text-base font-bold text-chalk">${ex ? 'Ubah Kelas' : 'Tambah Kelas'}</h4>
+        <button onclick="simCloseSheet()" class="p-1.5 rounded-full bg-white/[0.06] text-muted">${sIcon('x', 'w-4 h-4')}</button>
       </div>
       <form onsubmit="saveSimClass(event, '${ex ? ex.id : ''}')" class="space-y-2.5">
-        <input id="sc-title" required value="${ex ? escapeAttr(ex.title) : ''}" placeholder="Nama Kelas (cth: Boxing, Muaythai)" class="w-full px-3 py-2.5 rounded-lg bg-elevated border border-hairline text-chalk" />
+        <input id="sc-title" required value="${ex ? escapeAttr(ex.title) : ''}" placeholder="Nama kelas (cth: Boxing, Muaythai)" class="w-full px-3 py-2.5 rounded-xl bg-white/[0.04] border border-hairline text-chalk" />
         <div class="grid grid-cols-3 gap-2">
-          <select id="sc-day" class="px-2 py-2.5 rounded-lg bg-elevated border border-hairline text-chalk">
+          <select id="sc-day" class="px-2 py-2.5 rounded-xl bg-white/[0.04] border border-hairline text-chalk">
             ${DAYS_SHORT.map((d, i) => `<option value="${i}" ${(ex ? ex.dayIndex : sim.adminSchedDay) === i ? 'selected' : ''}>${d}</option>`).join('')}
           </select>
-          <input id="sc-start" type="time" required value="${ex ? ex.startTime : '17:30'}" class="px-2 py-2.5 rounded-lg bg-elevated border border-hairline text-chalk" />
-          <input id="sc-end" type="time" required value="${ex ? ex.endTime : '19:00'}" class="px-2 py-2.5 rounded-lg bg-elevated border border-hairline text-chalk" />
+          <input id="sc-start" type="time" required value="${ex ? ex.startTime : '17:30'}" class="px-2 py-2.5 rounded-xl bg-white/[0.04] border border-hairline text-chalk" />
+          <input id="sc-end" type="time" required value="${ex ? ex.endTime : '19:00'}" class="px-2 py-2.5 rounded-xl bg-white/[0.04] border border-hairline text-chalk" />
         </div>
         <div class="grid grid-cols-2 gap-2">
-          <select id="sc-cat" class="px-2.5 py-2.5 rounded-lg bg-elevated border border-hairline text-chalk">
+          <select id="sc-cat" class="px-2.5 py-2.5 rounded-xl bg-white/[0.04] border border-hairline text-chalk">
             ${['Boxing','Muaythai','Kickboxing','Conditioning','Sparring','Grappling'].map(ct => `<option value="${ct}" ${ex && ex.category === ct ? 'selected' : ''}>${ct}</option>`).join('')}
           </select>
-          <input id="sc-coach" required value="${ex ? escapeAttr(ex.coach) : 'Coach Reza'}" class="px-3 py-2.5 rounded-lg bg-elevated border border-hairline text-chalk" />
+          <input id="sc-coach" required value="${ex ? escapeAttr(ex.coach) : 'Coach Reza'}" class="px-3 py-2.5 rounded-xl bg-white/[0.04] border border-hairline text-chalk" />
         </div>
-        <button type="submit" class="w-full py-3 rounded-xl sim-bg sim-on-accent font-extrabold uppercase tracking-wider">Simpan Kelas</button>
+        <button type="submit" class="w-full py-3 rounded-xl sim-bg sim-on-accent font-semibold">Simpan Kelas</button>
       </form>
     </div>
   `);
@@ -798,16 +841,16 @@ function saveSimClass(e, id) {
   if (id) {
     const c = sim.classes.find(x => x.id === id);
     if (c) Object.assign(c, data);
-    addAuditLog(`Mengubah jadwal kelas ${data.title} (${DAYS_SHORT[data.dayIndex]})`);
+    addAuditLog(`Mengubah jadwal ${data.title} (${DAYS_SHORT[data.dayIndex]})`);
   } else {
     sim.classes.push({ id: 'c_' + Date.now(), ...data, bookedMemberIds: [], attendedMemberIds: [] });
-    addAuditLog(`Menambah kelas baru ${data.title} (${DAYS_SHORT[data.dayIndex]} ${data.startTime})`);
+    addAuditLog(`Menambah kelas ${data.title} (${DAYS_SHORT[data.dayIndex]} ${data.startTime})`);
   }
   sim.adminSchedDay = data.dayIndex;
   saveSimState();
   simCloseSheet();
   renderAllSim();
-  simToast('Jadwal disimpan & sinkron ke Member.', 'success');
+  simToast('Jadwal tersimpan.', 'success');
 }
 
 function deleteSimClass(id) {
@@ -825,21 +868,21 @@ function openSimPlanForm(planId = null) {
   simOpenSheet(`
     <div class="p-4 text-xs">
       <div class="flex items-center justify-between mb-3">
-        <h4 class="font-display text-2xl font-extrabold uppercase text-chalk">${ex ? 'Edit Paket' : 'Tambah Paket'}</h4>
-        <button onclick="simCloseSheet()" class="p-1.5 rounded-full bg-elevated text-muted">${sIcon('x', 'w-4 h-4')}</button>
+        <h4 class="text-base font-bold text-chalk">${ex ? 'Ubah Paket' : 'Tambah Paket'}</h4>
+        <button onclick="simCloseSheet()" class="p-1.5 rounded-full bg-white/[0.06] text-muted">${sIcon('x', 'w-4 h-4')}</button>
       </div>
       <form onsubmit="saveSimPlan(event, '${ex ? ex.id : ''}')" class="space-y-2.5">
-        <input id="sp-name" required value="${ex ? escapeAttr(ex.name) : ''}" placeholder="Nama Paket" class="w-full px-3 py-2.5 rounded-lg bg-elevated border border-hairline text-chalk" />
+        <input id="sp-name" required value="${ex ? escapeAttr(ex.name) : ''}" placeholder="Nama Paket" class="w-full px-3 py-2.5 rounded-xl bg-white/[0.04] border border-hairline text-chalk" />
         <div class="grid grid-cols-2 gap-2">
-          <input id="sp-norm" type="number" required value="${ex ? ex.normalPrice : 400000}" placeholder="Harga Normal" class="px-3 py-2.5 rounded-lg bg-elevated border border-hairline text-chalk" />
-          <input id="sp-price" type="number" required value="${ex ? ex.price : 335000}" placeholder="Harga Promo" class="px-3 py-2.5 rounded-lg bg-elevated border border-hairline text-chalk" />
+          <input id="sp-norm" type="number" required value="${ex ? ex.normalPrice : 400000}" placeholder="Harga Normal" class="px-3 py-2.5 rounded-xl bg-white/[0.04] border border-hairline text-chalk" />
+          <input id="sp-price" type="number" required value="${ex ? ex.price : 335000}" placeholder="Harga Jual" class="px-3 py-2.5 rounded-xl bg-white/[0.04] border border-hairline text-chalk" />
         </div>
-        <label class="flex items-center justify-between p-2.5 rounded-lg bg-elevated border border-hairline">
-          <span>Unlimited (1x/hari)</span>
+        <label class="flex items-center justify-between p-3 rounded-xl bg-white/[0.04] border border-hairline">
+          <span>Unlimited (maks 1x/hari)</span>
           <input id="sp-unlim" type="checkbox" ${isU ? 'checked' : ''} />
         </label>
-        <input id="sp-cred" type="number" value="${ex && ex.credits ? ex.credits : 4}" placeholder="Jumlah Sesi" class="w-full px-3 py-2.5 rounded-lg bg-elevated border border-hairline text-chalk" />
-        <button type="submit" class="w-full py-3 rounded-xl sim-bg sim-on-accent font-extrabold uppercase tracking-wider">Simpan Paket</button>
+        <input id="sp-cred" type="number" value="${ex && ex.credits ? ex.credits : 4}" placeholder="Jumlah Sesi" class="w-full px-3 py-2.5 rounded-xl bg-white/[0.04] border border-hairline text-chalk" />
+        <button type="submit" class="w-full py-3 rounded-xl sim-bg sim-on-accent font-semibold">Simpan Paket</button>
       </form>
     </div>
   `);
@@ -859,15 +902,15 @@ function saveSimPlan(e, id) {
   if (id) {
     const p = sim.plans.find(x => x.id === id);
     if (p) Object.assign(p, data);
-    addAuditLog(`Mengubah harga paket ${data.name} (${fmtRp(data.price)})`);
+    addAuditLog(`Mengubah paket ${data.name} (${fmtRp(data.price)})`);
   } else {
     sim.plans.push({ id: 'p_' + Date.now(), ...data });
-    addAuditLog(`Menambah paket baru ${data.name} (${fmtRp(data.price)})`);
+    addAuditLog(`Menambah paket ${data.name} (${fmtRp(data.price)})`);
   }
   saveSimState();
   simCloseSheet();
   renderAllSim();
-  simToast('Paket diperbarui & sinkron ke Member.', 'success');
+  simToast('Paket diperbarui.', 'success');
 }
 
 function deleteSimPlan(id) {
@@ -887,10 +930,10 @@ function saveSimBranding(e) {
   sim.gym.monogram = nm.split(/\s+/).map(w => w[0]).join('').slice(0, 2).toUpperCase();
   const colorEl = document.getElementById('sb-color');
   if (colorEl && colorEl.value) sim.gym.color = colorEl.value;
-  addAuditLog(`Mengubah nama brand white-label menjadi ${nm}`);
+  addAuditLog(`Memperbarui branding menjadi ${nm}`);
   saveSimState();
   renderAllSim();
-  simToast('Branding white-label diperbarui.', 'success');
+  simToast('Tampilan brand diperbarui.', 'success');
 }
 
 // --- ROLE 3: OWNER EXPORT CSV ---
@@ -910,70 +953,120 @@ function exportOwnerCsv() {
   a.click();
   document.body.removeChild(a);
   URL.revokeObjectURL(url);
-  simToast(`File CSV ${sim.ownerMonth} berhasil diunduh.`, 'success');
+  simToast(`CSV ${sim.ownerMonth} diunduh.`, 'success');
 }
 
 // --- RENDERERS: ROLE 1 (MEMBER) ---
 function renderSimMemberScreen() {
   const me = getMe();
   if (sim.memberTab === 'beranda') {
-    const subLabel = sim.gym.ig || sim.gym.address || '';
+    const primaryMeta = sim.gym.ig || sim.gym.address || '';
+    const hoursMeta = sim.gym.hours || '';
+    const todayClasses = sim.classes
+      .filter(c => c.dayIndex === getTodayIdx())
+      .sort((a, b) => a.startTime.localeCompare(b.startTime));
+    const nextCls = todayClasses[0] || sim.classes[0];
+    const nextBooked = nextCls && nextCls.bookedMemberIds.includes(me.id);
+
     return `
-      <div class="relative h-36 w-full overflow-hidden">
-        <img src="${escapeAttr(sim.gym.hero)}" onerror="this.src='https://placehold.co/600x300/18181B/52525B?text=SASANA'" class="w-full h-full object-cover editorial-photo" />
-        <div class="absolute inset-0 bg-gradient-to-t from-obsidian via-obsidian/55 to-transparent"></div>
-        ${renderGymLogoBox()}
-        <div class="absolute bottom-3 left-3.5 right-3.5">
-          ${subLabel ? `<span class="block font-mono-num text-[9px] uppercase tracking-widest sim-text font-bold truncate">${escapeHtml(subLabel)}</span>` : ''}
-          <h3 class="font-display text-2xl font-extrabold uppercase text-chalk leading-none mt-0.5 truncate">${escapeHtml(sim.gym.name)}</h3>
+      <!-- Branded Studio Hero -->
+      <div class="relative h-44 w-full overflow-hidden">
+        <img src="${escapeAttr(sim.gym.hero)}" onerror="this.src='https://placehold.co/600x320/18181B/52525B?text=SASANA'" class="w-full h-full object-cover editorial-photo" />
+        <div class="absolute inset-0 bg-gradient-to-t from-obsidian via-obsidian/70 to-obsidian/20"></div>
+        <div class="absolute bottom-3.5 left-4 right-4 flex items-end gap-3">
+          ${renderGymAvatar()}
+          <div class="min-w-0 pb-0.5">
+            <h3 class="text-lg font-bold tracking-tight text-chalk leading-tight truncate">${escapeHtml(sim.gym.name)}</h3>
+            ${primaryMeta ? `<p class="text-[11px] text-zinc-300/90 mt-0.5 truncate">${escapeHtml(primaryMeta)}</p>` : ''}
+            ${hoursMeta ? `<p class="text-[10px] text-zinc-400 mt-0.5 truncate">${escapeHtml(hoursMeta)}</p>` : ''}
+          </div>
         </div>
       </div>
 
-      <div class="p-3.5 space-y-4">
-        <div class="p-3.5 rounded-xl bg-surface border border-hairline">
-          <div class="flex items-center justify-between">
+      <div class="px-4 pt-3 pb-4 space-y-5">
+        <!-- Digital Membership Pass -->
+        <div class="sim-pass-card rounded-2xl border border-white/[0.09] p-4 space-y-3.5 shadow-lg">
+          <div class="flex items-start justify-between gap-2">
             <div>
-              <p class="text-[10px] text-muted uppercase font-semibold">Member Aktif</p>
-              <p class="text-xs font-bold text-chalk">${escapeHtml(me.name)}</p>
+              <p class="text-[11px] text-muted">Kartu Member</p>
+              <p class="text-sm font-semibold text-chalk mt-0.5">${escapeHtml(me.name)}</p>
             </div>
-            <span class="px-2 py-0.5 rounded sim-soft sim-text font-mono-num text-[10px] font-bold">${escapeHtml(me.planName)}</span>
+            <span class="px-2.5 py-1 rounded-full sim-soft sim-text text-[10px] font-semibold">${escapeHtml(me.planName)}</span>
           </div>
-          <div class="mt-3 pt-2.5 border-t border-hairline flex items-end justify-between">
+
+          <div class="flex items-end justify-between pt-2.5 border-t border-white/[0.07]">
             <div>
-              <p class="text-[9px] text-muted uppercase">Sisa Sesi</p>
-              <p class="font-mono-num text-xl font-bold text-chalk leading-none mt-0.5">${me.credits === null ? 'UNLIMITED' : me.credits + ' Sesi'}</p>
+              <p class="text-[10px] text-muted">Sisa sesi</p>
+              <p class="font-mono-num text-2xl font-bold text-chalk leading-none mt-1">
+                ${me.credits === null ? 'Unlimited' : `${me.credits} <span class="text-xs font-sans font-normal text-muted">sesi</span>`}
+              </p>
             </div>
             <div class="text-right">
-              <p class="text-[9px] text-muted uppercase">Masa Aktif</p>
-              <p class="text-[10px] font-semibold sim-text mt-0.5">${me.startsAt ? 's/d ' + fmtDateId(me.endsAt) : 'Aktif sejak latihan pertama'}</p>
+              <p class="text-[10px] text-muted">Masa aktif</p>
+              <p class="text-[11px] font-medium text-zinc-200 mt-1">${me.startsAt ? 's/d ' + fmtDateId(me.endsAt) : 'Mulai saat check-in pertama'}</p>
             </div>
           </div>
-          <button onclick="openMemberQrModal()" class="mt-3 w-full py-2 rounded-lg bg-elevated hover:bg-white/10 border border-hairline text-[11px] font-bold text-chalk flex items-center justify-center gap-1.5 transition">
-            ${sIcon('qr', 'w-3.5 h-3.5 sim-text')} Tampilkan QR Check-in
+
+          <button onclick="openMemberQrModal()" class="w-full py-2.5 rounded-xl bg-white/[0.07] hover:bg-white/[0.11] border border-white/[0.08] text-xs font-medium text-chalk flex items-center justify-center gap-2 transition">
+            ${sIcon('qr', 'w-4 h-4 sim-text')}
+            <span>Tampilkan Kartu QR</span>
           </button>
         </div>
 
-        <div>
-          <div class="flex items-center justify-between mb-2">
-            <h4 class="font-display text-lg font-extrabold uppercase text-chalk">Paket Latihan</h4>
-            <span class="font-mono-num text-[9px] text-muted">QRIS / BCA</span>
-          </div>
+        <!-- Next Class Today -->
+        ${nextCls ? `
           <div class="space-y-2">
+            <div class="flex items-center justify-between">
+              <h4 class="text-[13px] font-semibold text-chalk">Kelas hari ini</h4>
+              <button onclick="simSwitchMemTab('jadwal')" class="text-[11px] font-medium sim-text flex items-center gap-0.5">
+                Semua jadwal ${sIcon('chevronRight', 'w-3 h-3')}
+              </button>
+            </div>
+            <div class="p-3.5 rounded-2xl bg-surface border border-hairline flex items-center justify-between gap-3">
+              <div class="flex items-center gap-3 min-w-0">
+                <div class="px-2.5 py-2 rounded-xl bg-white/[0.04] text-center shrink-0">
+                  <p class="font-mono-num text-xs font-semibold text-chalk leading-none">${nextCls.startTime}</p>
+                  <p class="text-[9px] text-muted mt-1">${escapeHtml(nextCls.duration || '90 mnt')}</p>
+                </div>
+                <div class="min-w-0">
+                  <p class="text-xs font-semibold text-chalk truncate">${escapeHtml(nextCls.title)}</p>
+                  <p class="text-[11px] text-muted truncate mt-0.5">${escapeHtml(nextCls.coach)} · ${nextCls.capacity - nextCls.bookedMemberIds.length} slot tersisa</p>
+                </div>
+              </div>
+              <button onclick="simToggleBook('${nextCls.id}')"
+                class="px-3.5 py-2 rounded-xl text-[11px] font-semibold shrink-0 transition ${nextBooked ? 'bg-white/[0.07] text-zinc-300' : 'sim-bg sim-on-accent'}">
+                ${nextBooked ? 'Terdaftar' : 'Book'}
+              </button>
+            </div>
+          </div>
+        ` : ''}
+
+        <!-- Packages -->
+        <div class="space-y-2">
+          <div class="flex items-center justify-between">
+            <h4 class="text-[13px] font-semibold text-chalk">Paket latihan</h4>
+            <span class="text-[10px] text-muted">QRIS &amp; Transfer</span>
+          </div>
+          <div class="divide-y divide-white/[0.06] rounded-2xl bg-surface border border-hairline overflow-hidden">
             ${sim.plans.filter(p => p.active !== false).map(p => {
               const d = discPct(p.normalPrice, p.price);
+              const sub = p.subtitle || (p.credits === null ? 'Maks 1 sesi/hari · 30 hari' : (p.credits === 1 ? '1x kunjungan' : `${p.credits} sesi · berlaku 30 hari`));
               return `
-                <div class="p-3 rounded-xl bg-surface border border-hairline flex items-center justify-between gap-2">
-                  <div>
+                <div class="px-3.5 py-3 flex items-center justify-between gap-3 hover:bg-white/[0.02] transition">
+                  <div class="min-w-0">
                     <div class="flex items-center gap-1.5">
-                      <span class="text-xs font-bold text-chalk">${escapeHtml(p.name)}</span>
-                      ${d > 0 ? `<span class="px-1.5 py-0.5 rounded sim-soft sim-text font-mono-num text-[9px] font-bold">-${d}%</span>` : ''}
+                      <span class="text-xs font-semibold text-chalk truncate">${escapeHtml(p.name)}</span>
+                      ${d > 0 ? `<span class="px-1.5 py-0.5 rounded-md sim-soft sim-text font-mono-num text-[9px] font-semibold">-${d}%</span>` : ''}
                     </div>
-                    <div class="flex items-baseline gap-1.5 mt-1">
-                      <span class="font-mono-num text-sm font-bold text-chalk">${fmtK(p.price)}</span>
-                      ${d > 0 ? `<span class="font-mono-num text-[10px] text-zinc-500 line-through">${fmtK(p.normalPrice)}</span>` : ''}
-                    </div>
+                    <p class="text-[10px] text-muted mt-0.5">${sub}</p>
                   </div>
-                  <button onclick="openSimCheckout('${p.id}')" class="px-3 py-1.5 rounded-lg sim-bg sim-on-accent text-[10px] font-extrabold uppercase">Beli Paket</button>
+                  <div class="flex items-center gap-2.5 shrink-0">
+                    <div class="text-right">
+                      <p class="font-mono-num text-xs font-semibold text-chalk">${fmtRp(p.price)}</p>
+                      ${d > 0 ? `<p class="font-mono-num text-[10px] text-zinc-500 line-through">${fmtK(p.normalPrice)}</p>` : ''}
+                    </div>
+                    <button onclick="openSimCheckout('${p.id}')" class="px-3 py-1.5 rounded-lg sim-bg sim-on-accent text-[11px] font-semibold">Pilih</button>
+                  </div>
                 </div>
               `;
             }).join('')}
@@ -988,39 +1081,41 @@ function renderSimMemberScreen() {
       .filter(c => c.dayIndex === sim.selectedDay && (sim.catFilter === 'Semua' || c.category === sim.catFilter))
       .sort((a, b) => a.startTime.localeCompare(b.startTime));
     return `
-      <div class="sticky top-0 z-10 bg-obsidian/95 backdrop-blur-md border-b border-hairline px-3.5 pt-3 pb-2.5 space-y-2">
+      <div class="sticky top-0 z-10 bg-obsidian/95 backdrop-blur-md border-b border-hairline px-4 pt-3.5 pb-3 space-y-2.5">
         <div class="flex items-center justify-between">
-          <h3 class="font-display text-xl font-extrabold uppercase text-chalk">Jadwal Kelas</h3>
-          <span class="font-mono-num text-[10px] sim-text font-bold">${me.credits === null ? 'Unlimited (1x/hr)' : me.credits + ' Sesi'}</span>
+          <h3 class="text-base font-bold text-chalk">Jadwal Kelas</h3>
+          <span class="font-mono-num text-[11px] sim-text font-medium">${me.credits === null ? 'Unlimited' : me.credits + ' sesi'}</span>
         </div>
-        <div class="flex gap-1 overflow-x-auto no-scrollbar">
+        <div class="grid grid-cols-6 gap-1">
           ${DAYS_SHORT.map((d, i) => `
             <button onclick="sim.selectedDay=${i};saveSimState();renderAllSim()"
-              class="flex-1 min-w-[44px] py-1.5 rounded-lg text-[10px] font-bold ${sim.selectedDay === i ? 'sim-bg sim-on-accent' : 'bg-surface text-muted border border-hairline'}">${d}</button>
+              class="py-1.5 rounded-xl text-[11px] font-semibold transition ${sim.selectedDay === i ? 'sim-bg sim-on-accent' : 'bg-surface text-muted border border-hairline'}">${d}</button>
           `).join('')}
         </div>
-        <div class="flex gap-1 overflow-x-auto no-scrollbar">
-          ${['Semua', 'Boxing', 'Muaythai', 'Kickboxing', 'Conditioning', 'Sparring', 'Grappling'].map(ct => `
+        <div class="flex gap-1.5 overflow-x-auto no-scrollbar">
+          ${['Semua', 'Muaythai', 'Boxing', 'Kickboxing', 'Conditioning', 'Sparring', 'Grappling'].map(ct => `
             <button onclick="sim.catFilter='${ct}';saveSimState();renderAllSim()"
-              class="px-2.5 py-1 rounded text-[10px] font-semibold shrink-0 ${sim.catFilter === ct ? 'bg-chalk text-obsidian' : 'bg-elevated text-muted'}">${ct}</button>
+              class="px-2.5 py-1 rounded-full text-[10px] font-medium shrink-0 transition ${sim.catFilter === ct ? 'bg-chalk text-obsidian' : 'bg-white/[0.05] text-muted'}">${ct}</button>
           `).join('')}
         </div>
       </div>
-      <div class="p-3.5 space-y-2">
-        ${list.length === 0 ? `<p class="text-[11px] text-muted text-center py-6">Tidak ada kelas ${escapeHtml(sim.catFilter)} di hari ${DAYS_FULL[sim.selectedDay]}.</p>` : list.map(c => {
+      <div class="p-4 space-y-2.5">
+        ${list.length === 0 ? `<p class="text-xs text-muted text-center py-8">Tidak ada kelas ${escapeHtml(sim.catFilter)} di hari ${DAYS_FULL[sim.selectedDay]}.</p>` : list.map(c => {
           const booked = c.bookedMemberIds.includes(me.id);
           return `
-            <div class="p-3 rounded-xl bg-surface border ${booked ? 'sim-border' : 'border-hairline'} flex items-center justify-between gap-2">
-              <div class="min-w-0">
-                <div class="flex items-center gap-1.5">
-                  <span class="font-mono-num text-[11px] font-bold sim-text">${c.startTime}–${c.endTime}</span>
-                  <span class="px-1.5 py-0.5 rounded bg-elevated text-[9px] font-semibold text-muted">${escapeHtml(c.category)}</span>
+            <div class="p-3.5 rounded-2xl bg-surface border ${booked ? 'sim-border-soft' : 'border-hairline'} flex items-center justify-between gap-3">
+              <div class="flex items-center gap-3 min-w-0">
+                <div class="px-2.5 py-2 rounded-xl bg-white/[0.04] text-center shrink-0">
+                  <p class="font-mono-num text-xs font-semibold text-chalk leading-none">${c.startTime}</p>
+                  <p class="font-mono-num text-[9px] text-muted mt-1">${c.endTime}</p>
                 </div>
-                <p class="text-xs font-bold text-chalk truncate mt-0.5">${escapeHtml(c.title)}</p>
-                <p class="text-[10px] text-muted">${escapeHtml(c.coach)} • ${c.bookedMemberIds.length}/${c.capacity} slot</p>
+                <div class="min-w-0">
+                  <p class="text-xs font-semibold text-chalk truncate">${escapeHtml(c.title)}</p>
+                  <p class="text-[11px] text-muted truncate mt-0.5">${escapeHtml(c.coach)} · ${c.bookedMemberIds.length}/${c.capacity} slot</p>
+                </div>
               </div>
               <button onclick="simToggleBook('${c.id}')"
-                class="px-3 py-1.5 rounded-lg text-[10px] font-extrabold uppercase shrink-0 ${booked ? 'bg-rose-500/15 text-rose-300 border border-rose-500/30' : 'sim-bg sim-on-accent'}">
+                class="px-3.5 py-1.5 rounded-xl text-[11px] font-semibold shrink-0 transition ${booked ? 'bg-rose-500/12 text-rose-300 border border-rose-500/25' : 'sim-bg sim-on-accent'}">
                 ${booked ? 'Batal' : 'Book'}
               </button>
             </div>
@@ -1033,21 +1128,21 @@ function renderSimMemberScreen() {
   // Jadwalku
   const myClasses = sim.classes.filter(c => c.bookedMemberIds.includes(me.id));
   return `
-    <div class="p-3.5 space-y-3.5">
+    <div class="p-4 space-y-4">
       <div class="flex items-center justify-between">
-        <h3 class="font-display text-xl font-extrabold uppercase text-chalk">Jadwalku</h3>
-        <button onclick="openMemberQrModal()" class="px-2.5 py-1 rounded-lg sim-soft sim-text text-[10px] font-bold flex items-center gap-1">${sIcon('qr', 'w-3 h-3')} QR Saya</button>
+        <h3 class="text-base font-bold text-chalk">Jadwalku</h3>
+        <button onclick="openMemberQrModal()" class="px-3 py-1.5 rounded-xl sim-soft sim-text text-[11px] font-semibold flex items-center gap-1.5">${sIcon('qr', 'w-3.5 h-3.5')} Kartu QR</button>
       </div>
-      <div class="space-y-2">
-        ${myClasses.length === 0 ? `<p class="text-[11px] text-muted text-center py-6">Belum ada kelas yang di-booking.</p>` : myClasses.map(c => `
-          <div class="p-3 rounded-xl bg-surface border border-hairline flex items-center justify-between">
+      <div class="space-y-2.5">
+        ${myClasses.length === 0 ? `<div class="p-8 rounded-2xl bg-surface border border-hairline text-center"><p class="text-xs text-muted">Belum ada kelas yang dipesan.</p><button onclick="simSwitchMemTab('jadwal')" class="mt-3 px-4 py-2 rounded-xl sim-bg sim-on-accent text-xs font-semibold">Lihat Jadwal</button></div>` : myClasses.map(c => `
+          <div class="p-3.5 rounded-2xl bg-surface border border-hairline flex items-center justify-between gap-3">
             <div>
-              <span class="font-mono-num text-[10px] sim-text font-bold">${DAYS_FULL[c.dayIndex]} • ${c.startTime}</span>
-              <p class="text-xs font-bold text-chalk mt-0.5">${escapeHtml(c.title)}</p>
-              <p class="text-[10px] text-muted">${escapeHtml(c.coach)}</p>
+              <p class="font-mono-num text-[11px] sim-text font-medium">${DAYS_FULL[c.dayIndex]} · ${c.startTime}</p>
+              <p class="text-xs font-semibold text-chalk mt-0.5">${escapeHtml(c.title)}</p>
+              <p class="text-[11px] text-muted mt-0.5">${escapeHtml(c.coach)}</p>
             </div>
-            <span class="font-mono-num text-[10px] font-bold px-2 py-0.5 rounded ${c.attendedMemberIds.includes(me.id) ? 'bg-emerald-500/15 text-emerald-400' : 'bg-elevated text-muted'}">
-              ${c.attendedMemberIds.includes(me.id) ? 'HADIR' : 'BOOKED'}
+            <span class="text-[10px] font-semibold px-2.5 py-1 rounded-full ${c.attendedMemberIds.includes(me.id) ? 'bg-emerald-500/15 text-emerald-400' : 'bg-white/[0.06] text-zinc-300'}">
+              ${c.attendedMemberIds.includes(me.id) ? 'Hadir' : 'Terdaftar'}
             </span>
           </div>
         `).join('')}
@@ -1062,33 +1157,62 @@ function renderSimAdminScreen() {
   if (sim.adminTab === 'hari_ini') {
     const today = getTodayIdx();
     const list = sim.classes.filter(c => c.dayIndex === today).sort((a, b) => a.startTime.localeCompare(b.startTime));
+    const totalBooked = list.reduce((s, c) => s + c.bookedMemberIds.length, 0);
+    const totalAttended = list.reduce((s, c) => s + c.attendedMemberIds.length, 0);
+
     return `
-      <div class="p-3.5 space-y-3">
+      <div class="p-4 space-y-4">
         <div class="flex items-center justify-between gap-2">
           <div class="min-w-0">
-            <p class="font-mono-num text-[9px] uppercase tracking-widest sim-text font-bold">Operasional Admin Gym</p>
-            <h3 class="font-display text-xl font-extrabold uppercase text-chalk truncate">${escapeHtml(sim.gym.name)}</h3>
+            <p class="text-[11px] text-muted">Meja Depan · ${DAYS_FULL[today]}</p>
+            <h3 class="text-base font-bold text-chalk truncate mt-0.5">${escapeHtml(sim.gym.name)}</h3>
           </div>
-          <span class="px-2 py-1 rounded bg-surface border border-hairline font-mono-num text-[10px] text-chalk shrink-0">${DAYS_FULL[today]}</span>
+          ${pending.length > 0 ? `<button onclick="sim.adminTab='member';sim.adminMemberSub='approvals';saveSimState();renderAllSim()" class="px-2.5 py-1 rounded-full sim-soft sim-text text-[10px] font-semibold shrink-0">${pending.length} perlu validasi</button>` : ''}
         </div>
-        <button onclick="openSimQrScanner()" class="w-full py-3 rounded-xl sim-bg sim-on-accent text-xs font-extrabold uppercase tracking-wider flex items-center justify-center gap-1.5">
-          ${sIcon('scan', 'w-4 h-4')} Scan QR Check-in
+
+        <div class="grid grid-cols-3 gap-2">
+          <div class="p-3 rounded-2xl bg-surface border border-hairline">
+            <p class="text-[10px] text-muted">Booking</p>
+            <p class="font-mono-num text-lg font-bold text-chalk mt-0.5">${totalBooked}</p>
+          </div>
+          <div class="p-3 rounded-2xl bg-surface border border-hairline">
+            <p class="text-[10px] text-muted">Hadir</p>
+            <p class="font-mono-num text-lg font-bold text-emerald-400 mt-0.5">${totalAttended}</p>
+          </div>
+          <button onclick="sim.adminTab='member';sim.adminMemberSub='approvals';saveSimState();renderAllSim()" class="p-3 rounded-2xl bg-surface border ${pending.length > 0 ? 'sim-border-soft' : 'border-hairline'} text-left">
+            <p class="text-[10px] text-muted">Validasi</p>
+            <p class="font-mono-num text-lg font-bold ${pending.length > 0 ? 'sim-text' : 'text-chalk'} mt-0.5">${pending.length}</p>
+          </button>
+        </div>
+
+        <button onclick="openSimQrScanner()" class="w-full py-3 rounded-2xl sim-bg sim-on-accent text-xs font-semibold flex items-center justify-center gap-2 shadow-md">
+          ${sIcon('scan', 'w-4 h-4')}
+          <span>Scan QR Check-in</span>
         </button>
-        <div class="space-y-2">
-          <p class="font-mono-num text-[10px] uppercase text-muted">Kelas Hari Ini (${list.length})</p>
-          ${list.map(c => `
-            <div class="p-3 rounded-xl bg-surface border border-hairline flex items-center justify-between">
-              <div>
-                <span class="font-mono-num text-[10px] font-bold sim-text">${c.startTime}–${c.endTime}</span>
-                <p class="text-xs font-bold text-chalk">${escapeHtml(c.title)}</p>
-                <p class="text-[10px] text-muted">${escapeHtml(c.coach)}</p>
+
+        <div class="space-y-2.5">
+          <p class="text-xs font-semibold text-chalk">Kelas hari ini (${list.length})</p>
+          ${list.map(c => {
+            const pct = Math.min(100, Math.round((c.bookedMemberIds.length / c.capacity) * 100));
+            return `
+              <div class="p-3.5 rounded-2xl bg-surface border border-hairline space-y-2">
+                <div class="flex items-center justify-between gap-2">
+                  <div class="min-w-0">
+                    <p class="font-mono-num text-[11px] sim-text font-medium">${c.startTime}–${c.endTime}</p>
+                    <p class="text-xs font-semibold text-chalk truncate mt-0.5">${escapeHtml(c.title)}</p>
+                    <p class="text-[11px] text-muted">${escapeHtml(c.coach)}</p>
+                  </div>
+                  <div class="text-right font-mono-num shrink-0">
+                    <p class="text-xs font-semibold text-chalk">${c.bookedMemberIds.length}/${c.capacity}</p>
+                    <p class="text-[10px] text-emerald-400 mt-0.5">${c.attendedMemberIds.length} hadir</p>
+                  </div>
+                </div>
+                <div class="w-full h-1 rounded-full bg-white/[0.06] overflow-hidden">
+                  <div class="h-full rounded-full sim-bg" style="width:${pct}%"></div>
+                </div>
               </div>
-              <div class="text-right font-mono-num">
-                <p class="text-xs font-bold text-chalk">${c.bookedMemberIds.length}/${c.capacity}</p>
-                <p class="text-[10px] text-emerald-400">${c.attendedMemberIds.length} Hadir</p>
-              </div>
-            </div>
-          `).join('')}
+            `;
+          }).join('')}
         </div>
       </div>
     `;
@@ -1097,27 +1221,28 @@ function renderSimAdminScreen() {
   if (sim.adminTab === 'jadwal') {
     const list = sim.classes.filter(c => c.dayIndex === sim.adminSchedDay).sort((a, b) => a.startTime.localeCompare(b.startTime));
     return `
-      <div class="p-3.5 space-y-3">
+      <div class="p-4 space-y-3.5">
         <div class="flex items-center justify-between">
-          <h3 class="font-display text-xl font-extrabold uppercase text-chalk">Kelola Jadwal</h3>
-          <button onclick="openSimClassForm()" class="px-2.5 py-1.5 rounded-lg sim-bg sim-on-accent text-[10px] font-extrabold flex items-center gap-1">${sIcon('plus', 'w-3 h-3')} Kelas</button>
+          <h3 class="text-base font-bold text-chalk">Kelola Jadwal</h3>
+          <button onclick="openSimClassForm()" class="px-3 py-1.5 rounded-xl sim-bg sim-on-accent text-[11px] font-semibold flex items-center gap-1">${sIcon('plus', 'w-3.5 h-3.5')} Kelas</button>
         </div>
-        <div class="flex gap-1 overflow-x-auto no-scrollbar">
+        <div class="grid grid-cols-6 gap-1">
           ${DAYS_SHORT.map((d, i) => `
             <button onclick="sim.adminSchedDay=${i};saveSimState();renderAllSim()"
-              class="flex-1 py-1.5 rounded-lg text-[10px] font-bold ${sim.adminSchedDay === i ? 'bg-chalk text-obsidian' : 'bg-surface text-muted border border-hairline'}">${d}</button>
+              class="py-1.5 rounded-xl text-[11px] font-semibold ${sim.adminSchedDay === i ? 'bg-chalk text-obsidian' : 'bg-surface text-muted border border-hairline'}">${d}</button>
           `).join('')}
         </div>
         <div class="space-y-2">
           ${list.map(c => `
-            <div class="p-2.5 rounded-xl bg-surface border border-hairline flex items-center justify-between gap-2">
+            <div class="p-3 rounded-2xl bg-surface border border-hairline flex items-center justify-between gap-2">
               <div class="min-w-0">
-                <p class="font-mono-num text-[10px] sim-text font-bold">${c.startTime}–${c.endTime} • ${escapeHtml(c.category)}</p>
-                <p class="text-xs font-bold text-chalk truncate">${escapeHtml(c.title)}</p>
+                <p class="font-mono-num text-[11px] sim-text font-medium">${c.startTime}–${c.endTime} · ${escapeHtml(c.category)}</p>
+                <p class="text-xs font-semibold text-chalk truncate mt-0.5">${escapeHtml(c.title)}</p>
+                <p class="text-[10px] text-muted">${escapeHtml(c.coach)}</p>
               </div>
-              <div class="flex gap-1 shrink-0">
-                <button onclick="openSimClassForm('${c.id}')" class="p-1.5 rounded bg-elevated text-muted hover:text-chalk">${sIcon('edit', 'w-3.5 h-3.5')}</button>
-                <button onclick="deleteSimClass('${c.id}')" class="p-1.5 rounded bg-elevated text-muted hover:text-rose-400">${sIcon('trash', 'w-3.5 h-3.5')}</button>
+              <div class="flex gap-1.5 shrink-0">
+                <button onclick="openSimClassForm('${c.id}')" class="p-2 rounded-xl bg-white/[0.05] text-muted hover:text-chalk">${sIcon('edit', 'w-3.5 h-3.5')}</button>
+                <button onclick="deleteSimClass('${c.id}')" class="p-2 rounded-xl bg-white/[0.05] text-muted hover:text-rose-400">${sIcon('trash', 'w-3.5 h-3.5')}</button>
               </div>
             </div>
           `).join('')}
@@ -1128,21 +1253,21 @@ function renderSimAdminScreen() {
 
   if (sim.adminTab === 'paket') {
     return `
-      <div class="p-3.5 space-y-3">
+      <div class="p-4 space-y-3.5">
         <div class="flex items-center justify-between">
-          <h3 class="font-display text-xl font-extrabold uppercase text-chalk">Kelola Paket</h3>
-          <button onclick="openSimPlanForm()" class="px-2.5 py-1.5 rounded-lg sim-bg sim-on-accent text-[10px] font-extrabold flex items-center gap-1">${sIcon('plus', 'w-3 h-3')} Paket</button>
+          <h3 class="text-base font-bold text-chalk">Kelola Paket</h3>
+          <button onclick="openSimPlanForm()" class="px-3 py-1.5 rounded-xl sim-bg sim-on-accent text-[11px] font-semibold flex items-center gap-1">${sIcon('plus', 'w-3.5 h-3.5')} Paket</button>
         </div>
         <div class="space-y-2">
           ${sim.plans.map(p => `
-            <div class="p-3 rounded-xl bg-surface border border-hairline flex items-center justify-between gap-2">
+            <div class="p-3.5 rounded-2xl bg-surface border border-hairline flex items-center justify-between gap-2">
               <div>
-                <p class="text-xs font-bold text-chalk">${escapeHtml(p.name)}</p>
-                <p class="font-mono-num text-[11px] sim-text font-bold">${fmtRp(p.price)}</p>
+                <p class="text-xs font-semibold text-chalk">${escapeHtml(p.name)}</p>
+                <p class="font-mono-num text-xs sim-text font-medium mt-0.5">${fmtRp(p.price)}</p>
               </div>
-              <div class="flex gap-1">
-                <button onclick="openSimPlanForm('${p.id}')" class="p-1.5 rounded bg-elevated text-muted hover:text-chalk">${sIcon('edit', 'w-3.5 h-3.5')}</button>
-                <button onclick="deleteSimPlan('${p.id}')" class="p-1.5 rounded bg-elevated text-muted hover:text-rose-400">${sIcon('trash', 'w-3.5 h-3.5')}</button>
+              <div class="flex gap-1.5">
+                <button onclick="openSimPlanForm('${p.id}')" class="p-2 rounded-xl bg-white/[0.05] text-muted hover:text-chalk">${sIcon('edit', 'w-3.5 h-3.5')}</button>
+                <button onclick="deleteSimPlan('${p.id}')" class="p-2 rounded-xl bg-white/[0.05] text-muted hover:text-rose-400">${sIcon('trash', 'w-3.5 h-3.5')}</button>
               </div>
             </div>
           `).join('')}
@@ -1154,36 +1279,38 @@ function renderSimAdminScreen() {
   if (sim.adminTab === 'member') {
     const isApp = sim.adminMemberSub === 'approvals';
     return `
-      <div class="p-3.5 space-y-3">
-        <h3 class="font-display text-xl font-extrabold uppercase text-chalk">Member &amp; Validasi</h3>
-        <div class="flex bg-surface p-1 rounded-lg border border-hairline text-[11px] font-bold">
-          <button onclick="sim.adminMemberSub='approvals';saveSimState();renderAllSim()" class="flex-1 py-1.5 rounded ${isApp ? 'bg-chalk text-obsidian' : 'text-muted'}">Persetujuan (${pending.length})</button>
-          <button onclick="sim.adminMemberSub='list';saveSimState();renderAllSim()" class="flex-1 py-1.5 rounded ${!isApp ? 'bg-chalk text-obsidian' : 'text-muted'}">Member (${sim.members.length})</button>
+      <div class="p-4 space-y-3.5">
+        <h3 class="text-base font-bold text-chalk">Member &amp; Validasi</h3>
+        <div class="flex bg-surface p-1 rounded-xl border border-hairline text-[11px] font-semibold">
+          <button onclick="sim.adminMemberSub='approvals';saveSimState();renderAllSim()" class="flex-1 py-1.5 rounded-lg ${isApp ? 'bg-chalk text-obsidian' : 'text-muted'}">Persetujuan (${pending.length})</button>
+          <button onclick="sim.adminMemberSub='list';saveSimState();renderAllSim()" class="flex-1 py-1.5 rounded-lg ${!isApp ? 'bg-chalk text-obsidian' : 'text-muted'}">Member (${sim.members.length})</button>
         </div>
         ${isApp ? (
-          pending.length === 0 ? `<p class="text-[11px] text-muted text-center py-6">Tidak ada bukti menunggu validasi.</p>` : pending.map(tx => `
-            <div class="p-3 rounded-xl bg-surface border sim-border-soft space-y-2.5">
-              <div>
-                <p class="text-xs font-bold text-chalk">${escapeHtml(tx.memberName)}</p>
-                <p class="font-mono-num text-[11px] sim-text font-bold">${escapeHtml(tx.planName)} • ${fmtRp(tx.amount)}</p>
-                <p class="text-[10px] text-muted">${escapeHtml(tx.invoice)} • ${escapeHtml(tx.date)}</p>
+          pending.length === 0 ? `<p class="text-xs text-muted text-center py-8">Semua bukti pembayaran sudah divalidasi.</p>` : pending.map(tx => `
+            <div class="p-3.5 rounded-2xl bg-surface border sim-border-soft space-y-3">
+              <div class="flex items-start justify-between gap-2">
+                <div>
+                  <p class="text-xs font-semibold text-chalk">${escapeHtml(tx.memberName)}</p>
+                  <p class="font-mono-num text-xs sim-text font-semibold mt-0.5">${escapeHtml(tx.planName)} · ${fmtRp(tx.amount)}</p>
+                  <p class="text-[10px] text-muted mt-0.5">${escapeHtml(tx.invoice)} · ${escapeHtml(tx.date)}</p>
+                </div>
               </div>
-              <button onclick="openTxDetailSheet('${tx.id}', true)" class="w-full py-2 rounded-lg bg-elevated border border-hairline text-[10px] font-bold text-chalk flex items-center justify-center gap-1.5">
-                ${sIcon('image', 'w-3.5 h-3.5 sim-text')} Lihat Bukti m-BCA
+              <button onclick="openTxDetailSheet('${tx.id}', true)" class="w-full py-2 rounded-xl bg-white/[0.05] border border-hairline text-[11px] font-medium text-chalk flex items-center justify-center gap-1.5">
+                ${sIcon('image', 'w-3.5 h-3.5 sim-text')} Lihat Bukti Transfer
               </button>
-              <div class="grid grid-cols-2 gap-1.5 text-[10px]">
-                <button onclick="simRejectTx('${tx.id}')" class="py-2 rounded-lg bg-rose-500/15 text-rose-300 font-bold">Tolak</button>
-                <button onclick="simApproveTx('${tx.id}')" class="py-2 rounded-lg bg-emerald-500 text-obsidian font-extrabold">Setujui</button>
+              <div class="grid grid-cols-2 gap-2 text-[11px]">
+                <button onclick="simRejectTx('${tx.id}')" class="py-2 rounded-xl bg-rose-500/12 text-rose-300 font-semibold">Tolak</button>
+                <button onclick="simApproveTx('${tx.id}')" class="py-2 rounded-xl bg-emerald-500 text-obsidian font-semibold">Setujui</button>
               </div>
             </div>
           `).join('')
         ) : sim.members.map(m => `
-          <div class="p-2.5 rounded-xl bg-surface border border-hairline flex items-center justify-between">
+          <div class="p-3 rounded-2xl bg-surface border border-hairline flex items-center justify-between">
             <div>
-              <p class="text-xs font-bold text-chalk">${escapeHtml(m.name)}</p>
-              <p class="text-[10px] text-muted">${escapeHtml(m.planName)} • ${m.credits === null ? 'Unlimited' : m.credits + ' sesi'}</p>
+              <p class="text-xs font-semibold text-chalk">${escapeHtml(m.name)}</p>
+              <p class="text-[11px] text-muted mt-0.5">${escapeHtml(m.planName)} · ${m.credits === null ? 'Unlimited' : m.credits + ' sesi'}</p>
             </div>
-            <span class="font-mono-num text-[9px] uppercase px-2 py-0.5 rounded ${m.status === 'active' ? 'bg-emerald-500/15 text-emerald-400' : 'bg-amber-500/15 text-amber-400'}">${escapeHtml(m.status)}</span>
+            <span class="text-[10px] font-medium px-2.5 py-0.5 rounded-full ${m.status === 'active' ? 'bg-emerald-500/15 text-emerald-400' : 'bg-amber-500/15 text-amber-400'}">${m.status === 'active' ? 'Aktif' : 'Menunggu'}</span>
           </div>
         `).join('')}
       </div>
@@ -1192,48 +1319,46 @@ function renderSimAdminScreen() {
 
   // Atur
   return `
-    <div class="p-3.5 space-y-3 text-xs">
-      <h3 class="font-display text-xl font-extrabold uppercase text-chalk">Pengaturan Brand</h3>
-      <form onsubmit="saveSimBranding(event)" class="p-3.5 rounded-xl bg-surface border border-hairline space-y-3">
+    <div class="p-4 space-y-3.5 text-xs">
+      <h3 class="text-base font-bold text-chalk">Pengaturan Brand</h3>
+      <form onsubmit="saveSimBranding(event)" class="p-4 rounded-2xl bg-surface border border-hairline space-y-3.5">
         <div>
-          <label class="block text-[10px] text-muted mb-1">Nama Sasana / Gym</label>
-          <input id="sb-name" value="${escapeAttr(sim.gym.name)}" required class="w-full px-3 py-2 rounded-lg bg-elevated border border-hairline text-chalk" />
+          <label class="block text-[11px] text-muted mb-1.5">Nama Sasana / Gym</label>
+          <input id="sb-name" value="${escapeAttr(sim.gym.name)}" required class="w-full px-3 py-2.5 rounded-xl bg-white/[0.04] border border-hairline text-chalk" />
         </div>
         <div>
-          <label class="block text-[10px] text-muted mb-1.5">Warna Aksen</label>
+          <label class="block text-[11px] text-muted mb-1.5">Warna Aksen</label>
           <div class="grid grid-cols-4 gap-1.5">
             ${BRAND_PRESETS.map(p => `
               <button type="button" onclick="sim.gym.color='${p.color}';saveSimState();renderAllSim()"
-                class="py-2 rounded-lg border flex justify-center ${sim.gym.color.toLowerCase() === p.color.toLowerCase() ? 'border-chalk bg-elevated' : 'border-hairline'}">
+                class="py-2 rounded-xl border flex justify-center ${sim.gym.color.toLowerCase() === p.color.toLowerCase() ? 'border-chalk bg-white/[0.06]' : 'border-hairline'}">
                 <span class="w-4 h-4 rounded-full" style="background:${p.color}"></span>
               </button>
             `).join('')}
           </div>
-          <div class="mt-2 flex items-center justify-between gap-2 px-2.5 py-1.5 rounded-lg bg-elevated border border-hairline">
-            <span class="text-[10px] text-muted">Warna khusus</span>
+          <div class="mt-2 flex items-center justify-between gap-2 px-3 py-2 rounded-xl bg-white/[0.04] border border-hairline">
+            <span class="text-[11px] text-muted">Warna kustom</span>
             <div class="flex items-center gap-2">
               <span class="font-mono-num text-[10px] text-chalk uppercase">${escapeHtml(sim.gym.color)}</span>
               <input id="sb-color" type="color" value="${escapeAttr(sim.gym.color)}" oninput="sim.gym.color=this.value;applySimBranding()" class="w-6 h-5 bg-transparent border-0 cursor-pointer" />
             </div>
           </div>
         </div>
-        <button type="submit" class="w-full py-2.5 rounded-lg sim-bg sim-on-accent font-extrabold uppercase tracking-wider">Simpan Branding</button>
+        <button type="submit" class="w-full py-2.5 rounded-xl sim-bg sim-on-accent font-semibold">Simpan Tampilan</button>
       </form>
     </div>
   `;
 }
 
-// --- RENDERERS: ROLE 3 (OWNER — EXECUTIVE BI & FINANCIAL REPORTING) ---
+// --- RENDERERS: ROLE 3 (OWNER — BUSINESS OVERVIEW) ---
 function getOwnerMetrics() {
   const desLunas = sim.transactions.filter(t => t.month === '2026-12' && t.status === 'Lunas');
-  const initialDesSeedSum = 699000 + 850000 + 565000 + 565000; // 2,679,000
+  const initialDesSeedSum = 699000 + 850000 + 565000 + 565000;
   const currentDesSum = desLunas.reduce((s, t) => s + t.amount, 0);
   const liveDelta = Math.max(0, currentDesSum - initialDesSeedSum);
 
   const history = sim.monthlyHistory.map(m => {
-    if (m.key === '2026-12') {
-      return { ...m, revenue: m.baseRevenue + liveDelta };
-    }
+    if (m.key === '2026-12') return { ...m, revenue: m.baseRevenue + liveDelta };
     return { ...m, revenue: m.baseRevenue };
   });
 
@@ -1263,7 +1388,7 @@ function renderOwnerComboChart(history) {
     const isSel = i === sim.ownerSelectedBarIdx;
     return `
       <g class="cursor-pointer" onclick="sim.ownerSelectedBarIdx=${i};saveSimState();renderAllSim()">
-        <rect x="${x}" y="${y}" width="${barW}" height="${bh}" rx="4" fill="${isSel ? sim.gym.color : '#27272A'}" />
+        <rect x="${x}" y="${y}" width="${barW}" height="${bh}" rx="6" fill="${isSel ? sim.gym.color : '#27272A'}" />
         <text x="${x + barW / 2}" y="${H - 6}" text-anchor="middle" fill="${isSel ? '#FAFAFA' : '#71717A'}" font-size="9" font-family="JetBrains Mono">${h.label}</text>
       </g>
     `;
@@ -1283,13 +1408,13 @@ function renderOwnerComboChart(history) {
   }).join('');
 
   return `
-    <div class="p-3.5 rounded-xl bg-surface border border-hairline space-y-2">
+    <div class="p-4 rounded-2xl bg-surface border border-hairline space-y-2.5">
       <div class="flex items-start justify-between gap-2">
         <div>
-          <p class="font-mono-num text-[9px] uppercase tracking-wider text-muted">Tren Omzet &amp; Member (6 Bln)</p>
-          <p class="font-mono-num text-sm font-bold text-chalk mt-0.5">${selected.label} 2026: <span class="sim-text">${fmtJt(selected.revenue)}</span></p>
+          <p class="text-[11px] text-muted">Tren omzet &amp; member</p>
+          <p class="font-mono-num text-sm font-bold text-chalk mt-0.5">${selected.label} 2026 · <span class="sim-text">${fmtJt(selected.revenue)}</span></p>
         </div>
-        <span class="font-mono-num text-[10px] px-2 py-0.5 rounded bg-elevated text-chalk">${selected.members} Member</span>
+        <span class="font-mono-num text-[10px] px-2 py-0.5 rounded-full bg-white/[0.06] text-chalk">${selected.members} member</span>
       </div>
       <svg viewBox="0 0 ${W} ${H}" class="w-full h-auto overflow-visible">
         <line x1="${padL}" y1="${padT + plotH}" x2="${W - padR}" y2="${padT + plotH}" stroke="#27272A" stroke-width="1" />
@@ -1313,28 +1438,28 @@ function renderOwnerDonutChart(totalRev) {
   let offset = 0;
   const circles = slices.map(s => {
     const dash = (s.pct / 100) * circ;
-    const el = `<circle cx="${cx}" cy="${cy}" r="${r}" fill="none" stroke="${s.color}" stroke-width="12" stroke-dasharray="${dash} ${circ - dash}" stroke-dashoffset="${-offset}" transform="rotate(-90 ${cx} ${cy})" />`;
+    const el = `<circle cx="${cx}" cy="${cy}" r="${r}" fill="none" stroke="${s.color}" stroke-width="11" stroke-dasharray="${dash} ${circ - dash}" stroke-dashoffset="${-offset}" transform="rotate(-90 ${cx} ${cy})" />`;
     offset += dash;
     return el;
   }).join('');
 
   return `
-    <div class="p-3.5 rounded-xl bg-surface border border-hairline">
-      <p class="font-mono-num text-[9px] uppercase tracking-wider text-muted mb-2.5">Komposisi Omzet per Paket</p>
-      <div class="flex items-center gap-3.5">
+    <div class="p-4 rounded-2xl bg-surface border border-hairline">
+      <p class="text-[11px] text-muted mb-3">Komposisi omzet per paket</p>
+      <div class="flex items-center gap-4">
         <svg viewBox="0 0 88 88" class="w-24 h-24 shrink-0">
           ${circles}
-          <text x="44" y="42" text-anchor="middle" fill="#A1A1AA" font-size="7" font-family="JetBrains Mono">TOTAL</text>
-          <text x="44" y="52" text-anchor="middle" fill="#FAFAFA" font-size="9" font-weight="bold" font-family="JetBrains Mono">${(totalRev / 1000000).toFixed(1)}jt</text>
+          <text x="44" y="42" text-anchor="middle" fill="#A1A1AA" font-size="7" font-family="Plus Jakarta Sans">Total</text>
+          <text x="44" y="53" text-anchor="middle" fill="#FAFAFA" font-size="9.5" font-weight="bold" font-family="JetBrains Mono">${(totalRev / 1000000).toFixed(1)}jt</text>
         </svg>
-        <div class="flex-1 space-y-1.5 text-[10px]">
+        <div class="flex-1 space-y-1.5 text-[11px]">
           ${slices.map(s => `
             <div class="flex items-center justify-between gap-2">
-              <div class="flex items-center gap-1.5 min-w-0">
-                <span class="w-2 h-2 rounded-sm shrink-0" style="background:${s.color}"></span>
+              <div class="flex items-center gap-2 min-w-0">
+                <span class="w-2 h-2 rounded-full shrink-0" style="background:${s.color}"></span>
                 <span class="text-zinc-300 truncate">${s.label}</span>
               </div>
-              <span class="font-mono-num font-bold text-chalk">${s.pct}%</span>
+              <span class="font-mono-num font-semibold text-chalk">${s.pct}%</span>
             </div>
           `).join('')}
         </div>
@@ -1349,41 +1474,40 @@ function renderSimOwnerScreen() {
 
   if (sim.ownerTab === 'ringkasan') {
     return `
-      <div class="p-3.5 space-y-3">
+      <div class="p-4 space-y-3.5">
         <div class="flex items-center justify-between gap-2">
           <div class="min-w-0">
-            <p class="font-mono-num text-[9px] uppercase tracking-widest sim-text font-bold">Executive Dashboard</p>
-            <h3 class="font-display text-xl font-extrabold uppercase text-chalk truncate">${escapeHtml(sim.gym.name)}</h3>
+            <p class="text-[11px] text-muted">Ringkasan Bisnis</p>
+            <h3 class="text-base font-bold text-chalk truncate mt-0.5">${escapeHtml(sim.gym.name)}</h3>
           </div>
           <select onchange="sim.ownerMonth=this.value;sim.ownerSelectedBarIdx=this.value==='2026-12'?5:(this.value==='2026-11'?4:3);saveSimState();renderAllSim()"
-            class="px-2.5 py-1.5 rounded-lg bg-surface border border-hairline font-mono-num text-[10px] font-bold text-chalk shrink-0">
+            class="px-2.5 py-1.5 rounded-xl bg-surface border border-hairline font-mono-num text-[11px] font-medium text-chalk shrink-0">
             <option value="2026-12" ${sim.ownerMonth === '2026-12' ? 'selected' : ''}>Des 2026</option>
             <option value="2026-11" ${sim.ownerMonth === '2026-11' ? 'selected' : ''}>Nov 2026</option>
             <option value="2026-10" ${sim.ownerMonth === '2026-10' ? 'selected' : ''}>Okt 2026</option>
           </select>
         </div>
 
-        <!-- 4 Executive KPI Cards -->
-        <div class="grid grid-cols-2 gap-2">
-          <div class="p-3 rounded-xl bg-surface border border-hairline">
-            <p class="text-[9px] uppercase text-muted font-semibold">Omzet Bulan Ini</p>
+        <div class="grid grid-cols-2 gap-2.5">
+          <div class="p-3.5 rounded-2xl bg-surface border border-hairline">
+            <p class="text-[10px] text-muted">Omzet bulan ini</p>
             <p class="font-mono-num text-base font-bold text-chalk mt-1">${fmtJt(currentMonthData.revenue)}</p>
-            <p class="font-mono-num text-[9px] text-emerald-400 font-bold mt-0.5">+${growthPct}% vs bln lalu</p>
+            <p class="font-mono-num text-[10px] text-emerald-400 font-medium mt-0.5">+${growthPct}% vs bln lalu</p>
           </div>
-          <div class="p-3 rounded-xl bg-surface border border-hairline">
-            <p class="text-[9px] uppercase text-muted font-semibold">Member Aktif</p>
-            <p class="font-mono-num text-base font-bold text-chalk mt-1">${currentMonthData.members} <span class="text-[10px] text-muted font-normal">org</span></p>
-            <p class="font-mono-num text-[9px] sim-text font-bold mt-0.5">Retensi ${currentMonthData.retention}%</p>
+          <div class="p-3.5 rounded-2xl bg-surface border border-hairline">
+            <p class="text-[10px] text-muted">Member aktif</p>
+            <p class="font-mono-num text-base font-bold text-chalk mt-1">${currentMonthData.members} <span class="text-[10px] font-sans text-muted font-normal">orang</span></p>
+            <p class="font-mono-num text-[10px] sim-text font-medium mt-0.5">Retensi ${currentMonthData.retention}%</p>
           </div>
-          <div class="p-3 rounded-xl bg-surface border border-hairline">
-            <p class="text-[9px] uppercase text-muted font-semibold">Okupansi Kelas</p>
+          <div class="p-3.5 rounded-2xl bg-surface border border-hairline">
+            <p class="text-[10px] text-muted">Okupansi kelas</p>
             <p class="font-mono-num text-base font-bold text-chalk mt-1">${currentMonthData.occupancy}%</p>
-            <p class="text-[9px] text-muted mt-0.5">Rata-rata 6 hari</p>
+            <p class="text-[10px] text-muted mt-0.5">Rata-rata 6 hari</p>
           </div>
-          <div class="p-3 rounded-xl bg-surface border ${pendingCount > 0 ? 'sim-border-soft' : 'border-hairline'}">
-            <p class="text-[9px] uppercase text-muted font-semibold">Pending Validasi</p>
-            <p class="font-mono-num text-base font-bold ${pendingCount > 0 ? 'sim-text' : 'text-chalk'} mt-1">${pendingCount} <span class="text-[10px] text-muted font-normal">tx</span></p>
-            <p class="text-[9px] text-muted mt-0.5">Antrean Admin Gym</p>
+          <div class="p-3.5 rounded-2xl bg-surface border ${pendingCount > 0 ? 'sim-border-soft' : 'border-hairline'}">
+            <p class="text-[10px] text-muted">Menunggu validasi</p>
+            <p class="font-mono-num text-base font-bold ${pendingCount > 0 ? 'sim-text' : 'text-chalk'} mt-1">${pendingCount} <span class="text-[10px] font-sans text-muted font-normal">transaksi</span></p>
+            <p class="text-[10px] text-muted mt-0.5">Antrean Admin</p>
           </div>
         </div>
 
@@ -1406,58 +1530,58 @@ function renderSimOwnerScreen() {
     const aov = lunasTxs.length ? Math.round(totalLunas / lunasTxs.length) : 0;
 
     return `
-      <div class="p-3.5 space-y-3">
+      <div class="p-4 space-y-3.5">
         <div class="flex items-center justify-between gap-2">
-          <h3 class="font-display text-xl font-extrabold uppercase text-chalk">Laporan Transaksi</h3>
-          <button onclick="exportOwnerCsv()" class="px-2.5 py-1.5 rounded-lg sim-bg sim-on-accent text-[10px] font-extrabold uppercase flex items-center gap-1">
-            ${sIcon('download', 'w-3 h-3')} Export CSV
+          <h3 class="text-base font-bold text-chalk">Transaksi</h3>
+          <button onclick="exportOwnerCsv()" class="px-3 py-1.5 rounded-xl sim-bg sim-on-accent text-[11px] font-semibold flex items-center gap-1.5">
+            ${sIcon('download', 'w-3.5 h-3.5')} Export CSV
           </button>
         </div>
 
-        <div class="grid grid-cols-3 gap-1.5 p-2.5 rounded-xl bg-surface border border-hairline text-center">
+        <div class="grid grid-cols-3 gap-1.5 p-3 rounded-2xl bg-surface border border-hairline text-center">
           <div>
-            <p class="text-[9px] text-muted uppercase">Lunas</p>
+            <p class="text-[10px] text-muted">Lunas</p>
             <p class="font-mono-num text-xs font-bold sim-text mt-0.5">${fmtK(totalLunas)}</p>
           </div>
           <div class="border-x border-hairline">
-            <p class="text-[9px] text-muted uppercase">Transaksi</p>
+            <p class="text-[10px] text-muted">Jumlah</p>
             <p class="font-mono-num text-xs font-bold text-chalk mt-0.5">${lunasTxs.length}</p>
           </div>
           <div>
-            <p class="text-[9px] text-muted uppercase">Rata-rata</p>
+            <p class="text-[10px] text-muted">Rata-rata</p>
             <p class="font-mono-num text-xs font-bold text-chalk mt-0.5">${fmtK(aov)}</p>
           </div>
         </div>
 
         <input value="${escapeAttr(sim.ownerTxSearch)}" oninput="sim.ownerTxSearch=this.value;renderAllSim()" placeholder="Cari invoice atau nama member..."
-          class="w-full px-3 py-2 rounded-lg bg-surface border border-hairline text-xs text-chalk placeholder-zinc-600 focus:outline-none focus:border-gold" />
+          class="w-full px-3.5 py-2.5 rounded-xl bg-surface border border-hairline text-xs text-chalk placeholder-zinc-600 focus:outline-none focus:border-white/25" />
 
-        <div class="flex gap-1 overflow-x-auto no-scrollbar">
+        <div class="flex gap-1.5 overflow-x-auto no-scrollbar">
           ${['Semua', 'Lunas', 'Menunggu', 'Ditolak'].map(st => `
             <button onclick="sim.ownerTxFilter='${st}';saveSimState();renderAllSim()"
-              class="px-2.5 py-1 rounded text-[10px] font-bold shrink-0 ${sim.ownerTxFilter === st ? 'bg-chalk text-obsidian' : 'bg-surface text-muted border border-hairline'}">${st}</button>
+              class="px-3 py-1 rounded-full text-[10px] font-medium shrink-0 ${sim.ownerTxFilter === st ? 'bg-chalk text-obsidian' : 'bg-surface text-muted border border-hairline'}">${st}</button>
           `).join('')}
         </div>
 
         <div class="space-y-2">
-          ${filtered.length === 0 ? `<p class="text-[11px] text-muted text-center py-6">Tidak ada transaksi ditemukan.</p>` : filtered.map(tx => {
+          ${filtered.length === 0 ? `<p class="text-xs text-muted text-center py-6">Tidak ada transaksi ditemukan.</p>` : filtered.map(tx => {
             const badgeCls = tx.status === 'Lunas' ? 'bg-emerald-500/15 text-emerald-400' : (tx.status === 'Menunggu' ? 'bg-amber-500/15 text-amber-400' : 'bg-rose-500/15 text-rose-400');
             return `
-              <div onclick="openTxDetailSheet('${tx.id}', false)" class="cursor-pointer p-3 rounded-xl bg-surface hover:bg-elevated border border-hairline space-y-1.5 transition">
+              <div onclick="openTxDetailSheet('${tx.id}', false)" class="cursor-pointer p-3.5 rounded-2xl bg-surface hover:bg-white/[0.03] border border-hairline space-y-1.5 transition">
                 <div class="flex items-center justify-between gap-2">
                   <span class="font-mono-num text-[10px] text-muted">${escapeHtml(tx.invoice)}</span>
-                  <span class="font-mono-num text-[9px] font-bold uppercase px-2 py-0.5 rounded ${badgeCls}">${escapeHtml(tx.status)}</span>
+                  <span class="text-[10px] font-medium px-2 py-0.5 rounded-full ${badgeCls}">${escapeHtml(tx.status)}</span>
                 </div>
                 <div class="flex items-center justify-between gap-2">
                   <div>
-                    <p class="text-xs font-bold text-chalk">${escapeHtml(tx.memberName)}</p>
-                    <p class="text-[10px] text-muted">${escapeHtml(tx.planName)} • ${escapeHtml(tx.method)}</p>
+                    <p class="text-xs font-semibold text-chalk">${escapeHtml(tx.memberName)}</p>
+                    <p class="text-[11px] text-muted">${escapeHtml(tx.planName)} · ${escapeHtml(tx.method)}</p>
                   </div>
-                  <p class="font-mono-num text-xs font-bold text-chalk">${fmtRp(tx.amount)}</p>
+                  <p class="font-mono-num text-xs font-semibold text-chalk">${fmtRp(tx.amount)}</p>
                 </div>
-                <div class="flex items-center justify-between text-[9px] text-subtle pt-1 border-t border-hairline">
+                <div class="flex items-center justify-between text-[10px] text-subtle pt-1.5 border-t border-hairline">
                   <span>${escapeHtml(tx.date)}</span>
-                  <span>${tx.validatedBy ? 'Divalidasi oleh ' + escapeHtml(tx.validatedBy) : 'Menunggu validasi'}</span>
+                  <span>${tx.validatedBy ? 'Oleh ' + escapeHtml(tx.validatedBy) : 'Menunggu validasi'}</span>
                 </div>
               </div>
             `;
@@ -1482,17 +1606,17 @@ function renderSimOwnerScreen() {
   const expiringSoon = sim.members.filter(m => m.endsAt && m.status === 'active');
 
   return `
-    <div class="p-3.5 space-y-3">
-      <h3 class="font-display text-xl font-extrabold uppercase text-chalk">Analitik &amp; Audit</h3>
+    <div class="p-4 space-y-3.5">
+      <h3 class="text-base font-bold text-chalk">Analitik &amp; Aktivitas</h3>
 
-      <div class="p-3.5 rounded-xl bg-surface border border-hairline">
-        <p class="font-mono-num text-[9px] uppercase tracking-wider text-muted mb-3">Okupansi Kelas per Hari (%)</p>
+      <div class="p-4 rounded-2xl bg-surface border border-hairline">
+        <p class="text-[11px] text-muted mb-3">Okupansi kelas per hari</p>
         <div class="grid grid-cols-6 gap-2 items-end h-24">
           ${occDays.map(o => `
             <div class="flex flex-col items-center gap-1 h-full justify-end">
-              <span class="font-mono-num text-[9px] text-chalk font-bold">${o.pct}%</span>
-              <div class="w-full rounded-t bg-elevated overflow-hidden flex items-end" style="height:64px">
-                <div class="w-full ${o.pct >= 85 ? 'sim-bg' : 'bg-zinc-600'} rounded-t" style="height:${o.pct}%"></div>
+              <span class="font-mono-num text-[9px] text-chalk font-semibold">${o.pct}%</span>
+              <div class="w-full rounded-md bg-white/[0.05] overflow-hidden flex items-end" style="height:64px">
+                <div class="w-full ${o.pct >= 85 ? 'sim-bg' : 'bg-zinc-600'} rounded-md" style="height:${o.pct}%"></div>
               </div>
               <span class="font-mono-num text-[9px] text-muted">${o.d}</span>
             </div>
@@ -1500,45 +1624,45 @@ function renderSimOwnerScreen() {
         </div>
       </div>
 
-      <div class="p-3.5 rounded-xl bg-surface border border-hairline space-y-2">
-        <p class="font-mono-num text-[9px] uppercase tracking-wider text-muted">Jam Paling Ramai (Peak Hours)</p>
+      <div class="p-4 rounded-2xl bg-surface border border-hairline space-y-2.5">
+        <p class="text-[11px] text-muted">Jam paling ramai</p>
         ${peakHours.map(p => `
           <div class="space-y-1">
-            <div class="flex justify-between text-[10px]">
-              <span class="text-zinc-300 font-medium">${p.slot}</span>
-              <span class="font-mono-num font-bold ${p.pct >= 90 ? 'sim-text' : 'text-chalk'}">${p.pct}%</span>
+            <div class="flex justify-between text-[11px]">
+              <span class="text-zinc-300">${p.slot}</span>
+              <span class="font-mono-num font-semibold ${p.pct >= 90 ? 'sim-text' : 'text-chalk'}">${p.pct}%</span>
             </div>
-            <div class="w-full h-1.5 rounded-full bg-elevated overflow-hidden">
+            <div class="w-full h-1.5 rounded-full bg-white/[0.06] overflow-hidden">
               <div class="h-full rounded-full ${p.pct >= 90 ? 'sim-bg' : 'bg-zinc-500'}" style="width:${p.pct}%"></div>
             </div>
           </div>
         `).join('')}
       </div>
 
-      <div class="p-3.5 rounded-xl bg-surface border border-hairline space-y-2">
+      <div class="p-4 rounded-2xl bg-surface border border-hairline space-y-2">
         <div class="flex items-center justify-between">
-          <p class="font-mono-num text-[9px] uppercase tracking-wider text-muted">Akan Berakhir (&le; 7 Hari)</p>
-          <span class="font-mono-num text-[10px] text-emerald-400 font-bold">Renewal 89%</span>
+          <p class="text-[11px] text-muted">Akan berakhir (&le; 7 hari)</p>
+          <span class="font-mono-num text-[10px] text-emerald-400 font-semibold">Renewal 89%</span>
         </div>
         ${expiringSoon.map(m => `
-          <div class="flex items-center justify-between gap-2 py-1.5 border-t border-hairline text-[11px]">
+          <div class="flex items-center justify-between gap-2 py-2 border-t border-hairline text-[11px]">
             <div>
-              <p class="font-bold text-chalk">${escapeHtml(m.name)}</p>
-              <p class="text-[10px] text-muted">${escapeHtml(m.planName)} • Exp ${fmtDateId(m.endsAt)}</p>
+              <p class="font-semibold text-chalk">${escapeHtml(m.name)}</p>
+              <p class="text-[10px] text-muted">${escapeHtml(m.planName)} · Exp ${fmtDateId(m.endsAt)}</p>
             </div>
             <a href="https://wa.me/${m.phone}?text=${encodeURIComponent(`Halo ${m.name}, paket ${m.planName} Anda di ${sim.gym.name} akan berakhir pada ${fmtDateId(m.endsAt)}. Yuk perpanjang di aplikasi!`)}" target="_blank" rel="noopener"
-              class="px-2.5 py-1 rounded bg-emerald-500/15 text-emerald-400 text-[10px] font-bold shrink-0">Ingatkan WA</a>
+              class="px-2.5 py-1.5 rounded-lg bg-emerald-500/15 text-emerald-400 text-[10px] font-semibold shrink-0">Ingatkan WA</a>
           </div>
         `).join('')}
       </div>
 
-      <div class="p-3.5 rounded-xl bg-surface border border-hairline space-y-2">
-        <p class="font-mono-num text-[9px] uppercase tracking-wider text-muted">Log Aktivitas Admin Gym (Real-Time)</p>
+      <div class="p-4 rounded-2xl bg-surface border border-hairline space-y-2">
+        <p class="text-[11px] text-muted">Aktivitas Admin terbaru</p>
         <div class="space-y-2">
           ${sim.auditLogs.slice(0, 6).map(log => `
-            <div class="flex items-start gap-2 text-[10px] border-t border-hairline pt-2 first:border-0 first:pt-0">
-              <span class="font-mono-num sim-text font-bold shrink-0">${escapeHtml(log.time)}</span>
-              <p class="text-zinc-300 leading-snug"><strong class="text-chalk">${escapeHtml(log.actor)}:</strong> ${escapeHtml(log.action)}</p>
+            <div class="flex items-start gap-2.5 text-[11px] border-t border-hairline pt-2 first:border-0 first:pt-0">
+              <span class="font-mono-num text-[10px] sim-text font-medium shrink-0 mt-0.5">${escapeHtml(log.time)}</span>
+              <p class="text-zinc-300 leading-snug"><span class="text-chalk font-medium">${escapeHtml(log.actor)}</span> · ${escapeHtml(log.action)}</p>
             </div>
           `).join('')}
         </div>
@@ -1574,9 +1698,9 @@ function renderAllSim() {
   const bAdm = document.getElementById('sim-btn-admin');
   const bOwn = document.getElementById('sim-btn-owner');
 
-  if (bMem) bMem.className = `py-2 px-2 rounded-lg text-[11px] font-bold transition flex items-center justify-center gap-1 ${sim.role === 'member' ? 'sim-bg sim-on-accent' : 'text-muted hover:text-chalk'}`;
-  if (bAdm) bAdm.className = `py-2 px-2 rounded-lg text-[11px] font-bold transition flex items-center justify-center gap-1 relative ${sim.role === 'admin' ? 'sim-bg sim-on-accent' : 'text-muted hover:text-chalk'}`;
-  if (bOwn) bOwn.className = `py-2 px-2 rounded-lg text-[11px] font-bold transition flex items-center justify-center gap-1 ${sim.role === 'owner' ? 'sim-bg sim-on-accent' : 'text-muted hover:text-chalk'}`;
+  if (bMem) bMem.className = `py-1.5 px-2.5 rounded-lg text-[11px] font-semibold transition flex items-center justify-center gap-1 ${sim.role === 'member' ? 'sim-bg sim-on-accent shadow-sm' : 'text-muted hover:text-chalk'}`;
+  if (bAdm) bAdm.className = `py-1.5 px-2.5 rounded-lg text-[11px] font-semibold transition flex items-center justify-center gap-1 relative ${sim.role === 'admin' ? 'sim-bg sim-on-accent shadow-sm' : 'text-muted hover:text-chalk'}`;
+  if (bOwn) bOwn.className = `py-1.5 px-2.5 rounded-lg text-[11px] font-semibold transition flex items-center justify-center gap-1 ${sim.role === 'owner' ? 'sim-bg sim-on-accent shadow-sm' : 'text-muted hover:text-chalk'}`;
 
   // Viewport
   const vp = document.getElementById('sim-viewport');
@@ -1601,7 +1725,7 @@ function renderAllSim() {
       { id: 'jadwal', label: 'Jadwal', ico: 'calendar' },
       { id: 'paket', label: 'Paket', ico: 'tag' },
       { id: 'member', label: 'Member', ico: 'users', badge: pendingCount },
-      { id: 'atur', label: 'Atur', ico: 'sliders' }
+      { id: 'atur', label: 'Brand', ico: 'sliders' }
     ];
     cur = sim.adminTab; fn = 'simSwitchAdmTab';
   } else {
@@ -1618,12 +1742,12 @@ function renderAllSim() {
     nav.innerHTML = items.map(it => {
       const act = it.id === cur;
       return `
-        <button onclick="${fn}('${it.id}')" class="flex-1 flex flex-col items-center justify-center py-0.5 relative ${act ? 'sim-text' : 'text-zinc-500 hover:text-zinc-300'}">
+        <button onclick="${fn}('${it.id}')" class="flex-1 flex flex-col items-center justify-center py-1 relative transition ${act ? 'sim-text' : 'text-zinc-500 hover:text-zinc-300'}">
           <div class="relative">
-            ${sIcon(it.ico, 'w-4 h-4')}
-            ${it.badge > 0 ? `<span class="absolute -top-1 -right-2 w-3.5 h-3.5 rounded-full sim-bg sim-on-accent font-mono-num text-[8px] font-extrabold flex items-center justify-center">${it.badge}</span>` : ''}
+            ${sIcon(it.ico, 'w-[18px] h-[18px]')}
+            ${it.badge > 0 ? `<span class="absolute -top-1 -right-2 w-3.5 h-3.5 rounded-full sim-bg sim-on-accent font-mono-num text-[8px] font-bold flex items-center justify-center">${it.badge}</span>` : ''}
           </div>
-          <span class="text-[9px] mt-1 ${act ? 'font-bold' : 'font-medium'}">${it.label}</span>
+          <span class="text-[10px] mt-1 ${act ? 'font-semibold' : 'font-medium'}">${it.label}</span>
         </button>
       `;
     }).join('');
@@ -1645,7 +1769,6 @@ function initSasanaDemo(slug, gymConfig) {
   SIM_STORAGE_KEY = `sasana_demo_sim_v1_${slug}`;
   DEMO_GYM_CONFIG = gymConfig;
   sim = loadSimState();
-  // Always ensure freshly updated logo/color/name from JSON are reflected if user hasn't edited them
   startSimClock();
   renderAllSim();
 }

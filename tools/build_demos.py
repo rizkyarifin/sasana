@@ -205,6 +205,9 @@ def main() -> None:
             "area": g["area"],
             "discipline": disc,
         }
+        for extra_key in ("hours", "logoBg", "plans", "classes"):
+            if extra_key in ov:
+                payload[extra_key] = ov[extra_key]
 
         out_json = DEMOS_DIR / f"{slug}.json"
         out_json.write_text(json.dumps(payload, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
