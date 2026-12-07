@@ -1,0 +1,25 @@
+{
+  "rewrites": [
+    { "source": "/demo/:slug", "destination": "/demo.html" }
+  ],
+  "headers": [
+    {
+      "source": "/demo/:path*",
+      "headers": [
+        { "key": "X-Robots-Tag", "value": "noindex, nofollow" }
+      ]
+    },
+    {
+      "source": "/demos/:path*",
+      "headers": [
+        { "key": "X-Robots-Tag", "value": "noindex, nofollow" }
+      ]
+    },
+    {
+      "source": "/demo.html",
+      "headers": [
+        { "key": "X-Robots-Tag", "value": "noindex, nofollow" }
+      ]
+    }
+  ]
+}

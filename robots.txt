@@ -1,0 +1,4 @@
+User-agent: *
+Disallow: /demo/
+Disallow: /demos/
+Disallow: /demo.html

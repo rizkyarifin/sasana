@@ -1,0 +1,55 @@
+/* Shared 3-Role Mobile App Simulator Styles (Sasana) */
+:root {
+  --hairline: #27272A;
+  --sim-accent: #D99B16;
+  --sim-accent-fg: #09090B;
+  --sim-accent-text: #D99B16;
+  --sim-accent-soft: rgba(217, 155, 22, 0.14);
+  --sim-accent-border: rgba(217, 155, 22, 0.38);
+}
+
+.font-display {
+  font-family: 'Barlow Condensed', sans-serif;
+  letter-spacing: -0.01em;
+}
+
+.font-mono-num {
+  font-family: 'JetBrains Mono', monospace;
+  font-variant-numeric: tabular-nums;
+}
+
+.border-hairline { border-color: var(--hairline); }
+
+/* Dynamic Simulator Brand Tokens */
+.sim-bg { background-color: var(--sim-accent) !important; }
+.sim-on-accent { color: var(--sim-accent-fg, #09090B) !important; }
+.sim-text { color: var(--sim-accent-text, var(--sim-accent)) !important; }
+.sim-border { border-color: var(--sim-accent) !important; }
+.sim-soft { background-color: var(--sim-accent-soft) !important; }
+.sim-border-soft { border-color: var(--sim-accent-border) !important; }
+
+.editorial-photo {
+  filter: contrast(1.06) saturate(0.75);
+}
+
+.no-scrollbar::-webkit-scrollbar { display: none; }
+.no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+.sim-scroll::-webkit-scrollbar { width: 3px; }
+.sim-scroll::-webkit-scrollbar-track { background: transparent; }
+.sim-scroll::-webkit-scrollbar-thumb { background: rgba(255, 255, 255, 0.16); border-radius: 9999px; }
+
+@keyframes scanLine {
+  0%, 100% { top: 10%; }
+  50% { top: 86%; }
+}
+@keyframes sheetUp {
+  from { transform: translateY(100%); opacity: 0.5; }
+  to { transform: translateY(0); opacity: 1; }
+}
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+.animate-scan-line { animation: scanLine 2.1s ease-in-out infinite; }
+.animate-sheet-up { animation: sheetUp 0.24s cubic-bezier(0.16, 1, 0.3, 1) forwards; }
+.animate-fade-in { animation: fadeIn 0.18s ease-out forwards; }
